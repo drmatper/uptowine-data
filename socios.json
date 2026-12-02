@@ -12,6 +12,15 @@
       "available": true
     },
     {
+      "name": "3 Monos Carignan",
+      "winery": "3 Monos",
+      "image": "https://images.jumpseller.com/store/up-to-wine-chile/36920381/3_20monos_20carignan.png?1788123083",
+      "url": "https://uptowine.cl/3-monos-carignan",
+      "price": 16000,
+      "compare_at": null,
+      "available": true
+    },
+    {
       "name": "Dagaz Camino Blend",
       "winery": "Camino",
       "image": "https://images.jumpseller.com/store/up-to-wine-chile/1234669269/DAGAZ_20EL_20CAMINO.png?1793282452",
@@ -66,6 +75,15 @@
       "available": true
     },
     {
+      "name": "Schwaderer Cabernet Sauvignon",
+      "winery": "Schwaderer",
+      "image": "https://images.jumpseller.com/store/up-to-wine-chile/36093430/Schwaderer_20cabernet_20Sauvignon.png?1783721872",
+      "url": "https://uptowine.cl/schwaderer-cabernet-sauvignon",
+      "price": 12000,
+      "compare_at": null,
+      "available": true
+    },
+    {
       "name": "Schwaderer Kimbao Malbec Gran Reserva",
       "winery": "Schwaderer",
       "image": "https://images.jumpseller.com/store/up-to-wine-chile/36920370/kimbao_20malbec.png?1788122929",
@@ -100,15 +118,6 @@
       "price": 13990,
       "compare_at": null,
       "available": true
-    },
-    {
-      "name": "3 Monos Carignan",
-      "winery": "3 Monos",
-      "image": "https://images.jumpseller.com/store/up-to-wine-chile/36920381/3_20monos_20carignan.png?1788123083",
-      "url": "https://uptowine.cl/3-monos-carignan",
-      "price": 16000,
-      "compare_at": null,
-      "available": false
     },
     {
       "name": "El Escorial Gran Reserva Blend",
@@ -225,15 +234,6 @@
       "url": "https://uptowine.cl/muelle-oculto-centinela-copiar",
       "price": 6000,
       "compare_at": 11900,
-      "available": false
-    },
-    {
-      "name": "Schwaderer Cabernet Sauvignon",
-      "winery": "Schwaderer",
-      "image": "https://images.jumpseller.com/store/up-to-wine-chile/36093430/Schwaderer_20cabernet_20Sauvignon.png?1783721872",
-      "url": "https://uptowine.cl/schwaderer-cabernet-sauvignon",
-      "price": 12000,
-      "compare_at": null,
       "available": false
     },
     {

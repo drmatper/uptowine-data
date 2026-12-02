@@ -30,7 +30,7 @@
     "url": "https://uptowine.cl/3-monos-carignan",
     "price": 16000,
     "compare_at": null,
-    "available": false,
+    "available": true,
     "anadas": [
       {
         "anada": "2018",
@@ -10247,7 +10247,7 @@
     "url": "https://uptowine.cl/schwaderer-cabernet-sauvignon",
     "price": 12000,
     "compare_at": null,
-    "available": false,
+    "available": true,
     "anadas": [
       {
         "anada": "2023",
