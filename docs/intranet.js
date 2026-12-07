@@ -286,6 +286,37 @@ cuerpoHtml(personalizar(texto, contacto)) +
     return t;
   }
 
+  // Lista de precios para Netos = planilla del Emporio + tienda (el catalogo del cotizador).
+  // En los enlazados manda el precio MAS CARO (decision del dueño, 07-12-2026); lo visible de la
+  // tienda que no esta en la planilla entra con su precio web. Fuera: ocultos, sin precio y lo
+  // que no es mercaderia (gift cards, Regala el Club).
+  function fusionarPrecios(lista, catalogo) {
+    var porId = {}, usados = {};
+    (catalogo || []).forEach(function (c) { porId[c.id] = c; });
+    var out = (lista || []).map(function (p) {
+      var c = p.producto_id ? porId[p.producto_id] : null, web = c ? Number(c.precio) || 0 : 0;
+      if (c) usados[c.id] = 1;
+      return { id: 'p' + p.id, nombre: p.vina + ' · ' + p.etiqueta, buscar: c ? c.nombre : '', ila: p.ila, pvp: Math.max(p.pvp, web), planilla: p.pvp, web: web || null, producto_id: c ? c.id : null };
+    });
+    (catalogo || []).forEach(function (c) {
+      if (usados[c.id] || c.status === 'disabled' || !(c.precio > 0) || /^\s*(gift card|regala el club)/i.test(c.nombre || '')) return;
+      out.push({ id: 't' + c.id, nombre: String(c.nombre).trim(), buscar: c.marca || '', ila: c.tipo !== 'Accesorio', pvp: c.precio, planilla: null, web: c.precio, producto_id: c.id });
+    });
+    return out;
+  }
+  // Cotizacion guardada -> lineas del calculador. Va al precio de la tienda, que es el que se le
+  // cotizo al cliente (la factura tiene que calzar con la cotizacion); lo que ya no esta, se omite.
+  function lineasDeCotizacion(datos, catalogo) {
+    var porId = {}; (catalogo || []).forEach(function (c) { porId[c.id] = c; });
+    var lineas = ((datos && datos.sel) || []).filter(function (s) { return porId[s.id]; }).map(function (s) {
+      var c = porId[s.id];
+      return { nombre: String(c.nombre).trim(), pvp: c.precio, cant: Number(s.qty) || 1, desc: Number(s.disc) || 0, ila: c.tipo !== 'Accesorio' };
+    });
+    // el despacho cobrado tambien se factura: servicio, solo IVA
+    if (lineas.length && datos.envio > 0 && !datos.envioGratis) lineas.push({ nombre: 'Despacho', pvp: Number(datos.envio), cant: 1, desc: 0, ila: false, libre: true });
+    return lineas;
+  }
+
   function ofertaTexto(d) {
     var items = (d.items || []).map(function (it) {
       var foto = it.imagen ? '![' + it.nombre + '](https://wsrv.nl/?url=' + encodeURIComponent(it.imagen) + '&h=160&output=png) ' : '';
@@ -458,7 +489,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos,
+      plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
       paykuFila: paykuFila, patAgrupar: patAgrupar, textoWhatsApp: textoWhatsApp, alcanzables: alcanzables, arregloPg: arregloPg };
@@ -485,7 +516,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     recuperar: false,      // true mientras se elige una clave nueva (enlace de recuperacion)
     resultados: null,      // campana cuyo panel de resultados esta abierto
     cotizaciones: [], verCotizaciones: false,   // historial del cotizador y si la lista esta desplegada
-    listaPrecios: [], netos: { q: '', desc: 0, lineas: [] },   // calculador de netos para factura
+    listaPrecios: [], catalogo: [], netos: { q: '', desc: 0, lineas: [] },   // calculador de netos para factura
     cotizacionDeCampana: null,                  // cotizacion que origino la campana abierta (para enlazarla al guardar)
     programar: null,       // 'YYYY-MM-DDTHH:MM' mientras se elige fecha y hora de envio
     importar: null,
@@ -1975,8 +2006,12 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // variable -> neto unitario para escribir en la factura, con IVA e ILA y el total que cuadra.
   function cargarListaPrecios() {
     try { var g = JSON.parse(localStorage.getItem('utwi.netos') || 'null'); if (g && g.lineas) S.netos = { q: '', desc: Number(g.desc) || 0, lineas: g.lineas }; } catch (e) {}
-    return sb.from('lista_precios').select('id,vina,etiqueta,pvp,ila').order('orden').limit(1000).then(function (r) {
-      S.listaPrecios = r.error ? [] : (r.data || []);
+    // El catalogo es el mismo del cotizador; si falla, queda la planilla sola.
+    var tienda = fetch(SB_URL + '/functions/v1/catalogo', { headers: { apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON } })
+      .then(function (r) { return r.json(); }).then(function (d) { return Array.isArray(d) ? d : []; }, function () { return []; });
+    return Promise.all([sb.from('lista_precios').select('id,vina,etiqueta,pvp,ila,producto_id').order('orden').limit(1000), tienda]).then(function (r) {
+      S.catalogo = r[1];
+      S.listaPrecios = fusionarPrecios(r[0].error ? [] : (r[0].data || []), S.catalogo);
       if (S.vista === 'netos') pintar();
     });
   }
@@ -1985,12 +2020,13 @@ cuerpoHtml(personalizar(texto, contacto)) +
   function netosListaHtml() {
     var palabras = sinTildes(S.netos.q).split(/\s+/).filter(Boolean);
     var hallados = S.listaPrecios.filter(function (p) {
-      var h = sinTildes(p.vina + ' ' + p.etiqueta);
+      var h = sinTildes(p.nombre + ' ' + p.buscar);
       return palabras.every(function (w) { return h.indexOf(w) !== -1; });
     });
     if (!S.listaPrecios.length) return '<p class="dim" style="padding:10px 4px">La lista de precios está vacía. Falta correr <code>intranet-netos.sql</code> en Supabase.</p>';
     return hallados.slice(0, 60).map(function (p) {
-      return '<button class="nt-item" data-nt-add="' + p.id + '"><span>' + esc(p.vina) + ' · ' + esc(p.etiqueta) + (p.ila ? '' : ' <span class="mini">(sin ILA)</span>') + '</span><b>' + plata(p.pvp) + '</b></button>';
+      return '<button class="nt-item" data-nt-add="' + p.id + '"><span>' + esc(p.nombre) + (p.ila ? '' : ' <span class="mini">(sin ILA)</span>') +
+        (p.planilla === null ? ' <span class="mini">(solo tienda)</span>' : p.web && p.web !== p.planilla ? '<span class="mini" style="display:block">planilla ' + plata(p.planilla) + ' · tienda ' + plata(p.web) + '</span>' : '') + '</span><b>' + plata(p.pvp) + '</b></button>';
     }).join('') + (hallados.length > 60 ? '<p class="mini" style="padding:8px 4px">' + (hallados.length - 60) + ' más: afina la búsqueda.</p>' : '') +
       (!hallados.length ? '<p class="dim" style="padding:10px 4px">Nada con ese nombre. Usa «Línea libre» para escribir el producto a mano.</p>' : '');
   }
@@ -2032,7 +2068,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
       '<div class="scroll" style="max-height:none"><table class="tabla" style="min-width:640px"><thead><tr><th>Producto</th><th class="num">Cant.</th><th class="num">PVP</th><th class="num">Desc. %</th>' +
       '<th class="num">Precio c/desc.</th><th class="num">Neto unit.</th><th class="num">Neto línea</th><th>ILA</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
       '<div id="utwi-nt-tot" style="max-width:420px;margin:14px 0 0 auto">' + (n.lineas.length ? netosTotalesHtml(t) : '') + '</div>' +
-      '<p class="ayuda">Neto = precio con descuento ÷ 1,395 (IVA 19% + ILA 20,5% sobre el mismo neto); sin ILA, ÷ 1,19. En la factura los impuestos se calculan sobre la suma de netos.</p>' +
+      '<p class="ayuda">La lista junta la planilla del Emporio con la tienda: si un vino tiene dos precios, manda el más caro. Neto = precio con descuento ÷ 1,395 (IVA 19% + ILA 20,5% sobre el mismo neto); sin ILA, ÷ 1,19. En la factura los impuestos se calculan sobre la suma de netos.</p>' +
       '</div></div>';
   }
   // Tecleo en una linea: se recalcula sin repintar, para no perder el foco del campo.
@@ -2059,7 +2095,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
       cada('[data-nt-add]', function (b) {
         b.onclick = function () {
           var p = S.listaPrecios.filter(function (x) { return String(x.id) === b.getAttribute('data-nt-add'); })[0]; if (!p) return;
-          n.lineas.push({ nombre: p.vina + ' ' + p.etiqueta, pvp: p.pvp, cant: 1, desc: n.desc, ila: p.ila });
+          n.lineas.push({ nombre: p.nombre.replace(' · ', ' '), pvp: p.pvp, cant: 1, desc: n.desc, ila: p.ila });
           netosGuardar(); pintar();
         };
       });
@@ -2100,6 +2136,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
         '<td><span class="pill ' + (c.estado === 'enviada' ? 'ok' : 'gris') + '">' + (c.estado === 'enviada' ? 'enviada' : 'borrador') + '</span></td>' +
         '<td style="text-align:right;white-space:nowrap"><button class="btn sec mini" data-cot-abrir="' + c.id + '">Abrir</button> ' +
         '<button class="btn sec mini" data-cot-dup="' + c.id + '">Duplicar</button> ' +
+        '<button class="btn sec mini" data-cot-netos="' + c.id + '" title="Pasar esta cotización al calculador de netos para la factura">Netos</button> ' +
         (c.campana_id ? '<button class="btn sec mini" data-cot-campana="' + c.campana_id + '">Campaña</button> ' : '') +
         '<button class="btn sec mini" data-cot-borrar="' + c.id + '">Borrar</button></td></tr>';
     }).join('') || '<tr><td colspan="6" class="dim" style="padding:14px">Todavía no hay cotizaciones guardadas. Arma una y pulsa <b>Guardar en el historial</b>; las que envías se guardan solas.</td></tr>';
@@ -2151,6 +2188,15 @@ cuerpoHtml(personalizar(texto, contacto)) +
         enviarAlCotizador({ tipo: 'utw-cargar', id: null, estado: e });
         avisoCot('Copia de la cotización ' + (c.numero || c.cliente || '') + ' cargada: al guardar queda como una nueva.');
         if ($('utwi-cotizador')) $('utwi-cotizador').scrollIntoView({ behavior: 'smooth' });
+      };
+    });
+    cada('[data-cot-netos]', function (b) {
+      b.onclick = function () {
+        var c = cotizacionPorId(b.getAttribute('data-cot-netos')); if (!c) return;
+        var lineas = lineasDeCotizacion(c.datos, S.catalogo);
+        if (!lineas.length) return avisoCot('No pude leer los vinos de esa cotización (o el catálogo de la tienda no cargó).', true);
+        if (S.netos.lineas.length && !confirm('El calculador de netos ya tiene líneas. ¿Reemplazarlas por esta cotización?')) return;
+        S.netos.lineas = lineas; netosGuardar(); S.vista = 'netos'; pintar();
       };
     });
     cada('[data-cot-campana]', function (b) {
