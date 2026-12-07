@@ -259,6 +259,33 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // --- oferta armada en el cotizador: mailing para muchos (sin PDF ni link de pago) ---
   // Un parrafo por vino con foto chica, nombre, cepa y valle, precio normal tachado y
   // precio oferta; boton a la tienda y cupon si lo hay. Sirve igual por WhatsApp.
+  // --- netos para factura ---------------------------------------------------------
+  // El precio de venta trae adentro el IVA (19%) y, en vinos, el ILA (20,5%): los dos se
+  // calculan sobre el mismo neto, asi que neto = precio / 1,395 (o / 1,19 sin ILA).
+  // Todo en enteros y con el 0,5 hacia arriba, que es como cuadra el SII.
+  function netoUnitario(pvp, desc, conIla) {
+    var precio = Math.round((Number(pvp) || 0) * (100 - (Number(desc) || 0)) / 100);
+    var neto = conIla === false ? Math.round(precio * 100 / 119) : Math.round(precio * 1000 / 1395);
+    return { precio: precio, neto: neto };
+  }
+  // Como lo calcula la factura: los impuestos van sobre la SUMA de netos, no linea por linea.
+  // `diferencia` = pesos que el total de la factura se aleja del precio pactado, por redondeo.
+  function totalesNetos(lineas) {
+    var t = { neto: 0, netoIla: 0, objetivo: 0, lineas: [] };
+    (lineas || []).forEach(function (l) {
+      var u = netoUnitario(l.pvp, l.desc, l.ila), cant = Number(l.cant) || 0;
+      var nl = Math.round(u.neto * cant);
+      t.lineas.push({ precio: u.precio, neto: u.neto, netoLinea: nl });
+      t.neto += nl; if (l.ila !== false) t.netoIla += nl;
+      t.objetivo += Math.round(u.precio * cant);
+    });
+    t.iva = Math.round(t.neto * 19 / 100);
+    t.ila = Math.round(t.netoIla * 205 / 1000);
+    t.total = t.neto + t.iva + t.ila;
+    t.diferencia = t.total - t.objetivo;
+    return t;
+  }
+
   function ofertaTexto(d) {
     var items = (d.items || []).map(function (it) {
       var foto = it.imagen ? '![' + it.nombre + '](https://wsrv.nl/?url=' + encodeURIComponent(it.imagen) + '&h=160&output=png) ' : '';
@@ -431,7 +458,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, ofertaTexto: ofertaTexto,
+      plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
       paykuFila: paykuFila, patAgrupar: patAgrupar, textoWhatsApp: textoWhatsApp, alcanzables: alcanzables, arregloPg: arregloPg };
@@ -458,6 +485,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     recuperar: false,      // true mientras se elige una clave nueva (enlace de recuperacion)
     resultados: null,      // campana cuyo panel de resultados esta abierto
     cotizaciones: [], verCotizaciones: false,   // historial del cotizador y si la lista esta desplegada
+    listaPrecios: [], netos: { q: '', desc: 0, lineas: [] },   // calculador de netos para factura
     cotizacionDeCampana: null,                  // cotizacion que origino la campana abierta (para enlazarla al guardar)
     programar: null,       // 'YYYY-MM-DDTHH:MM' mientras se elige fecha y hora de envio
     importar: null,
@@ -566,6 +594,10 @@ cuerpoHtml(personalizar(texto, contacto)) +
     '.utwi .velo{position:fixed;inset:0;z-index:99998;background:rgba(17,24,39,.35)}',
     '.utwi .cotizador{display:block;width:100%;height:calc(100vh - 150px);min-height:640px;border:1px solid var(--linea);border-radius:12px;background:#fff}',
     '.utwi .cotlista{margin-bottom:12px;max-height:320px}',
+    '.utwi .nt-item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:8px 6px;border:0;border-top:1px solid #f0f2f5;background:transparent;color:var(--tx);cursor:pointer;font:inherit;font-size:13.5px;text-align:left}',
+    '.utwi .nt-item:hover{background:#fafbfc}.utwi .nt-item b{white-space:nowrap}',
+    '.utwi input.nt-num{width:78px;padding:6px 8px;text-align:right}.utwi input.nt-nom{min-width:150px;padding:6px 8px}',
+    '.utwi .tabla td.num,.utwi .tabla th.num{text-align:right;white-space:nowrap}',
     '.utwi .metrica{margin:14px 0}',
     '.utwi .pista{height:12px;border-radius:999px;background:#eef1f5;overflow:hidden;margin:6px 0 4px}',
     '.utwi .relleno{height:100%;border-radius:999px;transition:width .4s}',
@@ -583,6 +615,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     '.utwi .dato span{color:var(--tx2)}',
     '@media(max-width:1000px){.utwi .cuerpo{grid-template-columns:1fr}.utwi .lado{display:flex;gap:6px;overflow:auto;border-right:0;border-bottom:1px solid var(--linea)}.utwi .nav{width:auto;margin:0;white-space:nowrap}.utwi .nav .n{margin-left:6px}.utwi .g4,.utwi .g3,.utwi .g2{grid-template-columns:1fr 1fr}}',
     '@media(max-width:620px){.utwi .g4,.utwi .g3,.utwi .g2{grid-template-columns:1fr}.utwi .previa{height:460px}}',
+    '@media(max-width:900px){.utwi #utwi-nt-grid{grid-template-columns:minmax(0,1fr)!important}.utwi #utwi-nt-lista{max-height:260px!important}}',
     /* telefono: sin marco exterior, menu pegado arriba, botones a lo ancho, letra de 16px en los campos (iOS no hace zoom) */
     '@media(max-width:620px){.utwi{width:100%;margin:0;border:0;border-radius:0}.utwi .top{padding:10px 12px}.utwi .panel{padding:12px}.utwi .card{padding:12px}',
     '  .utwi .lado{position:sticky;top:0;z-index:5;padding:8px}.utwi .nav{padding:8px 10px;font-size:13px;white-space:nowrap}',
@@ -629,7 +662,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     sb.from('profiles').select('admin').eq('id', sesion.user.id).maybeSingle().then(function (r) {
       S.admin = !!(r.data && r.data.admin);
       pintar();
-      if (S.admin) { cargarContactos(); cargarPlantillas(); cargarSegmentos(); cargarCampanas(); cargarMetricas(); cargarCola(); cargarEtiquetas(); cargarCotizaciones(); }
+      if (S.admin) { cargarContactos(); cargarPlantillas(); cargarSegmentos(); cargarCampanas(); cargarMetricas(); cargarCola(); cargarEtiquetas(); cargarCotizaciones(); cargarListaPrecios(); }
     });
   }
 
@@ -1306,7 +1339,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   var MENU = [
     ['resumen', 'Resumen'], ['contactos', 'Contactos'], ['etiquetas', 'Etiquetas'],
-    ['campanas', 'Campañas'], ['cotizador', 'Cotizador'], ['plantillas', 'Plantillas'], ['historial', 'Historial'],
+    ['campanas', 'Campañas'], ['cotizador', 'Cotizador'], ['netos', 'Netos factura'], ['plantillas', 'Plantillas'], ['historial', 'Historial'],
   ];
   var COLORES = ['gris', 'vino', 'dorado', 'verde', 'azul', 'morado', 'naranjo'];
 
@@ -1338,6 +1371,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
       : S.vista === 'campanas' ? vistaCampanas()
       : S.vista === 'campana' ? vistaEditor()
       : S.vista === 'cotizador' ? vistaCotizador()
+      : S.vista === 'netos' ? vistaNetos()
       : S.vista === 'plantillas' ? vistaPlantillas()
       : vistaHistorial();
 
@@ -1936,6 +1970,122 @@ cuerpoHtml(personalizar(texto, contacto)) +
   function rotuloHistorialCot() {
     return S.verCotizaciones ? 'Ocultar historial' : '📂 Historial' + (S.cotizaciones.length ? ' (' + S.cotizaciones.length + ')' : '');
   }
+  // ---------- Netos para factura ----------
+  // Lista de precios (tabla lista_precios, cargada desde la planilla del Emporio) + descuento
+  // variable -> neto unitario para escribir en la factura, con IVA e ILA y el total que cuadra.
+  function cargarListaPrecios() {
+    try { var g = JSON.parse(localStorage.getItem('utwi.netos') || 'null'); if (g && g.lineas) S.netos = { q: '', desc: Number(g.desc) || 0, lineas: g.lineas }; } catch (e) {}
+    return sb.from('lista_precios').select('id,vina,etiqueta,pvp,ila').order('orden').limit(1000).then(function (r) {
+      S.listaPrecios = r.error ? [] : (r.data || []);
+      if (S.vista === 'netos') pintar();
+    });
+  }
+  function netosGuardar() { try { localStorage.setItem('utwi.netos', JSON.stringify({ desc: S.netos.desc, lineas: S.netos.lineas })); } catch (e) {} }
+  function sinTildes(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function netosListaHtml() {
+    var palabras = sinTildes(S.netos.q).split(/\s+/).filter(Boolean);
+    var hallados = S.listaPrecios.filter(function (p) {
+      var h = sinTildes(p.vina + ' ' + p.etiqueta);
+      return palabras.every(function (w) { return h.indexOf(w) !== -1; });
+    });
+    if (!S.listaPrecios.length) return '<p class="dim" style="padding:10px 4px">La lista de precios está vacía. Falta correr <code>intranet-netos.sql</code> en Supabase.</p>';
+    return hallados.slice(0, 60).map(function (p) {
+      return '<button class="nt-item" data-nt-add="' + p.id + '"><span>' + esc(p.vina) + ' · ' + esc(p.etiqueta) + (p.ila ? '' : ' <span class="mini">(sin ILA)</span>') + '</span><b>' + plata(p.pvp) + '</b></button>';
+    }).join('') + (hallados.length > 60 ? '<p class="mini" style="padding:8px 4px">' + (hallados.length - 60) + ' más: afina la búsqueda.</p>' : '') +
+      (!hallados.length ? '<p class="dim" style="padding:10px 4px">Nada con ese nombre. Usa «Línea libre» para escribir el producto a mano.</p>' : '');
+  }
+  function netosTotalesHtml(t) {
+    var fila = function (a, b, fuerte) { return '<div class="dato"><span>' + a + '</span>' + (fuerte ? '<b style="font-size:17px">' + b + '</b>' : '<b>' + b + '</b>') + '</div>'; };
+    return fila('Neto', plata(t.neto)) + fila('IVA 19%', plata(t.iva)) + fila('ILA 20,5% (sobre ' + plata(t.netoIla) + ')', plata(t.ila)) +
+      fila('Total factura', plata(t.total), true) +
+      '<p class="mini" style="margin-top:8px">Precio pactado (PVP con descuento): ' + plata(t.objetivo) + '.' +
+      (t.diferencia ? ' La factura queda ' + plata(Math.abs(t.diferencia)) + (t.diferencia > 0 ? ' arriba' : ' abajo') + ' por el redondeo de los netos al peso.' : ' Cuadra exacto.') + '</p>';
+  }
+  function vistaNetos() {
+    var n = S.netos, t = totalesNetos(n.lineas);
+    var filas = n.lineas.map(function (l, i) {
+      var c = t.lineas[i];
+      return '<tr><td>' + (l.libre ? '<input class="nt-nom" id="utwi-nt-nom-' + i + '" data-nt="nombre" data-i="' + i + '" value="' + esc(l.nombre) + '" placeholder="Producto">' : esc(l.nombre)) + '</td>' +
+        '<td class="num"><input class="nt-num" type="number" min="0" step="1" inputmode="numeric" id="utwi-nt-cant-' + i + '" data-nt="cant" data-i="' + i + '" value="' + esc(l.cant) + '"></td>' +
+        '<td class="num"><input class="nt-num" type="number" min="0" step="10" inputmode="numeric" id="utwi-nt-pvp-' + i + '" data-nt="pvp" data-i="' + i + '" value="' + esc(l.pvp) + '"></td>' +
+        '<td class="num"><input class="nt-num" type="number" min="0" max="100" step="0.5" inputmode="decimal" id="utwi-nt-desc-' + i + '" data-nt="desc" data-i="' + i + '" value="' + esc(l.desc) + '"></td>' +
+        '<td class="num dim" id="utwi-nt-precio-' + i + '">' + plata(c.precio) + '</td>' +
+        '<td class="num" id="utwi-nt-neto-' + i + '"><b>' + plata(c.neto) + '</b></td>' +
+        '<td class="num" id="utwi-nt-linea-' + i + '">' + plata(c.netoLinea) + '</td>' +
+        '<td style="text-align:center"><input type="checkbox" data-nt-ila="' + i + '"' + (l.ila !== false ? ' checked' : '') + ' title="Lleva ILA 20,5% (vino, espumante, sidra, cerveza)"></td>' +
+        '<td><button class="btn sec mini" data-nt-quita="' + i + '" aria-label="Quitar">×</button></td></tr>';
+    }).join('') || '<tr><td colspan="9" class="dim" style="padding:16px">Elige vinos de la lista. El <b>neto unitario</b> es el que se escribe en la factura.</td></tr>';
+
+    return '<div class="cab"><h1>Netos para factura</h1><div class="sp">' +
+      '<button class="btn sec" id="utwi-nt-libre">+ Línea libre</button>' +
+      '<button class="btn sec" id="utwi-nt-copiar"' + (n.lineas.length ? '' : ' disabled') + '>Copiar detalle</button>' +
+      '<button class="btn sec" id="utwi-nt-vaciar"' + (n.lineas.length ? '' : ' disabled') + '>Vaciar</button></div></div>' +
+      '<div class="grid" style="grid-template-columns:minmax(240px,320px) minmax(0,1fr);align-items:start" id="utwi-nt-grid">' +
+      '<div class="card"><label class="lbl" for="utwi-nt-q" style="margin-top:0">Lista de precios (' + S.listaPrecios.length + ')</label>' +
+      '<input id="utwi-nt-q" value="' + esc(n.q) + '" placeholder="Buscar: muelle gran reserva carmenere">' +
+      '<div id="utwi-nt-lista" style="max-height:520px;overflow:auto;margin-top:8px">' + netosListaHtml() + '</div></div>' +
+      '<div class="card"><div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px">' +
+      '<div><label class="lbl" for="utwi-nt-gdesc" style="margin-top:0">Descuento sobre el PVP (%)</label>' +
+      '<input class="nt-num" style="width:110px" type="number" min="0" max="100" step="0.5" inputmode="decimal" id="utwi-nt-gdesc" value="' + esc(n.desc) + '"></div>' +
+      '<button class="btn sec" id="utwi-nt-aplicar">Aplicar a todas las líneas</button>' +
+      '<span class="dim">Los vinos nuevos entran con este descuento; cada línea se puede cambiar.</span></div>' +
+      '<div class="scroll" style="max-height:none"><table class="tabla" style="min-width:640px"><thead><tr><th>Producto</th><th class="num">Cant.</th><th class="num">PVP</th><th class="num">Desc. %</th>' +
+      '<th class="num">Precio c/desc.</th><th class="num">Neto unit.</th><th class="num">Neto línea</th><th>ILA</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
+      '<div id="utwi-nt-tot" style="max-width:420px;margin:14px 0 0 auto">' + (n.lineas.length ? netosTotalesHtml(t) : '') + '</div>' +
+      '<p class="ayuda">Neto = precio con descuento ÷ 1,395 (IVA 19% + ILA 20,5% sobre el mismo neto); sin ILA, ÷ 1,19. En la factura los impuestos se calculan sobre la suma de netos.</p>' +
+      '</div></div>';
+  }
+  // Tecleo en una linea: se recalcula sin repintar, para no perder el foco del campo.
+  function netosRefrescar() {
+    var t = totalesNetos(S.netos.lineas);
+    t.lineas.forEach(function (c, i) {
+      if ($('utwi-nt-precio-' + i)) $('utwi-nt-precio-' + i).textContent = plata(c.precio);
+      if ($('utwi-nt-neto-' + i)) $('utwi-nt-neto-' + i).innerHTML = '<b>' + plata(c.neto) + '</b>';
+      if ($('utwi-nt-linea-' + i)) $('utwi-nt-linea-' + i).textContent = plata(c.netoLinea);
+    });
+    if ($('utwi-nt-tot')) $('utwi-nt-tot').innerHTML = S.netos.lineas.length ? netosTotalesHtml(t) : '';
+    netosGuardar();
+  }
+  function netosDetalleTexto() {
+    var t = totalesNetos(S.netos.lineas);
+    return ['Cant.\tProducto\tNeto unit.\tNeto línea'].concat(S.netos.lineas.map(function (l, i) {
+      return l.cant + '\t' + (l.nombre || 'Producto') + '\t' + t.lineas[i].neto + '\t' + t.lineas[i].netoLinea;
+    })).concat(['', 'Neto\t' + t.neto, 'IVA 19%\t' + t.iva, 'ILA 20,5%\t' + t.ila, 'Total\t' + t.total]).join('\n');
+  }
+  function conectarNetos() {
+    if (!$('utwi-nt-q')) return;
+    var n = S.netos;
+    var agregar = function () {
+      cada('[data-nt-add]', function (b) {
+        b.onclick = function () {
+          var p = S.listaPrecios.filter(function (x) { return String(x.id) === b.getAttribute('data-nt-add'); })[0]; if (!p) return;
+          n.lineas.push({ nombre: p.vina + ' ' + p.etiqueta, pvp: p.pvp, cant: 1, desc: n.desc, ila: p.ila });
+          netosGuardar(); pintar();
+        };
+      });
+    };
+    agregar();
+    $('utwi-nt-q').oninput = function () { n.q = this.value; $('utwi-nt-lista').innerHTML = netosListaHtml(); agregar(); };
+    $('utwi-nt-gdesc').oninput = function () { n.desc = Math.min(100, Math.max(0, Number(this.value) || 0)); netosGuardar(); };
+    $('utwi-nt-aplicar').onclick = function () { n.lineas.forEach(function (l) { l.desc = n.desc; }); netosGuardar(); pintar(); };
+    $('utwi-nt-libre').onclick = function () { n.lineas.push({ nombre: '', pvp: 0, cant: 1, desc: n.desc, ila: true, libre: true }); netosGuardar(); pintar(); };
+    $('utwi-nt-vaciar').onclick = function () { n.lineas = []; netosGuardar(); pintar(); };
+    $('utwi-nt-copiar').onclick = function () {
+      var b = this, txt = netosDetalleTexto();
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { b.textContent = '¡Copiado!'; setTimeout(function () { b.textContent = 'Copiar detalle'; }, 1500); },
+        function () { window.prompt('Copia el detalle:', txt); });
+    };
+    cada('[data-nt]', function (i) {
+      i.oninput = function () {
+        var l = n.lineas[Number(i.getAttribute('data-i'))], k = i.getAttribute('data-nt'); if (!l) return;
+        l[k] = k === 'nombre' ? i.value : (i.value === '' ? '' : Math.max(0, Number(i.value) || 0));
+        netosRefrescar();
+      };
+    });
+    cada('[data-nt-ila]', function (c) { c.onchange = function () { n.lineas[Number(c.getAttribute('data-nt-ila'))].ila = c.checked; netosRefrescar(); }; });
+    cada('[data-nt-quita]', function (b) { b.onclick = function () { n.lineas.splice(Number(b.getAttribute('data-nt-quita')), 1); netosGuardar(); pintar(); }; });
+  }
+
   function cargarCotizaciones() {
     return sb.from('cotizaciones').select('*').order('actualizado', { ascending: false }).limit(100).then(function (r) {
       S.cotizaciones = r.error ? [] : (r.data || []);
@@ -2166,6 +2316,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   function conectar() {
     montarCotizador();
     conectarCotizaciones();
+    conectarNetos();
     if ($('utwi-salir')) $('utwi-salir').onclick = function () { S.sel = {}; S.msj = ''; sb.auth.signOut(); };
 
     cada('[data-vista]', function (b) {
