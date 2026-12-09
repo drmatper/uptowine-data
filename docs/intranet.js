@@ -487,8 +487,79 @@ cuerpoHtml(personalizar(texto, contacto)) +
     return '{"' + String(texto).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"}';
   }
 
+  // --- Administración (solo dueños): pagos, facturas, flujo de caja, club y ventas ---------
+  // Todo lo que es plata es una fila de adm_movimientos: tipo ingreso|egreso, categoria, fecha
+  // (del documento o de la venta), vence, pagado_en (null = pendiente) y origen (manual|web|tienda|club).
+  var CAT_ING = ['Venta manual', 'Venta tienda', 'Venta web', 'Club', 'Otro ingreso'];
+  var CAT_EGR = ['Proveedores de vino', 'Despachos', 'Sueldos y honorarios', 'Arriendo y servicios', 'Impuestos', 'Marketing', 'Otro gasto'];
+
+  // Los n meses 'YYYY-MM' que terminan en `hasta`, del más antiguo al más nuevo
+  function mesesHasta(hasta, n) {
+    var a = Number(hasta.slice(0, 4)), m = Number(hasta.slice(5, 7)), out = [];
+    for (var i = 0; i < n; i++) { out.unshift(a + '-' + (m < 10 ? '0' : '') + m); if (--m < 1) { m = 12; a--; } }
+    return out;
+  }
+
+  // Flujo de caja: cuenta solo lo PAGADO, en el mes en que se pagó (base caja), por categoría.
+  function flujoCaja(movs, hasta, n) {
+    var idx = {}, ac = 0;
+    var out = mesesHasta(hasta, n).map(function (m) { return (idx[m] = { mes: m, ingreso: 0, egreso: 0, neto: 0, acumulado: 0, ing: {}, egr: {} }); });
+    (movs || []).forEach(function (m) {
+      var f = idx[String(m.pagado_en || '').slice(0, 7)], v = Number(m.monto) || 0; if (!f) return;
+      var lado = m.tipo === 'egreso' ? 'egr' : 'ing', cat = m.categoria || (lado === 'egr' ? 'Otro gasto' : 'Otro ingreso');
+      f[lado][cat] = (f[lado][cat] || 0) + v;
+      if (lado === 'egr') f.egreso += v; else f.ingreso += v;
+    });
+    out.forEach(function (f) { f.neto = f.ingreso - f.egreso; ac += f.neto; f.acumulado = ac; });
+    return out;
+  }
+
+  // Ventas por canal según la fecha de la venta (esté cobrada o no)
+  function ventasPorMes(movs, hasta, n) {
+    var idx = {};
+    var out = mesesHasta(hasta, n).map(function (m) { return (idx[m] = { mes: m, web: 0, tienda: 0, manual: 0, total: 0 }); });
+    (movs || []).forEach(function (m) {
+      var f = idx[String(m.fecha || '').slice(0, 7)], c = /^Venta (web|tienda|manual)$/.exec(m.categoria || '');
+      if (!f || !c || m.tipo !== 'ingreso') return;
+      f[c[1]] += Number(m.monto) || 0; f.total += Number(m.monto) || 0;
+    });
+    return out;
+  }
+
+  // Lo que falta pagar o cobrar: primero lo que vence antes; `vencida` si ya pasó la fecha
+  function pendientesAdm(movs, hoy) {
+    var r = { lista: [], porPagar: 0, porCobrar: 0, vencidoPagar: 0, vencidoCobrar: 0 };
+    (movs || []).forEach(function (m) {
+      if (m.pagado_en) return;
+      var v = Number(m.monto) || 0, vencida = !!m.vence && m.vence < hoy, pagar = m.tipo === 'egreso';
+      r.lista.push(Object.assign({}, m, { vencida: vencida }));
+      if (pagar) { r.porPagar += v; if (vencida) r.vencidoPagar += v; } else { r.porCobrar += v; if (vencida) r.vencidoCobrar += v; }
+    });
+    r.lista.sort(function (a, b) { return (a.vence || '9999') < (b.vence || '9999') ? -1 : (a.vence || '9999') > (b.vence || '9999') ? 1 : 0; });
+    return r;
+  }
+
+  // Club: cuántos socios por estado, cuota mensual de los que están al día y reparto por plan y canal
+  function resumenClub(socios) {
+    var r = { al_dia: 0, moroso: 0, inactivo: 0, baja: 0, cuota: 0, planes: [], canales: [], activos: [] }, pl = {}, ca = {};
+    (socios || []).forEach(function (c) {
+      if (['al_dia', 'moroso', 'inactivo', 'baja'].indexOf(c.club_estado) < 0) return;
+      r[c.club_estado]++;
+      if (c.club_estado !== 'al_dia') return;
+      var v = Number(c.club_monto) || 0, p = c.club_plan || 'Sin plan', k = c.club_canal || 'sin canal';
+      r.cuota += v; r.activos.push(c);
+      (pl[p] = pl[p] || { nombre: p, n: 0, monto: 0 }).n++; pl[p].monto += v;
+      (ca[k] = ca[k] || { nombre: k, n: 0, monto: 0 }).n++; ca[k].monto += v;
+    });
+    var orden = function (o) { return Object.keys(o).map(function (k) { return o[k]; }).sort(function (a, b) { return b.n - a.n || b.monto - a.monto; }); };
+    r.planes = orden(pl); r.canales = orden(ca);
+    r.activos.sort(function (a, b) { return String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es'); });
+    return r;
+  }
+
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
+      mesesHasta: mesesHasta, flujoCaja: flujoCaja, ventasPorMes: ventasPorMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -503,7 +574,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   var sb = null;
   var VACIA = { id: null, nombre: '', canal: 'correo', asunto: '', cuerpo: '', html: null, segmento_id: null, destinatarios: [], estado: 'borrador' };
   var S = {
-    sesion: null, admin: false, listo: false,
+    sesion: null, admin: false, dueno: false, listo: false,
     vista: 'resumen',
     contactos: [], total: 0, q: '', origen: '', etiqueta: '', excluir: '', compras: '', club: '', estado: '', sel: {}, ficha: null,
     eventos: [],
@@ -517,6 +588,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     resultados: null,      // campana cuyo panel de resultados esta abierto
     cotizaciones: [], verCotizaciones: false,   // historial del cotizador y si la lista esta desplegada
     listaPrecios: [], catalogo: [], netos: { q: '', desc: 0, lineas: [] },   // calculador de netos para factura
+    adm: { tab: 'resumen', listo: false, movs: [], socios: [], eventos: [], f: { tipo: 'egreso' }, v: {} },   // administración (solo dueños)
     cotizacionDeCampana: null,                  // cotizacion que origino la campana abierta (para enlazarla al guardar)
     programar: null,       // 'YYYY-MM-DDTHH:MM' mientras se elige fecha y hora de envio
     importar: null,
@@ -629,6 +701,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     '.utwi .nt-item:hover{background:#fafbfc}.utwi .nt-item b{white-space:nowrap}',
     '.utwi input.nt-num{width:78px;padding:6px 8px;text-align:right}.utwi input.nt-nom{min-width:150px;padding:6px 8px}',
     '.utwi .tabla td.num,.utwi .tabla th.num{text-align:right;white-space:nowrap}',
+    '.utwi .neg,.utwi .kpi .neg{color:#a1102f}.utwi .kpi b span{font-size:inherit}',
     '.utwi .metrica{margin:14px 0}',
     '.utwi .pista{height:12px;border-radius:999px;background:#eef1f5;overflow:hidden;margin:6px 0 4px}',
     '.utwi .relleno{height:100%;border-radius:999px;transition:width .4s}',
@@ -689,11 +762,13 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   function entrar(sesion) {
     S.sesion = sesion; S.listo = true;
-    if (!sesion) { S.admin = false; pintar(); return; }
+    if (!sesion) { S.admin = false; S.dueno = false; pintar(); return; }
     sb.from('profiles').select('admin').eq('id', sesion.user.id).maybeSingle().then(function (r) {
       S.admin = !!(r.data && r.data.admin);
       pintar();
       if (S.admin) { cargarContactos(); cargarPlantillas(); cargarSegmentos(); cargarCampanas(); cargarMetricas(); cargarCola(); cargarEtiquetas(); cargarCotizaciones(); cargarListaPrecios(); }
+      // Administración: solo quien está en adm_duenos (lo decide la base, no este archivo)
+      if (S.admin) sb.rpc('es_dueno').then(function (d) { S.dueno = d.data === true; if (S.dueno) { pintar(); cargarAdmin(); } });
     });
   }
 
@@ -1387,7 +1462,8 @@ cuerpoHtml(personalizar(texto, contacto)) +
       return;
     }
 
-    var nav = MENU.map(function (m) {
+    if (S.vista === 'admin' && !S.dueno) S.vista = 'resumen';
+    var nav = MENU.concat(S.dueno ? [['admin', 'Administración']] : []).map(function (m) {
       var n = m[0] === 'contactos' ? (S.metricas ? S.metricas.total : S.contactos.length)
         : m[0] === 'campanas' ? S.campanas.length
         : m[0] === 'etiquetas' ? S.etiquetas.length
@@ -1403,6 +1479,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
       : S.vista === 'campana' ? vistaEditor()
       : S.vista === 'cotizador' ? vistaCotizador()
       : S.vista === 'netos' ? vistaNetos()
+      : S.vista === 'admin' ? vistaAdmin()
       : S.vista === 'plantillas' ? vistaPlantillas()
       : vistaHistorial();
 
@@ -2122,6 +2199,300 @@ cuerpoHtml(personalizar(texto, contacto)) +
     cada('[data-nt-quita]', function (b) { b.onclick = function () { n.lineas.splice(Number(b.getAttribute('data-nt-quita')), 1); netosGuardar(); pintar(); }; });
   }
 
+  // ---------- Administración (solo dueños: tabla adm_duenos, la base no le entrega nada a nadie más) ----------
+  function hoyLocal() { return fechaLocal(new Date()).slice(0, 10); }
+  function mesCorto(m) { return MESES[Number(m.slice(5, 7)) - 1].slice(0, 3) + ' ' + m.slice(2, 4); }
+  function fechaCorta(f) { return f ? f.slice(8, 10) + '-' + f.slice(5, 7) + '-' + f.slice(0, 4) : '—'; }
+  function soloNumero(v) { return Number(String(v == null ? '' : v).replace(/\D/g, '')) || 0; }
+  function platas(n) { return n < 0 ? '<span class="neg">−' + plata(-n) + '</span>' : plata(n); }
+
+  // el servidor entrega 1.000 filas por respuesta: se pide de a páginas
+  function leerTodo(armar) {
+    var filas = [];
+    function pagina(desde) {
+      return armar().range(desde, desde + 999).then(function (r) {
+        if (r.error) throw new Error(r.error.message);
+        filas = filas.concat(r.data || []);
+        return (r.data || []).length === 1000 ? pagina(desde + 1000) : filas;
+      });
+    }
+    return pagina(0);
+  }
+
+  function cargarAdmin() {
+    var desde = mesesHasta(hoyLocal().slice(0, 7), 13)[0] + '-01';   // 13 meses + todo lo pendiente
+    return Promise.all([
+      leerTodo(function () { return sb.from('adm_movimientos').select('*').or('pagado_en.is.null,pagado_en.gte.' + desde + ',fecha.gte.' + desde).order('id'); }),
+      sb.from('contactos').select('id,nombre,email,comuna,club_estado,club_canal,club_plan,club_monto,club_alta,club_ultimo_pago').not('club_estado', 'is', null).limit(1000),
+      sb.from('membresias_eventos').select('de,a,fecha').gte('fecha', desde).limit(1000),
+    ]).then(function (r) {
+      S.adm.movs = r[0]; S.adm.socios = r[1].data || []; S.adm.eventos = r[2].data || []; S.adm.listo = true;
+      if (S.vista === 'admin') pintar();
+    }).catch(function (e) {
+      S.adm.listo = true;
+      if (S.vista === 'admin') aviso('No pudimos leer la administración: ' + e.message, 'err');
+    });
+  }
+
+  function admCampo(rotulo, control) {   // el rótulo queda atado al campo por el id que trae el control
+    return '<div><label class="lbl" style="margin-top:0" for="' + (/ id="([^"]+)"/.exec(control) || [])[1] + '">' + rotulo + '</label>' + control + '</div>';
+  }
+  function admInput(grupo, clave, valor, extra) {
+    return '<input data-adm-' + grupo + '="' + clave + '" id="utwi-adm-' + grupo + '-' + clave + '" value="' + esc(valor == null ? '' : valor) + '" ' + (extra || '') + '>';
+  }
+  function admSelect(grupo, clave, valor, opciones) {
+    return '<select data-adm-' + grupo + '="' + clave + '" id="utwi-adm-' + grupo + '-' + clave + '">' + opciones.map(function (o) {
+      var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o;
+      return '<option value="' + esc(v) + '"' + (v === valor ? ' selected' : '') + '>' + esc(t) + '</option>';
+    }).join('') + '</select>';
+  }
+  function admQuien(m) {
+    return '<b>' + esc(m.contraparte || m.detalle || m.categoria || 'Sin nombre') + '</b>' +
+      '<div class="mini">' + esc([m.documento ? 'N° ' + m.documento : '', m.contraparte ? m.detalle : '', m.categoria].filter(Boolean).join(' · ')) + '</div>';
+  }
+
+  function vistaAdmin() {
+    var a = S.adm, hoy = hoyLocal();
+    var tabs = [['resumen', 'Resumen'], ['cuentas', 'Pagos y facturas'], ['flujo', 'Flujo de caja'], ['club', 'Club'], ['ventas', 'Ventas']];
+    return '<div class="cab"><h1>Administración</h1><span class="pill crim">Solo dueños</span><div class="sp">' +
+      (a.tab === 'ventas' ? '<button class="btn sec" id="utwi-adm-web"' + (S.ocupado ? ' disabled' : '') + '>Traer ventas web</button>' : '') +
+      '<button class="btn sec" id="utwi-adm-recargar">Actualizar</button></div></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">' + tabs.map(function (t) {
+        return '<button class="chip' + (a.tab === t[0] ? ' on' : '') + '" data-adm-tab="' + t[0] + '">' + t[1] + '</button>';
+      }).join('') + '</div>' +
+      (!a.listo ? '<p class="dim">Cargando…</p>'
+        : a.tab === 'cuentas' ? admCuentas(hoy) : a.tab === 'flujo' ? admFlujo(hoy) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : admResumen(hoy));
+  }
+
+  function admResumen(hoy) {
+    var a = S.adm, mes = hoy.slice(0, 7);
+    var fl = flujoCaja(a.movs, mes, 6), act = fl[5], pe = pendientesAdm(a.movs, hoy), rc = resumenClub(a.socios), vt = ventasPorMes(a.movs, mes, 1)[0];
+    var proximos = pe.lista.slice(0, 7).map(function (m) {
+      return '<div class="dato"><span>' + admQuien(m) + '</span><span style="text-align:right;white-space:nowrap"><b style="color:var(--tx)">' + plata(m.monto) + '</b><br>' +
+        '<span class="pill ' + (m.vencida ? 'crim' : m.tipo === 'egreso' ? 'warn' : 'ok') + '">' + (m.tipo === 'egreso' ? 'pagar' : 'cobrar') + ' · ' + (m.vence ? fechaCorta(m.vence) : 'sin fecha') + '</span></span></div>';
+    }).join('') || '<p class="mini">Nada pendiente de pago ni de cobro.</p>';
+    var meses = fl.map(function (f) {
+      return '<tr><td>' + mesCorto(f.mes) + '</td><td class="num">' + plata(f.ingreso) + '</td><td class="num">' + plata(f.egreso) + '</td><td class="num"><b>' + platas(f.neto) + '</b></td></tr>';
+    }).join('');
+    return '<div class="grid g4">' +
+      kpi(plata(act.ingreso), 'ingresos de ' + MESES[Number(mes.slice(5)) - 1]) +
+      kpi(plata(act.egreso), 'egresos del mes') +
+      kpi(platas(act.neto), 'flujo neto del mes') +
+      kpi(plata(vt.total), 'ventas del mes (web ' + plata(vt.web) + ' · tienda ' + plata(vt.tienda) + ' · manual ' + plata(vt.manual) + ')') +
+      '</div><div class="grid g4" style="margin-top:12px">' +
+      kpi(plata(pe.porPagar), 'por pagar' + (pe.vencidoPagar ? ' · <span class="neg">vencido ' + plata(pe.vencidoPagar) + '</span>' : '')) +
+      kpi(plata(pe.porCobrar), 'por cobrar' + (pe.vencidoCobrar ? ' · <span class="neg">vencido ' + plata(pe.vencidoCobrar) + '</span>' : '')) +
+      kpi(rc.al_dia, 'socios del club al día' + (rc.moroso ? ' · ' + rc.moroso + ' morosos' : '')) +
+      kpi(plata(rc.cuota), 'cuotas del club al mes') +
+      '</div><div class="grid g2" style="margin-top:12px">' +
+      '<div class="card"><h3>Próximos vencimientos</h3>' + proximos + '</div>' +
+      '<div class="card"><h3>Últimos 6 meses</h3><table class="tabla" style="margin-top:8px"><thead><tr><th>Mes</th><th class="num">Ingresos</th><th class="num">Egresos</th><th class="num">Neto</th></tr></thead><tbody>' + meses + '</tbody></table>' +
+      '<p class="ayuda">Cuenta lo ya pagado o cobrado, en el mes en que entró o salió la plata.</p></div></div>';
+  }
+
+  function admCuentas(hoy) {
+    var a = S.adm, f = a.f, pe = pendientesAdm(a.movs, hoy);
+    var pagar = f.tipo !== 'ingreso';
+    var vencido = function (n) { return n ? '<span class="neg">' + plata(n) + '</span>' : plata(0); };
+    var form = '<div class="card"><h3>Nueva factura o pago</h3><div class="grid g4" style="margin-top:10px">' +
+      admCampo('Tipo', admSelect('f', 'tipo', f.tipo, [['egreso', 'Por pagar (proveedor o gasto)'], ['ingreso', 'Por cobrar (cliente)']])) +
+      admCampo(pagar ? 'Proveedor' : 'Cliente', admInput('f', 'contraparte', f.contraparte, 'placeholder="' + (pagar ? 'Viña, transporte, arriendo…' : 'Nombre o empresa') + '"')) +
+      admCampo('N° de factura o boleta', admInput('f', 'documento', f.documento)) +
+      admCampo('Categoría', admSelect('f', 'categoria', f.categoria, pagar ? CAT_EGR : CAT_ING)) +
+      admCampo('Monto total ($)', admInput('f', 'monto', f.monto, 'inputmode="numeric" placeholder="0"')) +
+      admCampo('Fecha del documento', admInput('f', 'fecha', f.fecha || hoy, 'type="date"')) +
+      admCampo('Vence', admInput('f', 'vence', f.vence, 'type="date"')) +
+      admCampo('Detalle', admInput('f', 'detalle', f.detalle, 'placeholder="Opcional"')) +
+      '</div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px">' +
+      '<label style="display:flex;gap:7px;align-items:center"><input type="checkbox" style="width:16px;height:16px" data-adm-f="pagada" id="utwi-adm-f-pagada"' + (f.pagada ? ' checked' : '') + '> Ya está ' + (pagar ? 'pagada' : 'cobrada') + '</label>' +
+      (f.pagada ? '<span style="width:170px">' + admInput('f', 'pagado_en', f.pagado_en || hoy, 'type="date" aria-label="Fecha de pago"') + '</span>' : '') +
+      '<button class="btn" id="utwi-adm-guardar" style="margin-left:auto"' + (S.ocupado ? ' disabled' : '') + '>Guardar</button></div></div>';
+
+    var filas = pe.lista.map(function (m) {
+      return '<tr><td style="white-space:nowrap">' + (m.vence ? fechaCorta(m.vence) : '<span class="mini">sin fecha</span>') + (m.vencida ? '<br><span class="pill crim">Vencida</span>' : '') + '</td>' +
+        '<td><span class="pill ' + (m.tipo === 'egreso' ? 'warn' : 'ok') + '">' + (m.tipo === 'egreso' ? 'Por pagar' : 'Por cobrar') + '</span></td>' +
+        '<td>' + admQuien(m) + '</td><td class="num"><b>' + plata(m.monto) + '</b></td>' +
+        '<td style="text-align:right;white-space:nowrap"><button class="btn mini" data-adm-pagar="' + m.id + '">' + (m.tipo === 'egreso' ? 'Pagada' : 'Cobrada') + '</button> ' +
+        '<button class="btn sec mini" data-adm-borrar="' + m.id + '" aria-label="Borrar">×</button></td></tr>';
+    }).join('') || '<tr><td colspan="5" class="dim" style="padding:16px">No hay facturas pendientes.</td></tr>';
+
+    var hechas = a.movs.filter(function (m) { return m.pagado_en && m.origen === 'manual' && m.categoria !== 'Venta manual'; })
+      .sort(function (x, y) { return x.pagado_en < y.pagado_en ? 1 : x.pagado_en > y.pagado_en ? -1 : y.id - x.id; }).slice(0, 25).map(function (m) {
+        return '<tr><td style="white-space:nowrap">' + fechaCorta(m.pagado_en) + '</td><td><span class="pill gris">' + (m.tipo === 'egreso' ? 'Pagada' : 'Cobrada') + '</span></td>' +
+          '<td>' + admQuien(m) + '</td><td class="num">' + plata(m.monto) + '</td>' +
+          '<td style="text-align:right;white-space:nowrap"><button class="btn sec mini" data-adm-deshacer="' + m.id + '">Deshacer</button> ' +
+          '<button class="btn sec mini" data-adm-borrar="' + m.id + '" aria-label="Borrar">×</button></td></tr>';
+      }).join('');
+
+    return form + '<div class="grid g4" style="margin-top:12px">' +
+      kpi(plata(pe.porPagar), 'por pagar') + kpi(vencido(pe.vencidoPagar), 'por pagar ya vencido') +
+      kpi(plata(pe.porCobrar), 'por cobrar') + kpi(vencido(pe.vencidoCobrar), 'por cobrar ya vencido') + '</div>' +
+      '<div class="card" style="margin-top:12px"><h3>Pendientes</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Vence</th><th>Tipo</th><th>Proveedor o cliente</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div></div>' +
+      (hechas ? '<div class="card" style="margin-top:12px"><h3>Últimos pagos y cobros</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Fecha</th><th>Estado</th><th>Proveedor o cliente</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + hechas + '</tbody></table></div></div>' : '');
+  }
+
+  function admFlujo(hoy) {
+    var fl = flujoCaja(S.adm.movs, hoy.slice(0, 7), 12), tot = { ingreso: 0, egreso: 0, neto: 0 }, egr = {};
+    var COLS_ING = ['Venta web', 'Venta tienda', 'Venta manual', 'Club'], sumas = [0, 0, 0, 0, 0];
+    var filas = fl.map(function (f) {
+      var v = COLS_ING.map(function (c) { return f.ing[c] || 0; });
+      v.push(f.ingreso - v.reduce(function (x, y) { return x + y; }, 0));   // otros ingresos
+      v.forEach(function (x, i) { sumas[i] += x; });
+      tot.ingreso += f.ingreso; tot.egreso += f.egreso; tot.neto += f.neto;
+      Object.keys(f.egr).forEach(function (c) { egr[c] = (egr[c] || 0) + f.egr[c]; });
+      return '<tr><td>' + mesCorto(f.mes) + '</td>' + v.map(function (x) { return '<td class="num dim">' + (x ? plata(x) : '—') + '</td>'; }).join('') +
+        '<td class="num"><b>' + plata(f.ingreso) + '</b></td><td class="num">' + plata(f.egreso) + '</td><td class="num"><b>' + platas(f.neto) + '</b></td><td class="num">' + platas(f.acumulado) + '</td></tr>';
+    }).join('');
+    var porCat = Object.keys(egr).sort(function (x, y) { return egr[y] - egr[x]; }).map(function (c) {
+      return '<div class="dato"><span>' + esc(c) + '</span><b>' + plata(egr[c]) + '</b></div>';
+    }).join('') || '<p class="mini">Sin egresos pagados en el período.</p>';
+    return '<div class="card"><h3>Flujo de caja · últimos 12 meses</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:880px"><thead><tr><th>Mes</th>' +
+      '<th class="num">Web</th><th class="num">Tienda</th><th class="num">Manual</th><th class="num">Club</th><th class="num">Otros</th><th class="num">Ingresos</th><th class="num">Egresos</th><th class="num">Neto</th><th class="num">Acumulado</th></tr></thead>' +
+      '<tbody>' + filas + '<tr><td><b>Total</b></td>' + sumas.map(function (x) { return '<td class="num">' + plata(x) + '</td>'; }).join('') +
+      '<td class="num"><b>' + plata(tot.ingreso) + '</b></td><td class="num"><b>' + plata(tot.egreso) + '</b></td><td class="num"><b>' + platas(tot.neto) + '</b></td><td></td></tr></tbody></table></div>' +
+      '<p class="ayuda">Base caja: cada monto cuenta en el mes en que se pagó o se cobró; lo pendiente no entra hasta marcarlo. ' +
+      'El club es un estimado: la suma de las cuotas de los socios al día. Los egresos son los pagos que se registran en «Pagos y facturas».</p></div>' +
+      '<div class="card" style="margin-top:12px;max-width:520px"><h3>Egresos por categoría · 12 meses</h3>' + porCat + '</div>';
+  }
+
+  function admClub(hoy) {
+    var a = S.adm, rc = resumenClub(a.socios), porMes = {};
+    var meses = mesesHasta(hoy.slice(0, 7), 6);
+    meses.forEach(function (m) { porMes[m] = { altas: 0, bajas: 0 }; });
+    a.eventos.forEach(function (e) {
+      var p = porMes[String(e.fecha).slice(0, 7)]; if (!p) return;
+      if (e.a === 'baja') p.bajas++; else if (e.a === 'al_dia' && (!e.de || e.de === 'baja')) p.altas++;
+    });
+    var reparto = function (lista) {
+      return lista.map(function (p) { return '<div class="dato"><span>' + esc(p.nombre) + ' <span class="mini">· ' + p.n + ' socio' + (p.n === 1 ? '' : 's') + '</span></span><b>' + plata(p.monto) + '</b></div>'; }).join('') || '<p class="mini">Sin socios al día.</p>';
+    };
+    var activos = rc.activos.map(function (c) {
+      return '<tr><td><b>' + esc(c.nombre || c.email || 'Sin nombre') + '</b><div class="mini">' + esc(c.comuna || '') + '</div></td><td>' + esc(c.club_plan || '—') + '</td>' +
+        '<td class="num">' + (c.club_monto ? plata(c.club_monto) : '—') + '</td><td class="dim">' + esc(c.club_canal || '') + '</td>' +
+        '<td class="dim" style="white-space:nowrap">' + fechaCorta(c.club_alta) + '</td><td class="dim" style="white-space:nowrap">' + fechaCorta(c.club_ultimo_pago) + '</td></tr>';
+    }).join('');
+    return '<div class="grid g4">' +
+      kpi(rc.al_dia, 'socios al día') + kpi(plata(rc.cuota), 'cuotas al mes') +
+      kpi(rc.al_dia ? plata(rc.cuota / rc.al_dia) : '—', 'cuota promedio') +
+      kpi(rc.moroso + ' · ' + rc.inactivo + ' · ' + rc.baja, 'morosos · inactivos · bajas') + '</div>' +
+      '<div class="grid g3" style="margin-top:12px">' +
+      '<div class="card"><h3>Por plan</h3>' + reparto(rc.planes) + '</div>' +
+      '<div class="card"><h3>Por medio de cobro</h3>' + reparto(rc.canales) + '</div>' +
+      '<div class="card"><h3>Altas y bajas</h3>' + meses.slice().reverse().map(function (m) {
+        return '<div class="dato"><span>' + mesCorto(m) + '</span><span><span class="pill ok">+' + porMes[m].altas + '</span> <span class="pill gris">−' + porMes[m].bajas + '</span></span></div>';
+      }).join('') + '</div></div>' +
+      '<div class="card" style="margin-top:12px"><h3>Socios activos (' + rc.al_dia + ')</h3><div class="scroll" style="margin-top:8px"><table class="tabla" style="min-width:640px"><thead><tr><th>Socio</th><th>Plan</th><th class="num">Cuota</th><th>Cobro</th><th>Alta</th><th>Último pago</th></tr></thead><tbody>' +
+      (activos || '<tr><td colspan="6" class="dim" style="padding:16px">Sin socios al día.</td></tr>') + '</tbody></table></div>' +
+      '<p class="ayuda">Son los mismos datos del club que usa Contactos; se actualizan solos todos los días a las 6:30.</p></div>';
+  }
+
+  function admVentas(hoy) {
+    var a = S.adm, v = a.v, vm = ventasPorMes(a.movs, hoy.slice(0, 7), 12), tot = { web: 0, tienda: 0, manual: 0, total: 0 };
+    var form = '<div class="card"><h3>Agregar venta manual</h3><div class="grid g4" style="margin-top:10px">' +
+      admCampo('Fecha', admInput('v', 'fecha', v.fecha || hoy, 'type="date"')) +
+      admCampo('Cliente', admInput('v', 'contraparte', v.contraparte, 'placeholder="Nombre o empresa"')) +
+      admCampo('Monto total ($)', admInput('v', 'monto', v.monto, 'inputmode="numeric" placeholder="0"')) +
+      admCampo('Medio de pago', admSelect('v', 'medio', v.medio, ['Transferencia', 'Efectivo', 'Tarjeta', 'Otro'])) +
+      '</div><div class="grid g2" style="margin-top:10px">' +
+      admCampo('Qué se vendió', admInput('v', 'detalle', v.detalle, 'placeholder="6 Muelle Oculto Gran Reserva Carmenere"')) +
+      admCampo('N° de boleta o factura', admInput('v', 'documento', v.documento, 'placeholder="Opcional"')) +
+      '</div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px">' +
+      '<label style="display:flex;gap:7px;align-items:center"><input type="checkbox" style="width:16px;height:16px" data-adm-v="porcobrar" id="utwi-adm-v-porcobrar"' + (v.porcobrar ? ' checked' : '') + '> Todavía no la pagan (queda por cobrar)</label>' +
+      '<button class="btn" id="utwi-adm-venta" style="margin-left:auto"' + (S.ocupado ? ' disabled' : '') + '>Agregar venta</button></div></div>';
+    var filas = vm.slice().reverse().map(function (f) {
+      ['web', 'tienda', 'manual', 'total'].forEach(function (k) { tot[k] += f[k]; });
+      return '<tr><td style="white-space:nowrap">' + mesCorto(f.mes) + '</td><td class="num">' + (f.web ? plata(f.web) : '—') + '</td><td class="num">' + (f.tienda ? plata(f.tienda) : '—') + '</td>' +
+        '<td class="num">' + (f.manual ? plata(f.manual) : '—') + '</td><td class="num"><b>' + plata(f.total) + '</b></td></tr>';
+    }).join('');
+    var manuales = a.movs.filter(function (m) { return m.categoria === 'Venta manual'; })
+      .sort(function (x, y) { return x.fecha < y.fecha ? 1 : x.fecha > y.fecha ? -1 : y.id - x.id; }).slice(0, 30).map(function (m) {
+        return '<tr><td style="white-space:nowrap">' + fechaCorta(m.fecha) + '</td><td>' + admQuien(m) + '</td><td class="dim">' + esc(m.medio || '') + '</td>' +
+          '<td>' + (m.pagado_en ? '<span class="pill ok">Pagada</span>' : '<span class="pill warn">Por cobrar</span>') + '</td><td class="num"><b>' + plata(m.monto) + '</b></td>' +
+          '<td style="text-align:right;white-space:nowrap">' + (m.pagado_en ? '' : '<button class="btn mini" data-adm-pagar="' + m.id + '">Cobrada</button> ') +
+          '<button class="btn sec mini" data-adm-borrar="' + m.id + '" aria-label="Borrar">×</button></td></tr>';
+      }).join('') || '<tr><td colspan="6" class="dim" style="padding:16px">Todavía no hay ventas manuales.</td></tr>';
+    return form + '<div class="card" style="margin-top:12px"><h3>Ventas manuales</h3><div class="scroll" style="margin-top:8px"><table class="tabla" style="min-width:520px"><tbody>' + manuales + '</tbody></table></div></div>' +
+      '<div class="card" style="margin-top:12px"><h3>Ventas por canal · 12 meses</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla"><thead><tr><th>Mes</th><th class="num">Web</th><th class="num">Tienda</th><th class="num">Manual</th><th class="num">Total</th></tr></thead><tbody>' + filas +
+      '<tr><td><b>Total</b></td><td class="num"><b>' + plata(tot.web) + '</b></td><td class="num"><b>' + plata(tot.tienda) + '</b></td><td class="num"><b>' + plata(tot.manual) + '</b></td><td class="num"><b>' + plata(tot.total) + '</b></td></tr></tbody></table></div>' +
+      '<p class="ayuda"><b>Web</b>: pedidos pagados de uptowine.cl (se traen solos cada mañana; «Traer ventas web» lo hace al instante). <b>Tienda</b>: ventas del Emporio, un total por mes desde la planilla. <b>Manual</b>: las que se anotan aquí.</p></div>';
+  }
+
+  function admInsertar(fila, despues) {
+    if (!(fila.monto > 0)) return aviso('Falta el monto.', 'err');
+    S.ocupado = true; pintar();
+    sb.from('adm_movimientos').insert(fila).then(function (r) {
+      S.ocupado = false;
+      if (r.error) return aviso('No se pudo guardar: ' + r.error.message, 'err');
+      despues(); aviso('Guardado.'); cargarAdmin();
+    });
+  }
+  function admCambiar(id, cambios, texto) {
+    sb.from('adm_movimientos').update(cambios).eq('id', id).then(function (r) {
+      if (r.error) return aviso('No se pudo guardar: ' + r.error.message, 'err');
+      aviso(texto); cargarAdmin();
+    });
+  }
+  function conectarAdmin() {
+    if (S.vista !== 'admin') return;
+    var a = S.adm, hoy = hoyLocal();
+    var mov = function (id) { return a.movs.filter(function (m) { return String(m.id) === String(id); })[0]; };
+    cada('[data-adm-tab]', function (b) { b.onclick = function () { a.tab = b.getAttribute('data-adm-tab'); S.msj = ''; pintar(); }; });
+    if ($('utwi-adm-recargar')) $('utwi-adm-recargar').onclick = function () { cargarAdmin().then(function () { aviso('Datos actualizados.'); }); };
+    // los campos escriben directo en el estado; solo repinta lo que cambia el formulario (tipo, casillas)
+    ['f', 'v'].forEach(function (g) {
+      cada('[data-adm-' + g + ']', function (i) {
+        var k = i.getAttribute('data-adm-' + g), repinta = i.type === 'checkbox' || k === 'tipo';
+        i[repinta || i.tagName === 'SELECT' ? 'onchange' : 'oninput'] = function () {
+          a[g][k] = i.type === 'checkbox' ? i.checked : i.value;
+          if (k === 'tipo') a.f.categoria = '';
+          if (repinta) pintar();
+        };
+      });
+    });
+    if ($('utwi-adm-guardar')) $('utwi-adm-guardar').onclick = function () {
+      var f = a.f, egreso = f.tipo !== 'ingreso';
+      admInsertar({ tipo: egreso ? 'egreso' : 'ingreso', categoria: f.categoria || (egreso ? CAT_EGR[0] : CAT_ING[0]), origen: 'manual',
+        contraparte: (f.contraparte || '').trim() || null, documento: (f.documento || '').trim() || null, detalle: (f.detalle || '').trim() || null,
+        monto: soloNumero(f.monto), fecha: f.fecha || hoy, vence: f.vence || null, pagado_en: f.pagada ? (f.pagado_en || hoy) : null },
+        function () { a.f = { tipo: f.tipo }; });
+    };
+    if ($('utwi-adm-venta')) $('utwi-adm-venta').onclick = function () {
+      var v = a.v, fecha = v.fecha || hoy;
+      admInsertar({ tipo: 'ingreso', categoria: 'Venta manual', origen: 'manual', contraparte: (v.contraparte || '').trim() || null,
+        documento: (v.documento || '').trim() || null, detalle: (v.detalle || '').trim() || null, medio: v.medio || 'Transferencia',
+        monto: soloNumero(v.monto), fecha: fecha, pagado_en: v.porcobrar ? null : fecha },
+        function () { a.v = {}; });
+    };
+    cada('[data-adm-pagar]', function (b) {
+      b.onclick = function () {
+        var m = mov(b.getAttribute('data-adm-pagar')); if (!m) return;
+        var dia = window.prompt('¿Qué día se ' + (m.tipo === 'egreso' ? 'pagó' : 'cobró') + '? (AAAA-MM-DD)', hoy);
+        if (dia == null) return;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dia.trim()) || isNaN(new Date(dia.trim()).getTime())) return aviso('La fecha va como 2026-12-31.', 'err');
+        admCambiar(m.id, { pagado_en: dia.trim() }, m.tipo === 'egreso' ? 'Marcada como pagada.' : 'Marcada como cobrada.');
+      };
+    });
+    cada('[data-adm-deshacer]', function (b) { b.onclick = function () { admCambiar(b.getAttribute('data-adm-deshacer'), { pagado_en: null }, 'Volvió a pendientes.'); }; });
+    cada('[data-adm-borrar]', function (b) {
+      b.onclick = function () {
+        var m = mov(b.getAttribute('data-adm-borrar'));
+        if (!m || !window.confirm('¿Borrar "' + (m.contraparte || m.detalle || m.categoria) + '" por ' + plata(m.monto) + '? No se puede deshacer.')) return;
+        sb.from('adm_movimientos').delete().eq('id', m.id).then(function (r) {
+          if (r.error) return aviso('No se pudo borrar: ' + r.error.message, 'err');
+          aviso('Borrado.'); cargarAdmin();
+        });
+      };
+    });
+    if ($('utwi-adm-web')) $('utwi-adm-web').onclick = function () {
+      S.ocupado = true; aviso('Trayendo los pedidos pagados de la tienda web…');
+      sb.functions.invoke('intranet', { body: { accion: 'ventas-web' } }).then(function (r) {
+        S.ocupado = false; var d = r.data || {};
+        if (r.error || !d.ok) return aviso(d.error || (r.error && r.error.message) || 'No se pudo traer las ventas web.', 'err');
+        aviso('Ventas web al día: ' + (d.pedidos || 0) + ' pedidos pagados.'); cargarAdmin();
+      });
+    };
+  }
+
   function cargarCotizaciones() {
     return sb.from('cotizaciones').select('*').order('actualizado', { ascending: false }).limit(100).then(function (r) {
       S.cotizaciones = r.error ? [] : (r.data || []);
@@ -2363,6 +2734,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     montarCotizador();
     conectarCotizaciones();
     conectarNetos();
+    conectarAdmin();
     if ($('utwi-salir')) $('utwi-salir').onclick = function () { S.sel = {}; S.msj = ''; sb.auth.signOut(); };
 
     cada('[data-vista]', function (b) {
