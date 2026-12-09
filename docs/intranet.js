@@ -489,8 +489,8 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   // --- Administración (solo dueños): pagos, facturas, flujo de caja, club y ventas ---------
   // Todo lo que es plata es una fila de adm_movimientos: tipo ingreso|egreso, categoria, fecha
-  // (del documento o de la venta), vence, pagado_en (null = pendiente) y origen (manual|web|tienda|club).
-  var CAT_ING = ['Venta manual', 'Venta tienda', 'Venta web', 'Club', 'Otro ingreso'];
+  // (del documento o de la venta), vence, pagado_en (null = pendiente) y origen (manual|web|club).
+  var CAT_ING = ['Venta manual', 'Venta web', 'Club', 'Otro ingreso'];
   var CAT_EGR = ['Proveedores de vino', 'Despachos', 'Sueldos y honorarios', 'Arriendo y servicios', 'Impuestos', 'Marketing', 'Otro gasto'];
 
   // Los n meses 'YYYY-MM' que terminan en `hasta`, del más antiguo al más nuevo
@@ -514,16 +514,26 @@ cuerpoHtml(personalizar(texto, contacto)) +
     return out;
   }
 
-  // Ventas por canal según la fecha de la venta (esté cobrada o no)
+  // Ventas de Up to Wine por canal (web, club, manual) según la fecha de la venta, esté cobrada o no.
+  // El Emporio no entra aquí: es un negocio aparte.
   function ventasPorMes(movs, hasta, n) {
-    var idx = {};
-    var out = mesesHasta(hasta, n).map(function (m) { return (idx[m] = { mes: m, web: 0, tienda: 0, manual: 0, total: 0 }); });
+    var idx = {}, CANAL = { 'Venta web': 'web', 'Club': 'club', 'Venta manual': 'manual' };
+    var out = mesesHasta(hasta, n).map(function (m) { return (idx[m] = { mes: m, web: 0, club: 0, manual: 0, total: 0 }); });
     (movs || []).forEach(function (m) {
-      var f = idx[String(m.fecha || '').slice(0, 7)], c = /^Venta (web|tienda|manual)$/.exec(m.categoria || '');
+      var f = idx[String(m.fecha || '').slice(0, 7)], c = CANAL[m.categoria];
       if (!f || !c || m.tipo !== 'ingreso') return;
-      f[c[1]] += Number(m.monto) || 0; f.total += Number(m.monto) || 0;
+      f[c] += Number(m.monto) || 0; f.total += Number(m.monto) || 0;
     });
     return out;
+  }
+
+  // El Emporio es un negocio aparte (con otro socio): a Up to Wine solo le entra el COSTO de los
+  // vinos que se vendieron ahí. Cada mes de adm_emporio_mes pasa al flujo como un ingreso «Emporio».
+  function emporioMovs(emporio) {
+    return (emporio || []).filter(function (e) { return Number(e.costo_vinos) > 0; }).map(function (e) {
+      // ponytail: va con día 01 porque el flujo solo mira el mes
+      return { id: 'e' + e.mes, tipo: 'ingreso', categoria: 'Emporio', origen: 'tienda', fecha: e.mes + '-01', pagado_en: e.mes + '-01', monto: Number(e.costo_vinos) };
+    });
   }
 
   // Lo que falta pagar o cobrar: primero lo que vence antes; `vencida` si ya pasó la fecha
@@ -559,7 +569,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, flujoCaja: flujoCaja, ventasPorMes: ventasPorMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, flujoCaja: flujoCaja, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -588,7 +598,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     resultados: null,      // campana cuyo panel de resultados esta abierto
     cotizaciones: [], verCotizaciones: false,   // historial del cotizador y si la lista esta desplegada
     listaPrecios: [], catalogo: [], netos: { q: '', desc: 0, lineas: [] },   // calculador de netos para factura
-    adm: { tab: 'resumen', listo: false, movs: [], socios: [], eventos: [], f: { tipo: 'egreso' }, v: {} },   // administración (solo dueños)
+    adm: { tab: 'resumen', listo: false, movs: [], socios: [], eventos: [], emporio: [], f: { tipo: 'egreso' }, v: {} },   // administración (solo dueños)
     cotizacionDeCampana: null,                  // cotizacion que origino la campana abierta (para enlazarla al guardar)
     programar: null,       // 'YYYY-MM-DDTHH:MM' mientras se elige fecha y hora de envio
     importar: null,
@@ -2225,8 +2235,11 @@ cuerpoHtml(personalizar(texto, contacto)) +
       leerTodo(function () { return sb.from('adm_movimientos').select('*').or('pagado_en.is.null,pagado_en.gte.' + desde + ',fecha.gte.' + desde).order('id'); }),
       sb.from('contactos').select('id,nombre,email,comuna,club_estado,club_canal,club_plan,club_monto,club_alta,club_ultimo_pago').not('club_estado', 'is', null).limit(1000),
       sb.from('membresias_eventos').select('de,a,fecha').gte('fecha', desde).limit(1000),
+      sb.from('adm_emporio_mes').select('*').gte('mes', desde.slice(0, 7)).order('mes'),
     ]).then(function (r) {
-      S.adm.movs = r[0]; S.adm.socios = r[1].data || []; S.adm.eventos = r[2].data || []; S.adm.listo = true;
+      S.adm.emporio = r[3].data || [];
+      S.adm.movs = r[0].concat(emporioMovs(S.adm.emporio));   // al flujo entra solo el costo de los vinos
+      S.adm.socios = r[1].data || []; S.adm.eventos = r[2].data || []; S.adm.listo = true;
       if (S.vista === 'admin') pintar();
     }).catch(function (e) {
       S.adm.listo = true;
@@ -2253,7 +2266,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   function vistaAdmin() {
     var a = S.adm, hoy = hoyLocal();
-    var tabs = [['resumen', 'Resumen'], ['cuentas', 'Pagos y facturas'], ['flujo', 'Flujo de caja'], ['club', 'Club'], ['ventas', 'Ventas']];
+    var tabs = [['resumen', 'Resumen'], ['cuentas', 'Pagos y facturas'], ['flujo', 'Flujo de caja'], ['club', 'Club'], ['ventas', 'Ventas'], ['emporio', 'Emporio']];
     return '<div class="cab"><h1>Administración</h1><span class="pill crim">Solo dueños</span><div class="sp">' +
       (a.tab === 'ventas' ? '<button class="btn sec" id="utwi-adm-web"' + (S.ocupado ? ' disabled' : '') + '>Traer ventas web</button>' : '') +
       '<button class="btn sec" id="utwi-adm-recargar">Actualizar</button></div></div>' +
@@ -2261,7 +2274,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
         return '<button class="chip' + (a.tab === t[0] ? ' on' : '') + '" data-adm-tab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div>' +
       (!a.listo ? '<p class="dim">Cargando…</p>'
-        : a.tab === 'cuentas' ? admCuentas(hoy) : a.tab === 'flujo' ? admFlujo(hoy) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : admResumen(hoy));
+        : a.tab === 'cuentas' ? admCuentas(hoy) : a.tab === 'flujo' ? admFlujo(hoy) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : admResumen(hoy));
   }
 
   function admResumen(hoy) {
@@ -2278,7 +2291,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
       kpi(plata(act.ingreso), 'ingresos de ' + MESES[Number(mes.slice(5)) - 1]) +
       kpi(plata(act.egreso), 'egresos del mes') +
       kpi(platas(act.neto), 'flujo neto del mes') +
-      kpi(plata(vt.total), 'ventas del mes (web ' + plata(vt.web) + ' · tienda ' + plata(vt.tienda) + ' · manual ' + plata(vt.manual) + ')') +
+      kpi(plata(vt.total), 'ventas del mes (web ' + plata(vt.web) + ' · club ' + plata(vt.club) + ' · manual ' + plata(vt.manual) + ')') +
       '</div><div class="grid g4" style="margin-top:12px">' +
       kpi(plata(pe.porPagar), 'por pagar' + (pe.vencidoPagar ? ' · <span class="neg">vencido ' + plata(pe.vencidoPagar) + '</span>' : '')) +
       kpi(plata(pe.porCobrar), 'por cobrar' + (pe.vencidoCobrar ? ' · <span class="neg">vencido ' + plata(pe.vencidoCobrar) + '</span>' : '')) +
@@ -2333,7 +2346,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   function admFlujo(hoy) {
     var fl = flujoCaja(S.adm.movs, hoy.slice(0, 7), 12), tot = { ingreso: 0, egreso: 0, neto: 0 }, egr = {};
-    var COLS_ING = ['Venta web', 'Venta tienda', 'Venta manual', 'Club'], sumas = [0, 0, 0, 0, 0];
+    var COLS_ING = ['Venta web', 'Club', 'Venta manual', 'Emporio'], sumas = [0, 0, 0, 0, 0];
     var filas = fl.map(function (f) {
       var v = COLS_ING.map(function (c) { return f.ing[c] || 0; });
       v.push(f.ingreso - v.reduce(function (x, y) { return x + y; }, 0));   // otros ingresos
@@ -2347,11 +2360,11 @@ cuerpoHtml(personalizar(texto, contacto)) +
       return '<div class="dato"><span>' + esc(c) + '</span><b>' + plata(egr[c]) + '</b></div>';
     }).join('') || '<p class="mini">Sin egresos pagados en el período.</p>';
     return '<div class="card"><h3>Flujo de caja · últimos 12 meses</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:880px"><thead><tr><th>Mes</th>' +
-      '<th class="num">Web</th><th class="num">Tienda</th><th class="num">Manual</th><th class="num">Club</th><th class="num">Otros</th><th class="num">Ingresos</th><th class="num">Egresos</th><th class="num">Neto</th><th class="num">Acumulado</th></tr></thead>' +
+      '<th class="num">Web</th><th class="num">Club</th><th class="num">Manual</th><th class="num">Emporio</th><th class="num">Otros</th><th class="num">Ingresos</th><th class="num">Egresos</th><th class="num">Neto</th><th class="num">Acumulado</th></tr></thead>' +
       '<tbody>' + filas + '<tr><td><b>Total</b></td>' + sumas.map(function (x) { return '<td class="num">' + plata(x) + '</td>'; }).join('') +
       '<td class="num"><b>' + plata(tot.ingreso) + '</b></td><td class="num"><b>' + plata(tot.egreso) + '</b></td><td class="num"><b>' + platas(tot.neto) + '</b></td><td></td></tr></tbody></table></div>' +
       '<p class="ayuda">Base caja: cada monto cuenta en el mes en que se pagó o se cobró; lo pendiente no entra hasta marcarlo. ' +
-      'El club es un estimado: la suma de las cuotas de los socios al día. Los egresos son los pagos que se registran en «Pagos y facturas».</p></div>' +
+      'El club es un estimado: la suma de las cuotas de los socios al día. <b>Emporio</b> es solo el costo de los vinos vendidos ahí, que es lo que entra a Up to Wine (el detalle está en la pestaña Emporio). Los egresos son los pagos que se registran en «Pagos y facturas».</p></div>' +
       '<div class="card" style="margin-top:12px;max-width:520px"><h3>Egresos por categoría · 12 meses</h3>' + porCat + '</div>';
   }
 
@@ -2387,7 +2400,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   }
 
   function admVentas(hoy) {
-    var a = S.adm, v = a.v, vm = ventasPorMes(a.movs, hoy.slice(0, 7), 12), tot = { web: 0, tienda: 0, manual: 0, total: 0 };
+    var a = S.adm, v = a.v, vm = ventasPorMes(a.movs, hoy.slice(0, 7), 12), tot = { web: 0, club: 0, manual: 0, total: 0 };
     var form = '<div class="card"><h3>Agregar venta manual</h3><div class="grid g4" style="margin-top:10px">' +
       admCampo('Fecha', admInput('v', 'fecha', v.fecha || hoy, 'type="date"')) +
       admCampo('Cliente', admInput('v', 'contraparte', v.contraparte, 'placeholder="Nombre o empresa"')) +
@@ -2400,8 +2413,8 @@ cuerpoHtml(personalizar(texto, contacto)) +
       '<label style="display:flex;gap:7px;align-items:center"><input type="checkbox" style="width:16px;height:16px" data-adm-v="porcobrar" id="utwi-adm-v-porcobrar"' + (v.porcobrar ? ' checked' : '') + '> Todavía no la pagan (queda por cobrar)</label>' +
       '<button class="btn" id="utwi-adm-venta" style="margin-left:auto"' + (S.ocupado ? ' disabled' : '') + '>Agregar venta</button></div></div>';
     var filas = vm.slice().reverse().map(function (f) {
-      ['web', 'tienda', 'manual', 'total'].forEach(function (k) { tot[k] += f[k]; });
-      return '<tr><td style="white-space:nowrap">' + mesCorto(f.mes) + '</td><td class="num">' + (f.web ? plata(f.web) : '—') + '</td><td class="num">' + (f.tienda ? plata(f.tienda) : '—') + '</td>' +
+      ['web', 'club', 'manual', 'total'].forEach(function (k) { tot[k] += f[k]; });
+      return '<tr><td style="white-space:nowrap">' + mesCorto(f.mes) + '</td><td class="num">' + (f.web ? plata(f.web) : '—') + '</td><td class="num">' + (f.club ? plata(f.club) : '—') + '</td>' +
         '<td class="num">' + (f.manual ? plata(f.manual) : '—') + '</td><td class="num"><b>' + plata(f.total) + '</b></td></tr>';
     }).join('');
     var manuales = a.movs.filter(function (m) { return m.categoria === 'Venta manual'; })
@@ -2412,9 +2425,36 @@ cuerpoHtml(personalizar(texto, contacto)) +
           '<button class="btn sec mini" data-adm-borrar="' + m.id + '" aria-label="Borrar">×</button></td></tr>';
       }).join('') || '<tr><td colspan="6" class="dim" style="padding:16px">Todavía no hay ventas manuales.</td></tr>';
     return form + '<div class="card" style="margin-top:12px"><h3>Ventas manuales</h3><div class="scroll" style="margin-top:8px"><table class="tabla" style="min-width:520px"><tbody>' + manuales + '</tbody></table></div></div>' +
-      '<div class="card" style="margin-top:12px"><h3>Ventas por canal · 12 meses</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla"><thead><tr><th>Mes</th><th class="num">Web</th><th class="num">Tienda</th><th class="num">Manual</th><th class="num">Total</th></tr></thead><tbody>' + filas +
-      '<tr><td><b>Total</b></td><td class="num"><b>' + plata(tot.web) + '</b></td><td class="num"><b>' + plata(tot.tienda) + '</b></td><td class="num"><b>' + plata(tot.manual) + '</b></td><td class="num"><b>' + plata(tot.total) + '</b></td></tr></tbody></table></div>' +
-      '<p class="ayuda"><b>Web</b>: pedidos pagados de uptowine.cl (se traen solos cada mañana; «Traer ventas web» lo hace al instante). <b>Tienda</b>: ventas del Emporio, un total por mes desde la planilla. <b>Manual</b>: las que se anotan aquí.</p></div>';
+      '<div class="card" style="margin-top:12px"><h3>Ventas por mes · 12 meses</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla"><thead><tr><th>Mes</th><th class="num">Web</th><th class="num">Club</th><th class="num">Manual</th><th class="num">Total</th></tr></thead><tbody>' + filas +
+      '<tr><td><b>Total</b></td><td class="num"><b>' + plata(tot.web) + '</b></td><td class="num"><b>' + plata(tot.club) + '</b></td><td class="num"><b>' + plata(tot.manual) + '</b></td><td class="num"><b>' + plata(tot.total) + '</b></td></tr></tbody></table></div>' +
+      '<p class="ayuda"><b>Web</b>: pedidos pagados de uptowine.cl (se traen solos cada mañana; «Traer ventas web» lo hace al instante). <b>Club</b>: cuotas de los socios al día (estimado mensual). <b>Manual</b>: las que se anotan aquí. El Emporio es un negocio aparte y tiene su propia pestaña.</p></div>';
+  }
+
+  // El Emporio aparte: sus ventas no son de Up to Wine; a Up to Wine le entra el costo de los vinos.
+  function admEmporio(hoy) {
+    var porMes = {}, tot = { bot: 0, vv: 0, cv: 0, vd: 0 };
+    S.adm.emporio.forEach(function (e) { porMes[e.mes] = e; });
+    var n = function (e, k) { return e ? Number(e[k]) || 0 : 0; };
+    var act = porMes[hoy.slice(0, 7)];
+    var filas = mesesHasta(hoy.slice(0, 7), 12).reverse().map(function (m) {
+      var e = porMes[m];
+      if (!e) return '<tr><td style="white-space:nowrap">' + mesCorto(m) + '</td><td colspan="6" class="mini">sin datos</td></tr>';
+      tot.bot += n(e, 'botellas'); tot.vv += n(e, 'ventas_vinos'); tot.cv += n(e, 'costo_vinos'); tot.vd += n(e, 'ventas_delicias');
+      return '<tr><td style="white-space:nowrap">' + mesCorto(m) + '</td><td class="num dim">' + n(e, 'botellas') + '</td><td class="num">' + plata(n(e, 'ventas_vinos')) + '</td>' +
+        '<td class="num"><b>' + plata(n(e, 'costo_vinos')) + '</b></td><td class="num dim">' + plata(n(e, 'ventas_vinos') - n(e, 'costo_vinos')) + '</td>' +
+        '<td class="num dim">' + plata(n(e, 'ventas_delicias')) + '</td><td class="num">' + plata(n(e, 'ventas_vinos') + n(e, 'ventas_delicias')) + '</td></tr>';
+    }).join('');
+    return '<div class="grid g4">' +
+      kpi(plata(n(act, 'costo_vinos')), 'entra a Up to Wine en ' + MESES[Number(hoy.slice(5, 7)) - 1] + ' (costo de los vinos vendidos)') +
+      kpi(plata(n(act, 'ventas_vinos')), 'ventas de vinos del Emporio en el mes') +
+      kpi(plata(n(act, 'ventas_delicias')), 'ventas de delicias en el mes') +
+      kpi(act && act.actualizado ? fechaCorta(String(act.actualizado).slice(0, 10)) : '—', 'última lectura de la planilla') + '</div>' +
+      '<div class="card" style="margin-top:12px"><h3>Emporio · 12 meses</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:760px"><thead><tr><th>Mes</th><th class="num">Unidades</th><th class="num">Ventas vinos</th>' +
+      '<th class="num">Costo vinos → Up to Wine</th><th class="num">Margen vinos</th><th class="num">Ventas delicias</th><th class="num">Total Emporio</th></tr></thead><tbody>' + filas +
+      '<tr><td><b>Total</b></td><td class="num">' + tot.bot + '</td><td class="num"><b>' + plata(tot.vv) + '</b></td><td class="num"><b>' + plata(tot.cv) + '</b></td><td class="num">' + plata(tot.vv - tot.cv) + '</td>' +
+      '<td class="num">' + plata(tot.vd) + '</td><td class="num"><b>' + plata(tot.vv + tot.vd) + '</b></td></tr></tbody></table></div>' +
+      '<p class="ayuda">El Emporio es un negocio aparte. A Up to Wine le entra solo el <b>costo de los vinos</b> vendidos ahí: es la columna «Emporio» del flujo de caja. Las ventas del Emporio y las delicias no se suman a las ventas de Up to Wine. ' +
+      'Los datos salen de la planilla «Emporio 2026» (columnas COSTOS y VENTAS de cada mes); un vino sin costo anotado en la planilla suma $0 al costo.</p></div>';
   }
 
   function admInsertar(fila, despues) {
