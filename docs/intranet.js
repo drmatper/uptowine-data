@@ -629,9 +629,12 @@ cuerpoHtml(personalizar(texto, contacto)) +
         if (!m) v = { v: 'falta', nota_cruce: 'No aparece en ' + donde };
         else {
           usadas[ids[0]] = 1;
+          // Plan anual (regla del dueño): el importe del mes es el cobro anual ÷ 12. Se reconoce porque
+          // la pasarela cobra 8 o más veces el importe; calza si la doceava parte es el importe (± $1).
+          var cobro = Number(m.monto) || 0, imp = Number(p.importe), anual = cobro >= imp * 8, alMes = anual ? Math.round(cobro / 12) : Math.round(cobro);
           v = m.estado !== 'al_dia' ? { v: 'alerta', nota_cruce: 'En ' + donde + ' figura ' + String(ESTADO_CLUB[m.estado] || m.estado).toLowerCase() }
-            : Math.round(Number(m.monto) || 0) !== Math.round(Number(p.importe)) ? { v: 'monto', nota_cruce: 'Al día, pero en ' + donde + ' paga ' + plata(m.monto) }
-            : { v: 'ok', nota_cruce: 'Al día en ' + donde };
+            : Math.abs(alMes - Math.round(imp)) > (anual ? 1 : 0) ? { v: 'monto', nota_cruce: 'Al día, pero en ' + donde + ' paga ' + plata(cobro) + (anual ? ' al año (' + plata(alMes) + ' al mes)' : '') }
+            : { v: 'ok', nota_cruce: 'Al día en ' + donde + (anual ? ' · plan anual de ' + plata(cobro) : '') };
           v.monto_pasarela = Number(m.monto) || 0;
           v.ultimo_pago = m.ultimo_pago || null;
         }
@@ -2511,7 +2514,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
       '<div class="card" style="margin-top:12px"><h3>Socios de ' + mesLargo(mes) + ' (' + visibles.length + ')</h3><div class="scroll" style="margin-top:8px;max-height:640px"><table class="tabla" style="min-width:940px"><thead><tr><th>Socio</th><th class="num">Importe</th><th>Medio de pago</th><th>Estado del mes</th><th>Nota</th>' +
       (ultimo ? '<th>Cruce con la pasarela</th>' : '') + '<th></th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
       '<p class="ayuda">Cada mes tiene su propia lista. El importe, el medio de pago, el estado y la nota se cambian aquí mismo y se guardan solos. Suman a las cuotas del mes los socios con importe que no estén impagos, en pausa ni de baja. ' +
-      '«Preparar» copia esta lista al mes siguiente, sin los que se dieron de baja.' + (ultimo ? ' El cruce busca a cada socio de Reveniu o Mercado Pago en su pasarela (por correo, celular o RUT); PAT y transferencia no tienen cruce automático.' : '') + '</p></div>' +
+      'Los planes anuales van con el cobro anual dividido en 12. «Preparar» copia esta lista al mes siguiente, sin los que se dieron de baja.' + (ultimo ? ' El cruce busca a cada socio de Reveniu o Mercado Pago en su pasarela (por correo, celular o RUT); PAT y transferencia no tienen cruce automático.' : '') + '</p></div>' +
       (sobran ? '<div class="card" style="margin-top:12px"><h3>Pagan en Reveniu o Mercado Pago y la lista no lo explica (' + val.sobrantes.length + ')</h3><div class="scroll" style="margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Persona</th><th>Pasarela</th><th>Plan</th><th class="num">Monto</th><th>Último cobro</th></tr></thead><tbody>' + sobran + '</tbody></table></div></div>' : '');
   }
   function conectarClub() {
