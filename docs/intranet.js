@@ -567,9 +567,65 @@ cuerpoHtml(personalizar(texto, contacto)) +
     return r;
   }
 
+  // --- Club: manda la planilla «club de amigos» (adm_club_socios) y se cruza con las pasarelas ---
+  var MODO_CANAL = { REVENIU: 'reveniu', MERCADO: 'mercadopago' };
+  function clavesPersona(p) {   // por dónde se reconoce a la misma persona en dos listas: correo, celular (8 dígitos) y RUT
+    var k = [], e = String(p.email || '').trim().toLowerCase(), f = String(p.celular || '').replace(/\D/g, '').slice(-8), r = rutNormalizar(p.rut || '');
+    if (e) k.push('e:' + e);
+    if (f.length === 8) k.push('f:' + f);
+    if (r) k.push('r:' + r);
+    return k;
+  }
+  // Socios de la planilla con la forma de los contactos del CRM, para reutilizar resumenClub.
+  // Cuenta como socio que paga el que tiene importe; «SIN PAGO» queda fuera de las cuotas.
+  function sociosDePlanilla(planilla) {
+    return (planilla || []).map(function (p) {
+      var modo = String(p.modo_pago || '').trim();
+      return { nombre: p.nombre, email: p.email, comuna: p.comuna, club_estado: Number(p.importe) > 0 ? 'al_dia' : null,
+        club_plan: p.plan, club_monto: p.importe, club_canal: modo ? modo.toUpperCase() : 'Sin medio anotado' };
+    });
+  }
+  // Cada socio de la planilla contra su suscripción en Reveniu o Mercado Pago:
+  //   ok = al día y mismo monto · monto = al día con otro monto · alerta = la pasarela no lo tiene al día
+  //   falta = no aparece · manual = PAT o transferencia (no hay con qué cruzar) · sinpago
+  // `sobrantes`: suscripciones al día en la pasarela que ningún socio de la planilla explica.
+  function validarClub(planilla, membresias) {
+    var M = membresias || [], idx = {}, idxP = {}, usadas = {}, cuenta = { ok: 0, monto: 0, alerta: 0, falta: 0, manual: 0, sinpago: 0 };
+    M.forEach(function (m, i) { clavesPersona(m.contacto || {}).forEach(function (k) { (idx[k] = idx[k] || []).push(i); }); });
+    var filas = (planilla || []).map(function (p) {
+      var modo = String(p.modo_pago || '').trim().toUpperCase(), canal = MODO_CANAL[modo], donde = canal === 'reveniu' ? 'Reveniu' : 'Mercado Pago', v;
+      clavesPersona(p).forEach(function (k) { idxP[k] = modo || 'sin medio de pago'; });
+      if (!(Number(p.importe) > 0)) v = { v: 'sinpago', nota: 'Sin pago' };
+      else if (!canal) v = { v: 'manual', nota: modo ? 'Sin cruce automático (' + modo + ')' : 'Sin medio de pago anotado' };
+      else {
+        var cand = {};
+        clavesPersona(p).forEach(function (k) { (idx[k] || []).forEach(function (i) { if (M[i].canal === canal && !usadas[i]) cand[i] = 1; }); });
+        var ids = Object.keys(cand).map(Number).sort(function (a, b) {   // primero la que está al día; después, el pago más reciente
+          return (M[b].estado === 'al_dia') - (M[a].estado === 'al_dia') || String(M[b].ultimo_pago || '').localeCompare(String(M[a].ultimo_pago || ''));
+        });
+        var m = M[ids[0]];
+        if (!m) v = { v: 'falta', nota: 'No aparece en ' + donde };
+        else {
+          usadas[ids[0]] = 1;
+          v = m.estado !== 'al_dia' ? { v: 'alerta', nota: 'En ' + donde + ' figura ' + String(ESTADO_CLUB[m.estado] || m.estado).toLowerCase() }
+            : Math.round(Number(m.monto) || 0) !== Math.round(Number(p.importe)) ? { v: 'monto', nota: 'Al día, pero en ' + donde + ' paga ' + plata(m.monto) }
+            : { v: 'ok', nota: 'Al día en ' + donde };
+          v.ultimo_pago = m.ultimo_pago || null;
+        }
+      }
+      cuenta[v.v]++;
+      return Object.assign({}, p, v);
+    });
+    var sobrantes = M.filter(function (m, i) { return m.estado === 'al_dia' && !usadas[i] && (m.canal === 'reveniu' || m.canal === 'mercadopago'); }).map(function (m) {
+      var enPlanilla = clavesPersona(m.contacto || {}).map(function (k) { return idxP[k]; }).filter(Boolean)[0];
+      return Object.assign({}, m, { nota: enPlanilla ? 'En la planilla figura con ' + enPlanilla : 'No está en la planilla' });
+    });
+    return { filas: filas, cuenta: cuenta, sobrantes: sobrantes };
+  }
+
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, flujoCaja: flujoCaja, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, flujoCaja: flujoCaja, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -598,7 +654,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     resultados: null,      // campana cuyo panel de resultados esta abierto
     cotizaciones: [], verCotizaciones: false,   // historial del cotizador y si la lista esta desplegada
     listaPrecios: [], catalogo: [], netos: { q: '', desc: 0, lineas: [] },   // calculador de netos para factura
-    adm: { tab: 'resumen', listo: false, movs: [], socios: [], eventos: [], emporio: [], f: { tipo: 'egreso' }, v: {} },   // administración (solo dueños)
+    adm: { tab: 'resumen', listo: false, movs: [], socios: [], eventos: [], emporio: [], planilla: [], membresias: [], f: { tipo: 'egreso' }, v: {} },   // administración (solo dueños)
     cotizacionDeCampana: null,                  // cotizacion que origino la campana abierta (para enlazarla al guardar)
     programar: null,       // 'YYYY-MM-DDTHH:MM' mientras se elige fecha y hora de envio
     importar: null,
@@ -2236,7 +2292,12 @@ cuerpoHtml(personalizar(texto, contacto)) +
       sb.from('contactos').select('id,nombre,email,comuna,club_estado,club_canal,club_plan,club_monto,club_alta,club_ultimo_pago').not('club_estado', 'is', null).limit(1000),
       sb.from('membresias_eventos').select('de,a,fecha').gte('fecha', desde).limit(1000),
       sb.from('adm_emporio_mes').select('*').gte('mes', desde.slice(0, 7)).order('mes'),
+      sb.from('adm_club_socios').select('*').order('mes', { ascending: false }).limit(1000),
+      sb.from('membresias').select('canal,plan,monto,estado,alta,ultimo_pago,contacto:contactos(nombre,email,celular,rut)').in('canal', ['reveniu', 'mercadopago']).limit(1000),
     ]).then(function (r) {
+      var pl = r[4].data || [];   // manda la última pestaña cargada de la planilla
+      S.adm.planilla = pl.filter(function (p) { return p.mes === pl[0].mes; }).sort(function (x, y) { return x.id - y.id; });
+      S.adm.membresias = r[5].data || [];
       S.adm.emporio = r[3].data || [];
       S.adm.movs = r[0].concat(emporioMovs(S.adm.emporio));   // al flujo entra solo el costo de los vinos
       S.adm.socios = r[1].data || []; S.adm.eventos = r[2].data || []; S.adm.listo = true;
@@ -2279,7 +2340,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   function admResumen(hoy) {
     var a = S.adm, mes = hoy.slice(0, 7);
-    var fl = flujoCaja(a.movs, mes, 6), act = fl[5], pe = pendientesAdm(a.movs, hoy), rc = resumenClub(a.socios), vt = ventasPorMes(a.movs, mes, 1)[0];
+    var fl = flujoCaja(a.movs, mes, 6), act = fl[5], pe = pendientesAdm(a.movs, hoy), rc = resumenClub(a.planilla.length ? sociosDePlanilla(a.planilla) : a.socios), vt = ventasPorMes(a.movs, mes, 1)[0];
     var proximos = pe.lista.slice(0, 7).map(function (m) {
       return '<div class="dato"><span>' + admQuien(m) + '</span><span style="text-align:right;white-space:nowrap"><b style="color:var(--tx)">' + plata(m.monto) + '</b><br>' +
         '<span class="pill ' + (m.vencida ? 'crim' : m.tipo === 'egreso' ? 'warn' : 'ok') + '">' + (m.tipo === 'egreso' ? 'pagar' : 'cobrar') + ' · ' + (m.vence ? fechaCorta(m.vence) : 'sin fecha') + '</span></span></div>';
@@ -2364,11 +2425,52 @@ cuerpoHtml(personalizar(texto, contacto)) +
       '<tbody>' + filas + '<tr><td><b>Total</b></td>' + sumas.map(function (x) { return '<td class="num">' + plata(x) + '</td>'; }).join('') +
       '<td class="num"><b>' + plata(tot.ingreso) + '</b></td><td class="num"><b>' + plata(tot.egreso) + '</b></td><td class="num"><b>' + platas(tot.neto) + '</b></td><td></td></tr></tbody></table></div>' +
       '<p class="ayuda">Base caja: cada monto cuenta en el mes en que se pagó o se cobró; lo pendiente no entra hasta marcarlo. ' +
-      'El club es un estimado: la suma de las cuotas de los socios al día. <b>Emporio</b> es solo el costo de los vinos vendidos ahí, que es lo que entra a Up to Wine (el detalle está en la pestaña Emporio). Los egresos son los pagos que se registran en «Pagos y facturas».</p></div>' +
+      'El club es la suma de los importes de la planilla «club de amigos». <b>Emporio</b> es solo el costo de los vinos vendidos ahí, que es lo que entra a Up to Wine (el detalle está en la pestaña Emporio). Los egresos son los pagos que se registran en «Pagos y facturas».</p></div>' +
       '<div class="card" style="margin-top:12px;max-width:520px"><h3>Egresos por categoría · 12 meses</h3>' + porCat + '</div>';
   }
 
+  // Club según la planilla (manda la planilla), con cada socio cruzado contra Reveniu y Mercado Pago
   function admClub(hoy) {
+    var a = S.adm;
+    if (!a.planilla.length) return admClubCrm(hoy);
+    var rc = resumenClub(sociosDePlanilla(a.planilla)), val = validarClub(a.planilla, a.membresias), c = val.cuenta;
+    var mes = a.planilla[0].mes, rotulo = MESES[Number(mes.slice(5, 7)) - 1] + ' ' + mes.slice(0, 4);
+    var cruzables = c.ok + c.monto + c.alerta + c.falta, ORDEN = { alerta: 0, falta: 1, monto: 2, manual: 3, sinpago: 4, ok: 5 };
+    var PILL = { ok: ['ok', 'Validado'], monto: ['warn', 'Monto distinto'], alerta: ['crim', 'Revisar'], falta: ['crim', 'No aparece'], manual: ['gris', 'Sin cruce'], sinpago: ['gris', 'Sin pago'] };
+    var reparto = function (lista) {
+      return lista.map(function (p) { return '<div class="dato"><span>' + esc(p.nombre) + ' <span class="mini">· ' + p.n + ' socio' + (p.n === 1 ? '' : 's') + '</span></span><b>' + plata(p.monto) + '</b></div>'; }).join('');
+    };
+    var filas = val.filas.slice().sort(function (x, y) { return ORDEN[x.v] - ORDEN[y.v] || String(x.nombre).localeCompare(String(y.nombre), 'es'); }).map(function (p) {
+      return '<tr><td><b>' + esc(p.nombre || p.email || 'Sin nombre') + '</b><div class="mini">' + esc(p.comuna || '') + '</div></td><td>' + esc(p.plan || '—') + '</td>' +
+        '<td class="num">' + (Number(p.importe) > 0 ? plata(p.importe) : '—') + '</td><td class="dim">' + esc(p.modo_pago || '—') + '</td>' +
+        '<td><span class="pill ' + PILL[p.v][0] + '">' + PILL[p.v][1] + '</span><div class="mini">' + esc(p.nota) + '</div></td>' +
+        '<td class="dim" style="white-space:nowrap">' + (p.ultimo_pago ? fechaCorta(p.ultimo_pago) : '') + '</td></tr>';
+    }).join('');
+    var sobran = val.sobrantes.map(function (m) {
+      var k = m.contacto || {};
+      return '<tr><td><b>' + esc(k.nombre || k.email || 'Sin nombre') + '</b><div class="mini">' + esc(m.nota) + '</div></td><td class="dim">' + (m.canal === 'reveniu' ? 'Reveniu' : 'Mercado Pago') + '</td>' +
+        '<td>' + esc(m.plan || '—') + '</td><td class="num">' + (m.monto ? plata(m.monto) : '—') + '</td><td class="dim" style="white-space:nowrap">' + fechaCorta(m.ultimo_pago) + '</td></tr>';
+    }).join('');
+    return '<div class="grid g4">' +
+      kpi(rc.al_dia, 'socios que pagan · planilla de ' + rotulo) + kpi(plata(rc.cuota), 'cuotas al mes según la planilla') +
+      kpi(c.ok + ' de ' + cruzables, 'validados contra Reveniu y Mercado Pago') +
+      kpi(c.monto + c.alerta + c.falta + val.sobrantes.length, 'diferencias por revisar') + '</div>' +
+      '<div class="grid g3" style="margin-top:12px">' +
+      '<div class="card"><h3>Por plan</h3>' + reparto(rc.planes) + '</div>' +
+      '<div class="card"><h3>Por medio de pago</h3>' + reparto(rc.canales) + '</div>' +
+      '<div class="card"><h3>Validación</h3>' +
+      [['Validados (al día y mismo monto)', c.ok], ['Al día con otro monto', c.monto], ['La pasarela no lo tiene al día', c.alerta], ['No aparece en la pasarela', c.falta],
+        ['PAT, transferencia o sin medio (sin cruce)', c.manual], ['Sin pago', c.sinpago], ['Pagan en la pasarela y la planilla no lo explica', val.sobrantes.length]].map(function (x) {
+        return '<div class="dato"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>';
+      }).join('') + '</div></div>' +
+      '<div class="card" style="margin-top:12px"><h3>Socios de la planilla (' + val.filas.length + ')</h3><div class="scroll" style="margin-top:8px;max-height:560px"><table class="tabla" style="min-width:760px"><thead><tr><th>Socio</th><th>Plan</th><th class="num">Importe</th><th>Pago</th><th>Validación</th><th>Último cobro</th></tr></thead><tbody>' +
+      filas + '</tbody></table></div>' +
+      '<p class="ayuda">Manda la planilla «club de amigos» (pestaña de ' + rotulo + '). Cada socio con pago por Reveniu o Mercado Pago se busca en esa pasarela por correo, celular o RUT y se compara el estado y el monto. PAT y transferencia no tienen cruce automático.</p></div>' +
+      (sobran ? '<div class="card" style="margin-top:12px"><h3>Pagan en Reveniu o Mercado Pago y la planilla no lo explica (' + val.sobrantes.length + ')</h3><div class="scroll" style="margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Persona</th><th>Pasarela</th><th>Plan</th><th class="num">Monto</th><th>Último cobro</th></tr></thead><tbody>' + sobran + '</tbody></table></div></div>' : '');
+  }
+
+  // Sin planilla cargada: lo que dicen las pasarelas (CRM)
+  function admClubCrm(hoy) {
     var a = S.adm, rc = resumenClub(a.socios), porMes = {};
     var meses = mesesHasta(hoy.slice(0, 7), 6);
     meses.forEach(function (m) { porMes[m] = { altas: 0, bajas: 0 }; });
@@ -2427,7 +2529,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     return form + '<div class="card" style="margin-top:12px"><h3>Ventas manuales</h3><div class="scroll" style="margin-top:8px"><table class="tabla" style="min-width:520px"><tbody>' + manuales + '</tbody></table></div></div>' +
       '<div class="card" style="margin-top:12px"><h3>Ventas por mes · 12 meses</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla"><thead><tr><th>Mes</th><th class="num">Web</th><th class="num">Club</th><th class="num">Manual</th><th class="num">Total</th></tr></thead><tbody>' + filas +
       '<tr><td><b>Total</b></td><td class="num"><b>' + plata(tot.web) + '</b></td><td class="num"><b>' + plata(tot.club) + '</b></td><td class="num"><b>' + plata(tot.manual) + '</b></td><td class="num"><b>' + plata(tot.total) + '</b></td></tr></tbody></table></div>' +
-      '<p class="ayuda"><b>Web</b>: pedidos pagados de uptowine.cl (se traen solos cada mañana; «Traer ventas web» lo hace al instante). <b>Club</b>: cuotas de los socios al día (estimado mensual). <b>Manual</b>: las que se anotan aquí. El Emporio es un negocio aparte y tiene su propia pestaña.</p></div>';
+      '<p class="ayuda"><b>Web</b>: pedidos pagados de uptowine.cl (se traen solos cada mañana; «Traer ventas web» lo hace al instante). <b>Club</b>: importes de los socios según la planilla «club de amigos». <b>Manual</b>: las que se anotan aquí. El Emporio es un negocio aparte y tiene su propia pestaña.</p></div>';
   }
 
   // El Emporio aparte: sus ventas no son de Up to Wine; a Up to Wine le entra el costo de los vinos.
