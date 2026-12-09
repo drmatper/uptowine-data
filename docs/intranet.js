@@ -604,7 +604,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   function copiaMes(planilla, mes) {
     return (planilla || []).filter(function (p) { return p.estado !== 'baja'; }).map(function (p) {
       return { mes: mes, nombre: p.nombre, email: p.email || null, celular: p.celular || null, rut: p.rut || null, comuna: p.comuna || null,
-        plan: p.plan || null, importe: Number(p.importe) || 0, modo_pago: p.modo_pago || null, despacho: p.despacho || null };
+        plan: p.plan || null, importe: Number(p.importe) || 0, modo_pago: p.modo_pago || null, despacho: p.despacho || null, cobro_junto: p.cobro_junto || null };
     });
   }
   // Cada socio de la planilla contra su suscripción en Reveniu o Mercado Pago:
@@ -614,31 +614,42 @@ cuerpoHtml(personalizar(texto, contacto)) +
   function validarClub(planilla, membresias) {
     var M = membresias || [], idx = {}, idxP = {}, usadas = {}, cuenta = { ok: 0, monto: 0, alerta: 0, falta: 0, manual: 0, sinpago: 0 };
     M.forEach(function (m, i) { clavesPersona(m.contacto || {}).forEach(function (k) { (idx[k] = idx[k] || []).push(i); }); });
+    // Pago conjunto: los socios con el mismo `cobro_junto` pagan con UNA suscripción (p. ej. el hijo
+    // paga la suya y la de su padre). Se cruzan como uno solo: suma de importes contra ese cobro.
+    var grupos = {}, hecho = {};
+    (planilla || []).forEach(function (p) { if (p.cobro_junto) (grupos[p.cobro_junto] = grupos[p.cobro_junto] || []).push(p); });
+    var cruzar = function (claves, canal, imp) {
+      var donde = canal === 'reveniu' ? 'Reveniu' : 'Mercado Pago', cand = {}, v;
+      claves.forEach(function (k) { (idx[k] || []).forEach(function (i) { if (M[i].canal === canal && !usadas[i]) cand[i] = 1; }); });
+      var ids = Object.keys(cand).map(Number).sort(function (a, b) {   // primero la que está al día; después, el pago más reciente
+        return (M[b].estado === 'al_dia') - (M[a].estado === 'al_dia') || String(M[b].ultimo_pago || '').localeCompare(String(M[a].ultimo_pago || ''));
+      });
+      var m = M[ids[0]];
+      if (!m) return { v: 'falta', nota_cruce: 'No aparece en ' + donde };
+      usadas[ids[0]] = 1;
+      // Plan anual (regla del dueño): el importe del mes es el cobro anual ÷ 12. Se reconoce porque
+      // la pasarela cobra 8 o más veces el importe; calza si la doceava parte es el importe (± $1).
+      var cobro = Number(m.monto) || 0, anual = cobro >= imp * 8, alMes = anual ? Math.round(cobro / 12) : Math.round(cobro);
+      v = m.estado !== 'al_dia' ? { v: 'alerta', nota_cruce: 'En ' + donde + ' figura ' + String(ESTADO_CLUB[m.estado] || m.estado).toLowerCase() }
+        : Math.abs(alMes - Math.round(imp)) > (anual ? 1 : 0) ? { v: 'monto', nota_cruce: 'Al día, pero en ' + donde + ' paga ' + plata(cobro) + (anual ? ' al año (' + plata(alMes) + ' al mes)' : '') }
+        : { v: 'ok', nota_cruce: 'Al día en ' + donde + (anual ? ' · plan anual de ' + plata(cobro) : '') };
+      v.monto_pasarela = cobro; v.ultimo_pago = m.ultimo_pago || null;
+      return v;
+    };
     var filas = (planilla || []).map(function (p) {
-      var modo = String(p.modo_pago || '').trim().toUpperCase(), canal = MODO_CANAL[modo], donde = canal === 'reveniu' ? 'Reveniu' : 'Mercado Pago', v;
+      var modo = String(p.modo_pago || '').trim().toUpperCase(), canal = MODO_CANAL[modo], g = p.cobro_junto && grupos[p.cobro_junto].length > 1 ? grupos[p.cobro_junto] : null, v;
       clavesPersona(p).forEach(function (k) { idxP[k] = modo || 'sin medio de pago'; });
       if (!(Number(p.importe) > 0)) v = { v: 'sinpago', nota_cruce: 'Sin pago' };
       else if (!canal) v = { v: 'manual', nota_cruce: modo ? 'Sin cruce automático (' + modo + ')' : 'Sin medio de pago anotado' };
-      else {
-        var cand = {};
-        clavesPersona(p).forEach(function (k) { (idx[k] || []).forEach(function (i) { if (M[i].canal === canal && !usadas[i]) cand[i] = 1; }); });
-        var ids = Object.keys(cand).map(Number).sort(function (a, b) {   // primero la que está al día; después, el pago más reciente
-          return (M[b].estado === 'al_dia') - (M[a].estado === 'al_dia') || String(M[b].ultimo_pago || '').localeCompare(String(M[a].ultimo_pago || ''));
-        });
-        var m = M[ids[0]];
-        if (!m) v = { v: 'falta', nota_cruce: 'No aparece en ' + donde };
-        else {
-          usadas[ids[0]] = 1;
-          // Plan anual (regla del dueño): el importe del mes es el cobro anual ÷ 12. Se reconoce porque
-          // la pasarela cobra 8 o más veces el importe; calza si la doceava parte es el importe (± $1).
-          var cobro = Number(m.monto) || 0, imp = Number(p.importe), anual = cobro >= imp * 8, alMes = anual ? Math.round(cobro / 12) : Math.round(cobro);
-          v = m.estado !== 'al_dia' ? { v: 'alerta', nota_cruce: 'En ' + donde + ' figura ' + String(ESTADO_CLUB[m.estado] || m.estado).toLowerCase() }
-            : Math.abs(alMes - Math.round(imp)) > (anual ? 1 : 0) ? { v: 'monto', nota_cruce: 'Al día, pero en ' + donde + ' paga ' + plata(cobro) + (anual ? ' al año (' + plata(alMes) + ' al mes)' : '') }
-            : { v: 'ok', nota_cruce: 'Al día en ' + donde + (anual ? ' · plan anual de ' + plata(cobro) : '') };
-          v.monto_pasarela = Number(m.monto) || 0;
-          v.ultimo_pago = m.ultimo_pago || null;
+      else if (g) {
+        if (!hecho[p.cobro_junto]) {
+          var todas = [], suma = 0;
+          g.forEach(function (q) { suma += Number(q.importe) || 0; todas = todas.concat(clavesPersona(q)); });
+          hecho[p.cobro_junto] = cruzar(todas, canal, suma);
+          hecho[p.cobro_junto].nota_cruce += ' · un solo cobro por ' + g.length + ' socios (' + plata(suma) + ')';
         }
-      }
+        v = Object.assign({}, hecho[p.cobro_junto]);
+      } else v = cruzar(clavesPersona(p), canal, Number(p.importe));
       cuenta[v.v]++;
       return Object.assign({}, p, v);
     });
