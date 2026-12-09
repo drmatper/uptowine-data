@@ -2498,7 +2498,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
       admCampo('Correo', admInput('n', 'email', n.email, 'type="email"')) + admCampo('Celular', admInput('n', 'celular', n.celular, 'inputmode="tel"')) +
       admCampo('Comuna', admInput('n', 'comuna', n.comuna)) + admCampo('Nota', admInput('n', 'nota', n.nota)) +
       '</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn sec" id="utwi-cs-cancelar">Cancelar</button><button class="btn" id="utwi-cs-crear"' + (S.ocupado ? ' disabled' : '') + '>Agregar</button></div></div>';
-    return '<div class="card" style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">' +
+    return '<div class="card" style="display:flex;flex-direction:row;gap:10px;align-items:flex-end;flex-wrap:wrap">' +
       '<div><label class="lbl" style="margin-top:0" for="utwi-cs-mes">Planilla del mes</label><select id="utwi-cs-mes" style="width:auto;min-width:190px">' + opciones(meses.map(function (m) { return [m, mesLargo(m)]; }), mes) + '</select></div>' +
       '<div><label class="lbl" style="margin-top:0" for="utwi-cs-ver">Ver</label><select id="utwi-cs-ver" style="width:auto">' + opciones([['todos', 'Todos'], ['dif', 'Con diferencias'], ['nopagan', 'No suman al mes']], a.clubVer) + '</select></div>' +
       '<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="utwi-cs-nuevo">+ Agregar socio</button>' +
