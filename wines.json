@@ -3003,6 +3003,29 @@
     "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/78687341"
   },
   {
+    "name": "Creado X un Viticultor Carménère",
+    "winery": "OWM",
+    "image": "",
+    "url": "https://uptowine.cl/creado-x-un-viticultor-carmenere",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2017",
+        "cepa": "100% Carménère",
+        "valle": "Valle de Colchagua",
+        "grad": "14,5%",
+        "crianza": "Cosecha en junio, con el viñedo prácticamente sin hojas; despalillado en zaranda y descube temprano; 24 meses en barricas de 4º uso",
+        "nota": "Hojas de tabaco, aceitunas negras y frutos negros. En boca tiene una textura untuosa, con algo de mora y carácter de café elaborado, y un final largo, maduro y dulce.",
+        "premios": "92 pts James Suckling",
+        "revista": "https://online.fliphtml5.com/votjo/gdxa/"
+      }
+    ],
+    "opina": "Carménère 100 % de Colchagua, cosecha 2017, un ensayo de Jaime Núñez Sunkel, cofundador de OWM, a contrapelo de la cosecha temprana que hoy se aplica a la cepa: vendimió en junio, con el viñedo casi sin hojas, buscando más volumen y jugosidad sin taninos añadidos. Tras 24 meses en barricas de 4º uso huele a hojas de tabaco, aceitunas negras y frutos negros. Con 14,5 %, es untuoso, con algo de mora y carácter de café, y un final largo, maduro y dulce.",
+    "sugiere": "Pato Confitado, Risotto de Champiñones, Estofado de Conejo a la Cacerola, Ragú de Cordero con Pappardelle, Pastel de Choclo. Su textura untuosa y su final maduro van con carnes de sabor profundo y cocción lenta, y sus notas de tabaco y aceituna, con los hongos. Servir a 15–17 °C. La revista lo propone con confit de pato, ciervo con salsa de frutos rojos, raviolis de pato con hongos y trufas, risotto de setas, conejo a la mostaza, lasaña de cordero y quesos semimaduros."
+  },
+  {
     "name": "Creado X un Viticultor Field Blend",
     "winery": "OWM",
     "image": "",
@@ -3024,6 +3047,98 @@
     ],
     "opina": "Ocho cepas en partes iguales —Merlot, Tempranillo, Malbec, Syrah, Petite Sirah, Petit Verdot, Cabernet Sauvignon y Carménère— cosechadas juntas y cofermentadas en estanque de acero: el Field Blend 2017 de Colchagua es el ensayo personal de Jaime Núñez Sunkel, cofundador de OWM, inspirado en el Douro portugués. Sus 24 meses en barricas de 4º uso suman algo de vainilla y caramelo a las hojas de té, el grafito y los frutos negros. Tiene 14,5 %, tanino rugoso y largo, y una concentración que da grosor en boca.",
     "sugiere": "Costillar de Vacuno a la BBQ, Osobuco Braseado al Vino Tinto, Plateada al Horno con Puré de Zapallo, Bife Ancho a la Parrilla, Ragú de Cordero con Pappardelle. Su tanino rugoso y su concentración piden grasa, proteína y cocciones largas, que lo vuelven sedoso en la boca. Servir a 16–18 °C, mejor hacia los 16 °C, porque sus 14,5 % de alcohol se notan más si el vino se entibia."
+  },
+  {
+    "name": "Creado X un Viticultor Malbec",
+    "winery": "OWM",
+    "image": "",
+    "url": "https://uptowine.cl/creado-x-un-viticultor-malbec",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2017",
+        "cepa": "Malbec",
+        "valle": "Valle de Colchagua",
+        "grad": "13,5%",
+        "crianza": "Desgrane a mano y pisoneos muy suaves, para mantener bayas completas en fermentación; se separó el tercio final del prensado; 24 meses en barricas de 4º uso",
+        "nota": "Intensidad media a media +. En nariz, frutos rojos, granada y leves notas dulces como vainilla y caramelo. Fresco, con rica acidez, buena cobertura en boca y final largo, sin embargo ligero.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/ecnr/"
+      }
+    ],
+    "opina": "Malbec de Colchagua, cosecha 2017, de la primera vendimia de bodega de Jaime Núñez Sunkel, cofundador de OWM, con uvas del viñedo de OWM. La idea nació de un vino de maceración carbónica: desgranó a mano y pisó muy suave para fermentar con bayas enteras, y de ahí su fruta roja y su frescor. Los 24 meses en barricas de 4º uso suman leves notas de vainilla y caramelo. Con 13,5 %, tiene rica acidez, buena cobertura en boca y un final largo, aunque ligero.",
+    "sugiere": "Entraña a la Parrilla, Empanadas de Pino, Costillar de Cerdo a la BBQ, Lasaña Boloñesa, Tabla de Quesos y Embutidos. Es un Malbec fresco y de final ligero: su rica acidez limpia la grasa de la parrilla y del cerdo, y su fruta roja acompaña el pino y las salsas de tomate sin necesidad de platos muy pesados. Servir a 15–17 °C, hacia el lado bajo del rango para cuidar su frescor."
+  },
+  {
+    "name": "Creado X un Viticultor Syrah",
+    "winery": "OWM",
+    "image": "",
+    "url": "https://uptowine.cl/creado-x-un-viticultor-syrah",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2017",
+        "cepa": "100% Syrah",
+        "valle": "Valle de Colchagua",
+        "grad": "14,2%",
+        "crianza": "Fermentación con 35% de raquis (raspón); 24 meses en barrica francesa de 4º uso",
+        "nota": "Color rojo rubí intenso, con expresiva nariz de frutos negros maduros. De densa fruta negra, con taninos atractivos y jugosos. Es un vino potente pero sensual, con buena longitud en boca y final sedoso.",
+        "premios": "92 pts James Suckling",
+        "revista": "https://online.fliphtml5.com/votjo/yvbn/"
+      }
+    ],
+    "opina": "Syrah 100 % de Colchagua, cosecha 2017, uno de los ensayos de Creado X, la marca personal de Jaime Núñez Sunkel, cofundador de OWM. Fermentó con 35 % de raquis, el escobajo del racimo, que según la revista da más textura al paladar y sensación de frescura, y después pasó 24 meses en barrica francesa de 4º uso. Con 14,2 %, es un tinto potente y estructurado: nariz expresiva de frutos negros maduros, fruta negra densa, taninos jugosos, buena longitud y final sedoso.",
+    "sugiere": "Costillar de Vacuno a la BBQ, Cordero al Horno con Romero, Entrecot a la Pimienta, Anticuchos a la Parrilla, Lasaña Boloñesa. Su fruta negra densa y su potencia piden carnes con grasa y fuego, que sus taninos jugosos acompañan sin secar la boca. Servir a 16–18 °C. La revista lo propone con carnes de vacuno, cordero, lasagna de asado de tira y quesos maduros."
+  },
+  {
+    "name": "Creado X un Viticultor Tempranillo",
+    "winery": "OWM",
+    "image": "",
+    "url": "https://uptowine.cl/creado-x-un-viticultor-tempranillo",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2017",
+        "cepa": "Tempranillo",
+        "valle": "Valle de Colchagua",
+        "grad": "14,5%",
+        "crianza": "Maceración del mosto en cámara de frío antes de la fermentación; 24 meses en barricas de 4º uso",
+        "nota": "Intensidad media a media +, donde predominan aromas a frutos rojos como guinda, cereza madura y berries deshidratados. Cálido en boca, de taninos sinuosos, con buena cobertura y persistencia.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/ecnr/"
+      }
+    ],
+    "opina": "Tempranillo de Colchagua, cosecha 2017, del proyecto personal de Jaime Núñez Sunkel, cofundador de OWM, con uvas del viñedo de OWM. Buscó más color y persistencia que en sus versiones anteriores con OWM: riego deficitario, regulación de carga, racimos hacia el sol de la mañana y maceración del mosto en cámara de frío antes de fermentar. Tras 24 meses en barricas de 4º uso muestra guinda, cereza madura y berries deshidratados. Es cálido en boca (14,5 %), de taninos sinuosos, con buena cobertura y persistencia.",
+    "sugiere": "Cordero al Horno con Romero, Lomo Vetado a la Parrilla, Plateada al Horno con Puré de Zapallo, Fabada Asturiana, Tabla de Quesos y Embutidos. Es un tinto cálido y persistente: la proteína y la grasa del cordero y del vacuno acomodan sus taninos, y su fruta roja madura acompaña las cocciones largas y los embutidos. Servir a 16–18 °C y no más, porque con 14,5 % el alcohol se impone si el vino se entibia."
+  },
+  {
+    "name": "Creado X un Viticultor Touriga Nacional",
+    "winery": "OWM",
+    "image": "",
+    "url": "https://uptowine.cl/creado-x-un-viticultor-touriga-nacional",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2018",
+        "cepa": "100% Touriga Nacional",
+        "valle": "Valle de Colchagua",
+        "grad": "13,5%",
+        "crianza": "Dos barricas, una de ellas fermentada con 50% de racimos completos; 12 meses en barrica francesa de 4º uso",
+        "nota": "Color rojo violeta intenso. Se destacan aromas a higos secos, frutos negros, notas terrosas y flores como violeta, algo de anís y regaliz. Ligeramente granulado en el paladar, pero de taninos amables, jugoso y fresco. Buen final de boca y frescor.",
+        "premios": "90 pts James Suckling",
+        "revista": "https://online.fliphtml5.com/votjo/yvbn/"
+      }
+    ],
+    "opina": "Touriga Nacional 100 % de Colchagua, cosecha 2018: una cepa portuguesa de la que, según la revista, hay menos de seis hectáreas en Chile. Jaime Núñez Sunkel, cofundador de OWM, hizo solo dos barricas, una de ellas fermentada con 50 % de racimos completos, y lo crió 12 meses en barrica francesa de 4º uso. Con 13,5 %, huele a higos secos, frutos negros, violeta, anís y regaliz, con notas terrosas; en boca es ligeramente granulado, de taninos amables, jugoso y fresco.",
+    "sugiere": "Charquicán con Huevo Frito, Estofado de Conejo a la Cacerola, Pato Confitado, Lomo de Cerdo a las Finas Hierbas, Tabla de Quesos y Embutidos. Es un tinto jugoso y fresco, de taninos amables: acompaña carnes blancas y de caza sin taparlas, y sus notas terrosas calzan con los guisos de olla. Servir a 15–17 °C. La revista lo propone con carnes blancas, carne de caza, embutidos, charquicán y quesos semimaduros."
   },
   {
     "name": "Dagaz Camino Blend",
@@ -12050,6 +12165,29 @@
     "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/78762938"
   },
   {
+    "name": "Trabun Los Sospechosos II Garnacha/Syrah",
+    "winery": "Trabun",
+    "image": "",
+    "url": "https://uptowine.cl/trabun-los-sospechosos-ii-garnachasyrah",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2015",
+        "cepa": "75% Grenache y 25% Syrah",
+        "valle": "Itata y Cachapoal",
+        "grad": "14,5%",
+        "crianza": "Grenache: 36 meses en barricas neutras de roble. Syrah: solo 12 meses. Vinificación tradicional de tintos, con maceración en frío por cuatro días y hasta 21 días de encubado",
+        "nota": "Rojo violeta intenso y brillante. En nariz, frutas rojas y negras, notas cárnicas y de pimienta negra. Equilibrado, de buena acidez y taninos suaves, con un potencial de guarda de 8 años. Especial para acompañar todas tus fechorías.",
+        "premios": "92 pts La Cav",
+        "revista": "https://online.fliphtml5.com/votjo/djyq/"
+      }
+    ],
+    "opina": "Grenache en un 75 % y Syrah en un 25 %, de Itata y Cachapoal, cosecha 2015: la segunda versión de Los Sospechosos, el colectivo de Sergio Avendaño, Daniela Rojas y Felipe García. La Grenache, de San Nicolás, pasó 36 meses en barricas neutras que redondean y doman su tanino; el Syrah, solo doce, para sumar fruta negra fresca. Rojo violeta intenso y brillante, con frutas rojas y negras, notas cárnicas y pimienta negra; equilibrado, de buena acidez, taninos suaves y 14,5 %.",
+    "sugiere": "Empanadas de Pino, Tabla de Quesos y Embutidos, Costillar de Cerdo a la BBQ, Lomo Vetado a la Parrilla, Estofado de Conejo a la Cacerola. Su buena acidez corta la grasa de carnes y embutidos, y sus notas cárnicas y de pimienta negra hacen eco en el pino. Servir a 15–17 °C. La revista lo propone con una jugosa empanada de pino, charcutería, vacuno y cerdo de grasa media alta y carnes de caza como jabalí o venado."
+  },
+  {
     "name": "Trabun Orchestra",
     "winery": "Trabun",
     "image": "",
@@ -12420,6 +12558,29 @@
     "opina": "Syrah 100 % de Requínoa, en Cachapoal Andes, uno de los sectores más fríos del valle. Soloist es la línea técnica de Trabun: como un músico frente a su instrumento, el enólogo Sergio Avendaño frente a una sola cepa. La 2015 pasó 15 meses en barricas usadas de segundo y tercer uso, madera que oxigena y suaviza sin imponer su sabor: moras y grosellas sobre notas de cuero, café y un fondo mineral, con 14 %, volumen medio, taninos suaves, buena acidez y estructura.",
     "sugiere": "Osobuco Braseado al Vino Tinto, Cazuela de Vacuno, Costillar de Vacuno a la BBQ, Lomo Vetado a la Parrilla, Paella Valenciana. La cocción larga y la grasa de la carne redondean el tanino del Syrah, y su buena acidez limpia el paladar entre bocados. Servir a 16–18 °C. La revista lo propone con cazuela de osobuco, arroz a la valenciana, punta de ganso o lomo liso a la parrilla.",
     "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/78734071"
+  },
+  {
+    "name": "Trabun Star Drummer Syrah",
+    "winery": "Trabun",
+    "image": "",
+    "url": "https://uptowine.cl/trabun-star-drummer-syrah",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2016",
+        "cepa": "100% Syrah",
+        "valle": "Cachapoal Andes",
+        "grad": "14%",
+        "crianza": "12 meses en barrica francesa de 2do uso",
+        "nota": "Rojo violeta. En nariz, salvaje y animal, con grafito, moras e higos. En boca, tánico pero amable, equilibrado en estructura y acidez.",
+        "premios": "94 pts La Cav",
+        "revista": "https://online.fliphtml5.com/votjo/auyo/"
+      }
+    ],
+    "opina": "Syrah 100 % de Cachapoal Andes, cosecha 2016, del proyecto personal de Sergio Avendaño, enólogo de Trabun y baterista. Nace en Requínoa, uno de los sectores más fríos del valle, a 500 metros de altura, en una vendimia marcada por la lluvia. Sus 12 meses en barrica francesa de segundo uso pulen el tanino sin cargarlo de madera. Rojo violeta, de nariz salvaje y animal, con grafito, moras e higos; en boca es tánico pero amable, equilibrado en estructura y acidez, con 14 %.",
+    "sugiere": "Pizza de Carne y Pepperoni, Tabla de Quesos y Embutidos, Bife Ancho a la Parrilla, Anticuchos a la Parrilla, Empanadas de Pino. Su tanino, presente pero amable, se apoya en la grasa y la proteína de embutidos, quesos y carnes a la brasa, y la acidez limpia el paladar. Servir a 16–18 °C. La revista lo propone con pizza de masa reposada, un picoteo de quesos y charcutería o cortes de carnes rojas, con rock clásico a todo volumen."
   },
   {
     "name": "Trabun Unplugged Carignan",
