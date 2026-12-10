@@ -577,6 +577,14 @@ cuerpoHtml(personalizar(texto, contacto)) +
     if (r) k.push('r:' + r);
     return k;
   }
+  // Mismo nombre aunque uno venga más corto («Leyla Gaibur» y «Leyla Soraya Gaibur Becerra»): todas las
+  // palabras del más corto están en el más largo, con al menos dos palabras. Sirve cuando la persona
+  // tiene otra ficha (otro correo) en la pasarela.
+  function mismoNombre(a, b) {
+    var t = function (n) { return String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z]+/).filter(function (x) { return x.length > 2; }); };
+    var A = t(a), B = t(b), corto = A.length <= B.length ? A : B, largo = corto === A ? B : A;
+    return corto.length >= 2 && corto.every(function (x) { return largo.indexOf(x) >= 0; });
+  }
   // La planilla es mensual (adm_club_socios, una lista por mes) y se edita en la intranet.
   // estado: '' sin revisar · al_dia · impago · baja (dio de baja ese mes) · nuevo · pausa
   var ESTADOS_SOCIO = [['', 'Sin revisar'], ['al_dia', 'Al día'], ['nuevo', 'Nuevo este mes'], ['impago', 'Impago'], ['pausa', 'En pausa'], ['baja', 'Dio de baja este mes']];
@@ -619,9 +627,10 @@ cuerpoHtml(personalizar(texto, contacto)) +
     // paga la suya y la de su padre). Se cruzan como uno solo: suma de importes contra ese cobro.
     var grupos = {}, hecho = {};
     (planilla || []).forEach(function (p) { if (p.cobro_junto) (grupos[p.cobro_junto] = grupos[p.cobro_junto] || []).push(p); });
-    var cruzar = function (claves, canal, imp) {
+    var cruzar = function (personas, canal, imp) {
       var donde = canal === 'reveniu' ? 'Reveniu' : 'Mercado Pago', cand = {}, v;
-      claves.forEach(function (k) { (idx[k] || []).forEach(function (i) { if (M[i].canal === canal && !usadas[i]) cand[i] = 1; }); });
+      personas.forEach(function (q) { clavesPersona(q).forEach(function (k) { (idx[k] || []).forEach(function (i) { if (M[i].canal === canal && !usadas[i]) cand[i] = 1; }); }); });
+      M.forEach(function (m, i) { if (m.canal === canal && !usadas[i] && personas.some(function (q) { return mismoNombre(q.nombre, (m.contacto || {}).nombre); })) cand[i] = 1; });
       var ids = Object.keys(cand).map(Number).sort(function (a, b) {   // primero la que está al día; después, el pago más reciente
         return (M[b].estado === 'al_dia') - (M[a].estado === 'al_dia') || String(M[b].ultimo_pago || '').localeCompare(String(M[a].ultimo_pago || ''));
       });
@@ -644,13 +653,13 @@ cuerpoHtml(personalizar(texto, contacto)) +
       else if (!canal) v = { v: 'manual', nota_cruce: modo ? 'Sin cruce automático (' + modo + ')' : 'Sin medio de pago anotado' };
       else if (g) {
         if (!hecho[p.cobro_junto]) {
-          var todas = [], suma = 0;
-          g.forEach(function (q) { suma += Number(q.importe) || 0; todas = todas.concat(clavesPersona(q)); });
-          hecho[p.cobro_junto] = cruzar(todas, canal, suma);
+          var suma = 0;
+          g.forEach(function (q) { suma += Number(q.importe) || 0; });
+          hecho[p.cobro_junto] = cruzar(g, canal, suma);
           hecho[p.cobro_junto].nota_cruce += ' · un solo cobro por ' + g.length + ' socios (' + plata(suma) + ')';
         }
         v = Object.assign({}, hecho[p.cobro_junto]);
-      } else v = cruzar(clavesPersona(p), canal, Number(p.importe));
+      } else v = cruzar([p], canal, Number(p.importe));
       cuenta[v.v]++;
       return Object.assign({}, p, v);
     });
@@ -680,9 +689,10 @@ cuerpoHtml(personalizar(texto, contacto)) +
     });
     (planilla || []).forEach(function (p) { if (p.cobro_junto) (grupos[p.cobro_junto] = grupos[p.cobro_junto] || []).push(p); });
     var reciente = function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0; };
-    var cruzar = function (claves, canal, imp) {
+    var cruzar = function (personas, canal, imp) {
       var donde = canal === 'reveniu' ? 'Reveniu' : 'Mercado Pago', subs = {}, todos = [];
-      claves.forEach(function (k) { (idx[k] || []).forEach(function (i) { if (M[i].canal === canal) subs[canal + ':' + M[i].id_externo] = 1; }); });
+      personas.forEach(function (q) { clavesPersona(q).forEach(function (k) { (idx[k] || []).forEach(function (i) { if (M[i].canal === canal) subs[canal + ':' + M[i].id_externo] = 1; }); }); });
+      M.forEach(function (m) { if (m.canal === canal && personas.some(function (q) { return mismoNombre(q.nombre, (m.contacto || {}).nombre); })) subs[canal + ':' + m.id_externo] = 1; });
       if (!Object.keys(subs).length) return { v: 'falta', nota_cruce: 'No aparece en ' + donde };
       Object.keys(subs).forEach(function (k) { todos = todos.concat(porSub[k] || []); });
       var delMes = todos.filter(function (c) { return c.fecha.slice(0, 7) === mes && !usados[c.i]; }).sort(reciente);
@@ -704,14 +714,14 @@ cuerpoHtml(personalizar(texto, contacto)) +
       else if (!canal) v = { v: 'manual', nota_cruce: modo ? 'Sin cruce automático (' + modo + ')' : 'Sin medio de pago anotado' };
       else if (g) {
         if (!hecho[p.cobro_junto]) {
-          var todas = [], suma = 0;
-          g.forEach(function (q) { suma += Number(q.importe) || 0; todas = todas.concat(clavesPersona(q)); });
-          hecho[p.cobro_junto] = cruzar(todas, canal, suma);
+          var suma = 0;
+          g.forEach(function (q) { suma += Number(q.importe) || 0; });
+          hecho[p.cobro_junto] = cruzar(g, canal, suma);
           hecho[p.cobro_junto].nota_cruce += ' · un solo cobro por ' + g.length + ' socios (' + plata(suma) + ')';
           hecho[p.cobro_junto].junto = true;
         }
         v = Object.assign({}, hecho[p.cobro_junto]);
-      } else v = cruzar(clavesPersona(p), canal, Number(p.importe));
+      } else v = cruzar([p], canal, Number(p.importe));
       cuenta[v.v]++;
       return Object.assign({}, p, v);
     });
@@ -722,7 +732,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
         if (c.fecha.slice(0, 7) !== mes || usados[c.i]) return;
         var canal = k.split(':')[0], quien = nombreSub[k] || {};
         sobrantes.push({ canal: canal, contacto: { nombre: quien.nombre || quien.email || k.slice(canal.length + 1) }, plan: '', monto: c.monto, ultimo_pago: c.fecha.slice(0, 10),
-          nota: clavesPersona(quien).some(function (x) { return idxP[x]; }) ? 'Está en la lista con otro medio de pago o es un segundo cobro' : 'No está en la lista de este mes' });
+          nota: clavesPersona(quien).some(function (x) { return idxP[x]; }) || (planilla || []).some(function (q) { return mismoNombre(q.nombre, quien.nombre); }) ? 'Está en la lista con otro medio de pago o es un segundo cobro' : 'No está en la lista de este mes' });
       });
     });
     return { filas: filas, cuenta: cuenta, sobrantes: sobrantes };
@@ -743,7 +753,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, flujoCaja: flujoCaja, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, flujoCaja: flujoCaja, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
