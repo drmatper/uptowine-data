@@ -6638,6 +6638,29 @@
     "sugiere": "Lomo Vetado a la Parrilla, Plateada al Horno con Puré de Zapallo, Cordero al Horno con Romero, Costillar de Vacuno a la BBQ, Osobuco Braseado al Vino Tinto. Su acidez media-alta corta la grasa de la carne y sus taninos sedosos se apoyan en la proteína, por eso rinde con cortes vetados y cocciones largas. Servir a 16–18 °C. El catálogo lo propone con carnes rojas con buena proporción de grasa: lomo vetado a la parrilla, asado de tira, plateada al horno y cordero."
   },
   {
+    "name": "Los Dos Enólogos Le Rouge des Amis Carmenere",
+    "winery": "Los Dos Enólogos",
+    "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631299/LOS_20DOS_20ENOLOGOS_20LE_20ROUGE_20DES_20AMIS_20CARMENERE.png?1796924784",
+    "url": "https://uptowine.cl/los-dos-enologos-le-rouge-des-amis-carmenere",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2022",
+        "cepa": "100% Carménère",
+        "valle": "Cachapoal",
+        "grad": "14%",
+        "crianza": "12 meses en acero inoxidable",
+        "nota": "Rojo violáceo profundo. En nariz, cereza y mora, acompañadas de notas herbales y especiadas. En boca, suave, con taninos redondos y un final agradablemente especiado.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/UTW-CATALOGO---NOV26/"
+      }
+    ],
+    "opina": "Carménère 100 % del Cachapoal, cosecha 2022, de Los Dos Enólogos (Les Deux Œnologues). Se cría 12 meses en acero inoxidable, sin madera: lo que llega a la copa es la fruta de la cepa, cereza y mora, con sus notas herbales y especiadas. De color rojo violáceo profundo y 14 % de alcohol, en boca es suave, de taninos redondos y final agradablemente especiado.",
+    "sugiere": "Entraña a la Parrilla, Lasaña Boloñesa, Empanadas de Pino, Tabla de Quesos y Embutidos, Choripán con Pebre. Sin madera y con taninos redondos, acompaña carnes a la brasa y salsas intensas sin endurecerse, y su final especiado se lleva bien con el aliño. Servir a 15–17 °C. El catálogo lo propone con carnes a la parrilla, pastas con salsas intensas, empanadas y quesos semicurados."
+  },
+  {
     "name": "Magnolia Extra Brut",
     "winery": "Flaherty",
     "image": "https://images.jumpseller.com/store/up-to-wine-chile/36259675/Magnolia_20Brut.png?1787522282",
@@ -10177,6 +10200,52 @@
     "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/78695942"
   },
   {
+    "name": "Portal Wines Gran Reserva Carmenere",
+    "winery": "Portal Wines",
+    "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631301/PORTAL_20WINES_20GRAN_20RESERVA_20CARMENERE.png?1796924872",
+    "url": "https://uptowine.cl/portal-wines-gran-reserva-carmenere",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2023",
+        "cepa": "Carménère",
+        "valle": "Curicó",
+        "grad": "14%",
+        "crianza": "60% del vino permanece 9 meses en barrica",
+        "nota": "Rojo profundo con reflejos violáceos. En nariz, ciruelas y frutos negros maduros, con notas de especias, suaves tostados y un delicado matiz de chocolate. En boca, de buena estructura y textura envolvente, con taninos redondos y una expresión frutal que se integra con la madera en un final prolongado.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/UTW-CATALOGO---NOV26/"
+      }
+    ],
+    "opina": "Carménère de Curicó, cosecha 2023: el Gran Reserva de Portal Wines. El 60 % del vino pasa nueve meses en barrica, y esa madera se nota en los tostados suaves y el matiz de chocolate que acompañan a la ciruela y los frutos negros maduros. De color rojo profundo con reflejos violáceos y 14 % de alcohol, tiene buena estructura, textura envolvente, taninos redondos y un final prolongado donde fruta y madera se integran.",
+    "sugiere": "Lomo Vetado a la Parrilla, Cordero al Horno con Romero, Plateada al Horno con Puré de Zapallo, Tabla de Quesos y Embutidos, Entrecot a la Pimienta. Su estructura y sus taninos redondos se apoyan en la grasa y la proteína de la carne, y sus tostados calzan con la brasa. Servir a 16–18 °C. El catálogo lo propone con carnes rojas a la parrilla, cordero al horno, plateada y quesos maduros."
+  },
+  {
+    "name": "Portal Wines Reserva Carmenere",
+    "winery": "Portal Wines",
+    "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631300/PORTAL_20WINES_20RESERVA_20CARMENERE.png?1796924828",
+    "url": "https://uptowine.cl/portal-wines-reserva-carmenere",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2024",
+        "cepa": "Carménère",
+        "valle": "Valle Central",
+        "grad": "13,5%",
+        "crianza": "15% del vino permanece 3 meses en barrica",
+        "nota": "Rojo cereza brillante. En nariz, frutas rojas y ciruela, acompañadas de notas especiadas y suaves matices de vainilla. En boca, frutal y amable, con taninos suaves y una textura sedosa que da paso a un final agradable y persistente.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/UTW-CATALOGO---NOV26/"
+      }
+    ],
+    "opina": "Carménère del Valle Central, cosecha 2024: el Reserva de Portal Wines. Solo el 15 % del vino pasa tres meses en barrica, lo justo para un matiz de vainilla sobre las frutas rojas, la ciruela y las notas especiadas, sin que la madera mande. De color rojo cereza brillante y 13,5 % de alcohol, en boca es frutal y amable, de taninos suaves, textura sedosa y final persistente.",
+    "sugiere": "Lasaña Boloñesa, Pollo Asado con Hierbas, Empanadas de Pino, Cuscús con Verduras Asadas, Pizza Margherita Casera. Frutal y de taninos suaves, va con pastas, aves y masas, platos que no necesitan un vino de mucha estructura, y su textura sedosa acompaña bien los aliños. Servir a 15–17 °C. El catálogo lo propone con pastas con salsa de carne, pollo condimentado, empanadas de pino y verduras asadas."
+  },
+  {
     "name": "Primavento Indicio Blend",
     "winery": "Primavento",
     "image": "https://images.jumpseller.com/store/up-to-wine-chile/29455267/PRIMAVENTO_20INDICIO_20BLEND.png?1783898676",
@@ -10535,6 +10604,29 @@
     "opina": "Cabernet Sauvignon 100 % del Valle de Colchagua, cosecha 2024, en una versión más frutal que severa. Pasa 12 meses en barricas francesas y americanas, nuevas y usadas: una crianza que pule el tanino y deja la fruta adelante, porque la nota habla de frutilla y frambuesa y no de madera. Con 13,5 % tiene cuerpo sin pesar, taninos suaves, sedosos y aterciopelados, y un final largo y persistente. El rojo brillante con ribetes violáceos es el de un vino joven.",
     "sugiere": "Lomo Vetado a la Parrilla, Plateada al Horno con Puré de Zapallo, Empanadas de Pino, Charquicán con Huevo Frito, Pizza de Carne y Pepperoni. Sus taninos suaves y sedosos no exigen cortes muy grasos: por eso acompaña igual de bien la carne a la parrilla o al horno que la cocina chilena de olla, sin tapar ninguna. Servir a 16–18 °C. La revista lo propone también con embutidos, quesos maduros y porotos con riendas.",
     "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/81402874"
+  },
+  {
+    "name": "Ranquilhue Carmenere",
+    "winery": "Ranquilhue",
+    "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631293/RANQUILHUE_20CARMENERE.png?1796924720",
+    "url": "https://uptowine.cl/ranquilhue-carmenere",
+    "price": 0,
+    "compare_at": null,
+    "available": false,
+    "anadas": [
+      {
+        "anada": "2025",
+        "cepa": "Carménère",
+        "valle": "Colchagua",
+        "grad": "13%",
+        "crianza": "12 meses en barricas de segundo uso",
+        "nota": "Rojo brillante con ribetes violáceos. En nariz, notas de cereza, guinda y morrón verde. En boca, taninos firmes y sedosos, con un final largo y persistente.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/UTW-CATALOGO---NOV26/"
+      }
+    ],
+    "opina": "Carménère de Colchagua, cosecha 2025, de Ranquilhue. Pasa 12 meses en barricas de segundo uso, una madera que ya entregó lo más fuerte y por eso redondea el vino sin tapar la fruta: la nota habla de cereza, guinda y morrón verde, el sello de la cepa. De color rojo brillante con ribetes violáceos y 13 % de alcohol, en boca muestra taninos firmes y sedosos y un final largo y persistente.",
+    "sugiere": "Empanadas de Pino, Plateada al Horno con Puré de Zapallo, Cordero al Horno con Romero, Curry de Pollo Estilo Hindú, Berenjenas a la Parmesana. Sus taninos firmes piden proteína y cocciones largas, y su lado de morrón verde calza con hierbas, aliños y verduras asadas. Servir a 15–17 °C. El catálogo lo propone con empanadas de pino, plateada con puré rústico, cordero asado con romero y ajo, aves con curry suave o chimichurri y berenjenas o pimientos asados."
   },
   {
     "name": "Robba Primitivo (zinfandel)",
