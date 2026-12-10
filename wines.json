@@ -3180,19 +3180,19 @@
         "cepa": "Syrah",
         "valle": "Aconcagua — vino de altura",
         "grad": "",
-        "crianza": "",
+        "crianza": "14 meses en barricas usadas de roble francés y 6 meses de guarda en botella",
         "nota": "Rubí de intensidad media. En nariz, fruta negra, casis, violetas, aceitunas, pimienta negra y vainilla. En boca, de acidez media y tanino envolvente, con diferentes capas.",
         "premios": "94 pts La Cav",
         "revista": ""
       },
       {
         "anada": "2020",
-        "cepa": "Syrah · Malbec",
+        "cepa": "65% Syrah · 35% Malbec",
         "valle": "Aconcagua — vino de altura",
-        "grad": "14%",
-        "crianza": "18 meses en barrica",
-        "nota": "Color cereza brillante. En nariz, fresco y frutal, donde predominan los frutos rojos y salvajes como murtilla, grosellas y moras. En boca, un vino ligero y suave, con una acidez equilibrada y fresca.",
-        "premios": "Plata Catad'Or 2022 · 93 pts La Cav",
+        "grad": "",
+        "crianza": "14 meses en barricas usadas de roble francés y 6 meses más en cava tras su embotellado",
+        "nota": "Carmesí profundo. En nariz, cereza silvestre, grosella negra, maqui y frutos azules, con hierbas de montaña sobre un fondo de fruta negra y especias. En boca es fresco y concentrado, de cuerpo medio a alto y taninos envolventes.",
+        "premios": "93 pts La Cav",
         "revista": ""
       },
       {
@@ -3201,13 +3201,13 @@
         "valle": "Aconcagua — Río Colorado, vino de altura (1.600 msnm)",
         "grad": "14%",
         "crianza": "14 meses en barrica de roble francés",
-        "nota": "",
-        "premios": "Oro Catad'Or",
+        "nota": "Guinda con matices violáceos. En nariz, grosella negra, ciruela, murta y frambuesa, con cuero, tabaco, regaliz, anís y violetas. En boca, acidez media a alta y taninos maduros y abundantes, con especias dulces y fruta roja y negra bien integrada.",
+        "premios": "Oro - Catad'Or 2019 · 92 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "Cornisa es la línea de altura de El Escorial: la fruta baja del viñedo de Río Colorado, camino a Portillo, a 1.600 metros sobre el nivel del mar, donde el frío de cordillera da acidez y color que no se ven en el valle. Es el tinto de más alto puntaje de la viña: 94 puntos de La Cav en la Syrah 2022 y 94 puntos de Tim Atkin MW para la Cornisa 2015. La Syrah del Aconcagua muestra fruta negra, violetas, pimienta y ese dejo a aceituna de las Syrah bien logradas; la 2020 sumó Malbec y salió más liviana y frutal, y la 2017 (60% Syrah / 40% Malbec) se llevó Oro en el Catad'Or con apenas 1.500 botellas.",
-    "sugiere": "Tinto estructurado para carnes rojas a la brasa y cocciones lentas: entrecôte a la pimienta, costillar de vacuno a la BBQ, ragú de cordero con pappardelle, bife ancho y lomo vetado."
+    "opina": "Syrah de altura del Aconcagua, cosecha 2022: Cornisa es la línea que El Escorial cultiva en Río Colorado, camino a Portillo, a 1.600 metros. Pasa 14 meses en barricas usadas de roble francés, que redondean el tanino sin tapar la fruta negra, las violetas, la aceituna y la pimienta negra. En boca tiene acidez media y un tanino envolvente, en varias capas. La 2020 y la 2017 son ensamblajes con Malbec: la 2020 (65/35) es fresca y concentrada; la 2017 (60/40, 14 %), de taninos maduros y abundantes.",
+    "sugiere": "Cordero al Horno con Romero, Entrecot a la Pimienta, Costillar de Vacuno a la BBQ, Ragú de Cordero con Pappardelle, Plateada al Horno con Puré de Zapallo. La pimienta negra y la aceituna de esta Syrah piden carnes a la brasa y cocciones lentas, y su tanino envolvente se apoya en la grasa del cordero y del vacuno. Servir a 16–18 °C, el rango que recomienda la viña para sus Cornisa."
   },
   {
     "name": "El Escorial Gran Reserva Blend",
@@ -3223,8 +3223,8 @@
         "cepa": "Cabernet Sauvignon · Carménère · Syrah · Petit Verdot",
         "valle": "Aconcagua",
         "grad": "",
-        "crianza": "6 meses en acero inoxidable",
-        "nota": "En boca, jugosa y frutal, con tensión y agarre del tanino.",
+        "crianza": "",
+        "nota": "Rojo cereza de profundidad media. En nariz, berries rojos maduros, cerezas y frutillas en varias capas, sobre un fondo de tostado suave. En boca, jugosa y frutal, con tensión y agarre del tanino.",
         "premios": "92 pts La Cav",
         "revista": ""
       },
@@ -3235,12 +3235,12 @@
         "grad": "13,5%",
         "crianza": "14 meses en barricas usadas de roble francés",
         "nota": "Rojo cereza. En nariz, aromas dulces de fruta madura, hojas secas y pétalos de rosa roja, con té y especias de fondo sobre rocas negras. En boca es maduro y de taninos sedosos; cuerpo medio y final de chocolate amargo.",
-        "premios": "",
-        "revista": ""
+        "premios": "91 pts La Cav",
+        "revista": "https://online.fliphtml5.com/votjo/zifl/"
       }
     ],
-    "opina": "Blend es la etiqueta de ensamblaje de la Gran Reserva de El Escorial y cambia de receta según el año: en la 2023 son cuatro cepas — Cabernet Sauvignon, Carménère, Syrah y Petit Verdot — criadas en acero para dejar la fruta al frente; la 2017 fue un clásico Syrah-Malbec (65/35) con catorce meses de barrica usada, más maduro y de final a chocolate amargo. La casa — segunda viña más antigua del Aconcagua, en Panquehue — le imprime la firma férrica de su terroir.",
-    "sugiere": "Tinto de cuerpo medio para la mesa: pastas al pesto o con salsas rojas, carnes de vacuno a la parrilla o guisadas con finas hierbas, pastel de choclo y quesos semimaduros."
+    "opina": "Ensamblaje de 65 % Syrah y 35 % Malbec del Aconcagua, cosecha 2017: dos cepas que, según el dueño de El Escorial, se complementan. Pasa 14 meses en barricas usadas de roble francés, que pulen el tanino sin marcar la madera. Es maduro, de cuerpo medio y taninos sedosos, con fruta madura, hojas secas, té y un final de chocolate amargo (13,5 %). La 2023 cambia la receta a Cabernet Sauvignon, Carménère, Syrah y Petit Verdot: jugosa y frutal, con tensión y agarre de tanino.",
+    "sugiere": "Entraña a la Parrilla, Lomo Vetado a la Parrilla, Plateada al Horno con Puré de Zapallo, Lomo de Cerdo a las Finas Hierbas, Lasaña Boloñesa. Su cuerpo medio y sus taninos sedosos acompañan la carne a la parrilla o guisada sin taparla, y el final de chocolate amargo se lleva bien con el dorado de la brasa. Servir a 15–17 °C. La revista lo propone con pastas al pesto o con carnes de vacuno a la parrilla o guisadas con finas hierbas."
   },
   {
     "name": "El Escorial Gran Reserva Cabernet Franc",
@@ -3256,14 +3256,14 @@
         "cepa": "Cabernet Franc",
         "valle": "Aconcagua",
         "grad": "",
-        "crianza": "6 meses en acero inoxidable",
+        "crianza": "",
         "nota": "Rubí con ribetes cereza, brillante. En nariz, cereza, casis, mora y murtilla, con notas a regaliz y eucalipto. En boca, de acidez media, volumen y cuerpo medios, tanino sedoso y equilibrado.",
         "premios": "92 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "El Cabernet Franc de la Gran Reserva de El Escorial, en Panquehue: una cepa poco frecuente en Chile que en el Aconcagua muestra su lado fresco y herbal — cereza, casis y mora con ese toque a regaliz y eucalipto tan propio de la variedad. Criado en acero para dejar la fruta al frente, es de cuerpo medio, tanino sedoso y bien equilibrado. 92 puntos de La Cav.",
-    "sugiere": "Tinto de cuerpo medio y perfil herbal, ideal con tomate y carnes a la parrilla: pastas con salsas rojas, pizza, lomo a la parrilla, pimentones rellenos y quesos semimaduros."
+    "opina": "Cabernet Franc del Aconcagua, cosecha 2021, de El Escorial: la viña de Panquehue trabaja una docena de cepas en su viñedo a 595 metros, y esta es de las menos conocidas. En copa es rubí con ribetes cereza y brillante, con aromas a cereza, casis, mora y murtilla y notas a regaliz y eucalipto. En boca tiene acidez media, volumen y cuerpo medios y un tanino sedoso y equilibrado.",
+    "sugiere": "Lomo de Cerdo a las Finas Hierbas, Pollo Asado con Hierbas, Pimentones Rellenos de Carne, Pastel de Choclo, Berenjenas a la Parmesana. Su cuerpo medio y su tanino sedoso acompañan carnes magras y platos de horno sin imponerse, y el eucalipto y el regaliz encuentran eco en las hierbas y el pimentón. Servir a 15–17 °C, algo más fresco que un tinto de guarda, para que la fruta se mantenga viva."
   },
   {
     "name": "El Escorial Gran Reserva Cabernet Sauvignon",
@@ -3279,8 +3279,8 @@
         "cepa": "100% Cabernet Sauvignon",
         "valle": "Aconcagua",
         "grad": "",
-        "crianza": "6 meses en acero inoxidable",
-        "nota": "Guinda pálido. En nariz, murtilla, grosella roja, frutilla, limón amarillo y damasco. En boca es maduro, de cuerpo medio y dulce.",
+        "crianza": "14 meses en barricas usadas de roble francés y 6 meses más en cava tras su embotellado",
+        "nota": "Rojo rubí. En nariz, muy frutal y dulce, con un dejo a sandía, pimienta y clavo de olor. En boca es maduro, de cuerpo medio y dulce.",
         "premios": "91 pts La Cav",
         "revista": ""
       },
@@ -3292,11 +3292,11 @@
         "crianza": "14 meses en barrica de roble francés de tercer uso y 6 meses de guarda en botella",
         "nota": "Color rojo rubí. En nariz, aromas de ciruela e higos, junto a flores secas, con un fondo de mora y frutos del bosque y toques de chocolate amargo y café. Es un vino intenso, largo, con taninos suaves, elegantes y persistentes.",
         "premios": "92 pts La Cav 2020",
-        "revista": ""
+        "revista": "https://online.fliphtml5.com/votjo/pfmf/"
       }
     ],
-    "opina": "El Cabernet Sauvignon de la Gran Reserva de El Escorial, la segunda viña más antigua del Aconcagua, en Panquehue. Es un Cabernet de perfil cálido pero con la firma férrica del terroir: ciruela, higos y frutos del bosque con un fondo de chocolate amargo y café, sobre taninos suaves y elegantes. La 2017 pasó catorce meses por barrica de tercer uso y sumó 92 puntos de La Cav; la 2022 va más frutal y directa, criada en acero.",
-    "sugiere": "Tinto estructurado para carnes rojas a la parrilla: costillar de cerdo, lomo vetado, bife ancho, entrecôte a la pimienta y quesos maduros. Servir entre 16 y 18°C."
+    "opina": "Cabernet Sauvignon 100 % de Panquehue, Aconcagua, cosecha 2017, de una viña que busca la madera justa. Sus 14 meses en barrica de roble francés de tercer uso y 6 en botella suavizan el tanino y dejan los aromas al frente: ciruela, higos y flores secas sobre mora, chocolate amargo y café. Con 13,7 %, es intenso y largo, de taninos suaves y persistentes. La 2022 repite los 14 meses de barrica usada y es más frutal y dulce, con sandía, pimienta y clavo de olor.",
+    "sugiere": "Lomo Vetado a la Parrilla, Costillar de Cerdo a la BBQ, Bife Ancho a la Parrilla, Entraña a la Parrilla, Plateada al Horno con Puré de Zapallo. La grasa de estos cortes envuelve el tanino y la intensidad del vino sostiene el sabor de la brasa. Servir a 16–18 °C, como indica la revista, que lo propone con carnes de cerdo o vacuno a la parrilla; su dueño, Rodrigo Espinosa, lo prefiere con carnes grasas, como un lomo vetado o un costillar de cerdo."
   },
   {
     "name": "El Escorial Gran Reserva Carménère",
@@ -3315,11 +3315,11 @@
         "crianza": "14 meses en barricas usadas de roble francés y 6 meses en cava tras el embotellado",
         "nota": "Color rojo rubí. En nariz es intenso, con aroma a frutos negros como ciruela y mora, y toques de chocolate amargo y café. En boca es un vino elegante y equilibrado, con taninos sedosos, maduros y un agradable final.",
         "premios": "",
-        "revista": ""
+        "revista": "https://online.fliphtml5.com/votjo/zifl/"
       }
     ],
-    "opina": "El Carménère de la Gran Reserva de El Escorial, en Panquehue: la cepa emblema de Chile leída desde el Aconcagua, con su perfil de frutos negros — ciruela y mora — sobre un fondo de chocolate amargo y café. Catorce meses en barrica usada más seis meses de cava tras el embotellado le dan taninos sedosos y maduros y un final elegante. La madera es de 3 a 5 años de uso, la justa para acompañar sin tapar la fruta.",
-    "sugiere": "Tinto de cuerpo medio, ideal para carnes grasas o condimentadas: costillar de cerdo a la BBQ, plateada al horno, pastel de choclo, carnes de vacuno a la parrilla y quesos maduros."
+    "opina": "Carménère 100 % de Panquehue, en el Aconcagua, cosecha 2018, con el sello de El Escorial: aromas amplios y madera discreta. Tras una maceración en frío pasa 14 meses en barricas usadas de roble francés y 6 meses más en cava ya embotellado, lo que le da taninos sedosos y maduros. La nariz es intensa, de ciruela y mora con toques de chocolate amargo y café. En boca es elegante y equilibrado, con 13,8 % y un final agradable.",
+    "sugiere": "Costillar de Cerdo a la BBQ, Anticuchos a la Parrilla, Plateada al Horno con Puré de Zapallo, Pastel de Choclo, Pimentones Rellenos de Carne. Sus taninos sedosos y su fruta negra acompañan carnes grasas y aliños marcados sin secar la boca, y el toque de chocolate amargo y café calza con lo dorado de la parrilla y el horno. Servir a 15–17 °C. La revista lo recomienda con carnes grasas o condimentadas, y su dueño, con vacuno y verduras a la parrilla."
   },
   {
     "name": "El Escorial Gran Reserva Chenin Blanc",
@@ -3335,14 +3335,14 @@
         "cepa": "Chenin Blanc",
         "valle": "Aconcagua",
         "grad": "",
-        "crianza": "6 meses en acero inoxidable",
+        "crianza": "4 meses sobre lías finas en estanques de acero inoxidable y 2 meses de guarda en botella",
         "nota": "Plata verdoso. En nariz, oleosa, con pera, un dejo a pomelo y pimienta blanca. En boca es jugoso y cítrico, de acidez media.",
         "premios": "92 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "El blanco de la Gran Reserva de El Escorial, en Panquehue: Chenin Blanc, una cepa poco común en Chile, criada en acero sin una gota de madera para dejar la fruta y la acidez al frente. Nariz oleosa de pera y pomelo con un dejo a pimienta blanca, boca jugosa y cítrica. Un blanco distinto, de los que la viña usa para experimentar dentro de su línea más versátil. 92 puntos de La Cav.",
-    "sugiere": "Blanco fresco y cítrico: mariscos, cebiches, ostras al limón, ensaladas y pescados a la plancha. Servir bien frío, entre 8 y 10°C."
+    "opina": "Chenin Blanc del Aconcagua, cosecha 2024: una cepa poco conocida en Chile que El Escorial cultiva en Panquehue. Pasa 4 meses sobre sus lías finas en estanques de acero inoxidable y 2 más en botella: las lías explican la nariz oleosa y el acero cuida la fruta. Es plata verdoso y huele a pera, con un dejo a pomelo y pimienta blanca. En boca es jugoso y cítrico, de acidez media.",
+    "sugiere": "Reineta al Vapor con Cilantro, Congrio a la Mantequilla, Ensalada de Palta y Camarón, Pad Thai de Camarones, Sushi Rolls y Nigiri de Salmón. Su boca jugosa y cítrica refresca pescados y mariscos, y la textura que le dan las lías aguanta una salsa de mantequilla o un salteado asiático. Servir a 10–12 °C, como recomienda la viña, que lo propone con ensaladas, pescados a la plancha o con salsas y comida asiática."
   },
   {
     "name": "El Escorial Gran Reserva Rosé",
@@ -3364,8 +3364,8 @@
         "revista": ""
       }
     ],
-    "opina": "El rosado de El Escorial, hecho con Petite Sirah del viñedo de Panquehue y criado sobre lías finas, lo que le da peso y textura poco habituales en un rosé. Salmón pálido, con frambuesa, pomelo rosado y flores blancas; fresco, jugoso y con un tanino sutil que le alarga el final. Un rosado gastronómico, más de mesa que de aperitivo.",
-    "sugiere": "Ideal para quesos y charcutería, pastas, carnes blancas, mariscos y pescados a la plancha. Servir bien frío, entre 10 y 12 °C."
+    "opina": "Rosado de Petite Sirah del viñedo El Escorial, en Panquehue, valle del Aconcagua, de la segunda viña más antigua del valle. Se cosecha a mano, fermenta en acero inoxidable a temperatura controlada y pasa 4 meses sobre lías finas, que le dan volumen y peso en boca sin aporte de madera. De color salmón pálido, huele a frambuesa, piña, pomelo rosado y flores blancas. En boca es fresco y jugoso, de acidez media, con un tanino leve que alarga el final.",
+    "sugiere": "Tabla de Quesos y Embutidos, Pollo Asado con Hierbas, Fetuccine Alfredo, Empanadas de Mariscos, Salmón al Horno con Hierbas. El volumen que le dan las lías le permite acompañar carnes blancas, pastas y pescados de sabor marcado, y su acidez jugosa limpia la grasa de quesos y fiambres. Servir a 8–10 °C; la viña lo indica algo menos frío, entre 10 y 12, y lo propone con quesos, charcutería, pastas, carnes blancas, mariscos y pescados a la plancha."
   },
   {
     "name": "El Escorial Gran Reserva Syrah",
@@ -3383,12 +3383,12 @@
         "grad": "13,5%",
         "crianza": "14 meses en barrica de roble francés de tercer uso y 6 meses de guarda en botella",
         "nota": "Color rojo carmesí, intenso y profundo con destellos púrpura. En nariz, aromas intensos de fruta roja confitada, flores secas y especias como té y pimienta negra, con charcutería de fondo y mineral férrico. En boca es amplio, de cuerpo alto y estilizado, con una columna tánica que alarga y suaviza el vino de inicio a fin. Persistente y equilibrado.",
-        "premios": "Medalla de Oro Cata D'Or 2021",
-        "revista": ""
+        "premios": "Oro - Catad'Or 2021 · 92 pts La Cav",
+        "revista": "https://online.fliphtml5.com/votjo/pfmf/"
       }
     ],
-    "opina": "El Syrah de la Gran Reserva de El Escorial, en Panquehue, muestra la cepa como la da el Aconcagua: fruta roja confitada, flores secas, té y pimienta negra, con ese fondo de charcutería y mineral férrico que es la firma de la casa. En boca es amplio y estilizado, con una columna tánica que lo alarga y equilibra. Catorce meses de barrica de tercer uso y Medalla de Oro en el Cata D'Or 2021.",
-    "sugiere": "Carnes exóticas y comidas sazonadas — india, mexicana o peruana —, carnes grasas condimentadas y quesos maduros. Conviene abrirlo 30 minutos antes o usar decantador; servir entre 16 y 18°C."
+    "opina": "Syrah 100% de Panquehue, valle del Aconcagua, cosecha 2019. Pasa 14 meses en barrica de roble francés de tercer uso y 6 en botella: madera que ya no perfuma y solo pule el tanino. De color carmesí profundo, entrega fruta roja confitada, flores secas, té y pimienta negra, con fondo de charcutería y mineral férrico. En boca es amplio, de cuerpo alto y estilizado, con una columna de tanino que lo alarga. Oro en Catad'Or 2021 y 92 puntos La Cav.",
+    "sugiere": "Cordero al Horno con Romero, Plateada al Horno con Puré de Zapallo, Estofado de Conejo a la Cacerola, Lomo Saltado, Curry de Pollo Estilo Hindú. Su tanino pide carne y cocciones largas, y sus notas de pimienta y especias acompañan bien los aliños intensos. Servir a 16–18 °C; la revista recomienda pasarlo por decantador. La revista lo propone con carnes exóticas, comida india, mexicana o peruana, carnes grasas condimentadas y quesos maduros."
   },
   {
     "name": "El Escorial Gran Reserva Tempranillo",
@@ -3406,12 +3406,12 @@
         "grad": "",
         "crianza": "Cosecha manual, fermentación en acero inoxidable a temperatura controlada; 8 meses en barricas usadas de roble francés",
         "nota": "Color rojo rubí profundo con matices púrpura. Complejo en nariz, con aromas de fruta negra y especias, flores secas, té negro y guindas amargas. En boca es redondo, de cuerpo medio, con carácter mineral propio del terroir de Panquehue y un largo y persistente final.",
-        "premios": "",
+        "premios": "91 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "Tempranillo de El Escorial, la cepa reina de Rioja, poco vista en Chile: fruta del viñedo propio en Panquehue (Aconcagua) con un aporte de Carignan de secano del Itata, y 8 meses de barrica usada. Fruta negra, especias, flores secas y té negro sobre una boca redonda, de cuerpo medio y fondo mineral. Un tinto distinto, gastronómico y de buen final.",
-    "sugiere": "Muy versátil en la mesa: carnes rojas y asados, aves y carnes blancas, y clásicos ibéricos como el jamón serrano. Servir entre 16 y 18 °C."
+    "opina": "Tempranillo de la cosecha 2024, con fruta del viñedo El Escorial, en Panquehue, valle del Aconcagua, y un aporte de Carignan del Itata. Fermenta en acero y pasa 8 meses en barricas usadas de roble francés: una crianza corta, que redondea sin tapar la fruta. De color rubí profundo con matices púrpura, muestra fruta negra, especias, flores secas, té negro y guindas amargas. En boca es redondo, de cuerpo medio, con el carácter mineral de Panquehue y final largo. La Cav le dio 91 puntos.",
+    "sugiere": "Bife Ancho a la Parrilla, Pollo Asado con Hierbas, Empanadas de Pino, Tortilla Española de Papas, Jamón Serrano con Melón. De cuerpo medio y boca redonda, acompaña carnes a la parrilla o al horno sin imponerse y va igual de bien con aves y picoteo. Servir a 15–17 °C; la viña lo indica entre 16 y 18, y lo propone con carnes rojas, asados, aves, carnes blancas y jamón serrano."
   },
   {
     "name": "El Escorial Gran Reserva Zinfandel",
@@ -3424,17 +3424,17 @@
     "anadas": [
       {
         "anada": "2020",
-        "cepa": "100% Zinfandel (primitivo)",
+        "cepa": "100% Zinfandel",
         "valle": "Aconcagua",
         "grad": "12,7%",
         "crianza": "6 meses en barrica de roble francés de tercer uso",
         "nota": "Color cereza brillante. Aromas frescos y frutales, en donde predominan los frutos rojos y salvajes como murtilla, guinda, grosellas y moras. En boca es un vino ligero y suave, con una acidez equilibrada y fresca.",
         "premios": "",
-        "revista": ""
+        "revista": "https://online.fliphtml5.com/votjo/pfmf/"
       }
     ],
-    "opina": "El Zinfandel — también conocido como primitivo — es una de las rarezas de El Escorial, en Panquehue: una cepa italiana poco vista en Chile que la viña embotella como tinto fresco de terraza. Cereza brillante, frutos rojos y salvajes (murtilla, guinda, grosella y mora), boca ligera y suave con acidez viva. Seis meses de barrica de tercer uso y a la botella dentro del año, sin mayor guarda, para que sea ágil y fácil de tomar.",
-    "sugiere": "Fresco y de aperitivo: appetizers, ensaladas, quesos de pelo blanco (incluso ahumados) y pastas a la mantequilla. Servir algo frío, entre 14 y 16°C."
+    "opina": "Zinfandel 100% de Panquehue, valle del Aconcagua, cosecha 2020: una de las cepas poco comunes que trabaja El Escorial. Tiene 12,7% de alcohol y seis meses en barrica de roble francés de tercer uso, que redondea sin dar sabor a madera; según la revista, se embotella dentro del año, sin más guarda. De color cereza brillante, huele a frutos rojos y silvestres: murtilla, guinda, grosella y mora. En boca es ligero y suave, de acidez fresca y equilibrada.",
+    "sugiere": "Tabla de Quesos y Embutidos, Empanaditas de Queso Fritas, Ensalada César con Pollo, Fetuccine Alfredo, Empanadas de Pino. Ligero y de acidez fresca, funciona como aperitivo y corta la grasa de quesos, frituras y salsas con mantequilla sin tapar platos suaves. Servir a 14–16 °C, como indica la revista. La revista lo propone como aperitivo con appetizers y ensaladas, con quesos de pelo blanco, incluso ahumados, y con pastas a la mantequilla."
   },
   {
     "name": "El Escorial Premium Ensamblaje",
@@ -3456,8 +3456,8 @@
         "revista": ""
       }
     ],
-    "opina": "El ensamblaje tope de gama de El Escorial: cuatro cepas del viñedo propio en Panquehue — Cabernet Sauvignon, Malbec, Carménère y Petit Verdot — con 14 meses de barrica francesa usada y 6 más de botella. Púrpura profundo, con cerezas y grosellas sobre cedro, tabaco, té negro y chocolate; boca amplia, sedosa y mineral, con la firma férrica del terroir del Aconcagua. Un vino de guarda, para ocasiones.",
-    "sugiere": "Pide mesa: carnes de vacuno y cerdo a la parrilla, pastas con salsas rojas, y quesos maduros. Servir entre 16 y 18 °C, y si es una añada joven, decantar media hora le sienta bien."
+    "opina": "Ensamblaje de Cabernet Sauvignon, Malbec, Carménère y Petit Verdot del viñedo El Escorial, en Panquehue, valle del Aconcagua: el tinto de cuatro cepas de la línea Premium. Fermenta en acero y pasa 14 meses en barricas usadas de roble francés más 6 en botella, una crianza que integra las cepas sin cargar de madera. De color púrpura profundo, reúne cereza, grosella, té negro, cedro, tabaco y chocolate negro. En boca es redondo y profundo, de cuerpo amplio y sedoso, con la nota mineral de Panquehue.",
+    "sugiere": "Lomo Vetado a la Parrilla, Costillar de Cerdo a la BBQ, Lasaña Boloñesa, Ragú de Cordero con Pappardelle, Pastel de Choclo. Su cuerpo amplio y su textura sedosa piden platos del mismo peso: la grasa y la proteína de la carne, o una salsa contundente sobre la pasta. Servir a 16–18 °C. La viña lo propone con cerdo o vacuno a la parrilla y con pastas y sus distintas salsas."
   },
   {
     "name": "El Escorial Premium Petit Verdot",
@@ -3470,17 +3470,17 @@
     "anadas": [
       {
         "anada": "2023",
-        "cepa": "Petit Verdot",
+        "cepa": "100% Petit Verdot",
         "valle": "Aconcagua",
         "grad": "14%",
-        "crianza": "14 meses en barrica",
+        "crianza": "14 meses en barricas usadas de roble francés y 6 meses de guarda en botella",
         "nota": "Rojo cereza. En nariz, berries rojos y negros sobre un fondo especiado y maduro. En boca, intensa, frutal, madura y profunda.",
-        "premios": "Oro Catad'Or Evento 31 · 93 pts La Cav",
+        "premios": "Oro - Catad'Or 2025 · 93 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "Petit Verdot como protagonista, algo poco habitual: en Burdeos se usa en dosis pequeñas dentro de un ensamblaje, justamente porque aporta color y potencia en exceso. Embotellarlo solo es una declaración de principios, y en el Aconcagua funciona — sale profundo de color, con berries rojos y negros sobre un fondo especiado, e intenso en boca sin perder la fruta. Catorce meses de barrica y Oro en el Catad'Or.",
-    "sugiere": "Tinto estructurado y potente, para carnes rojas a la brasa: entrecôte a la pimienta, costillar de vacuno a la BBQ, bife ancho a la parrilla, cordero al horno con romero y lomo vetado."
+    "opina": "Petit Verdot 100% del valle del Aconcagua, cosecha 2023: una cepa que en Burdeos solo completa los ensamblajes y que El Escorial embotella sola en su línea Premium. Se cría en barricas usadas de roble francés, madera que afina sin tapar la fruta, y reposa 6 meses en botella. De color rojo cereza, muestra berries rojos y negros sobre un fondo especiado y maduro. En boca es intenso, frutal, maduro y profundo, con 14% de alcohol. Oro en Catad'Or 2025 y 93 puntos La Cav.",
+    "sugiere": "Entrecot a la Pimienta, Costillar de Vacuno a la BBQ, Chuletas de Cordero a la Menta, Anticuchos a la Parrilla, Osobuco Braseado al Vino Tinto. Un tinto intenso y profundo necesita platos de su mismo peso, y la grasa y la proteína de la carne le suavizan el tanino. Servir a 16–18 °C. La viña lo propone con todo tipo de carnes rojas y de cerdo a la parrilla, chuletas de cordero y pescados grasos."
   },
   {
     "name": "El Escorial Signature Wines Carignan",
@@ -3493,17 +3493,17 @@
     "anadas": [
       {
         "anada": "2022",
-        "cepa": "Carignan (Valle del Itata y viñedo El Escorial)",
+        "cepa": "85% Carignan, 15% Syrah",
         "valle": "Itata y Aconcagua (El Escorial)",
-        "grad": "",
+        "grad": "13,5%",
         "crianza": "Cosecha manual, fermentación en acero inoxidable a temperatura controlada; 22 meses en barricas usadas de roble francés y 6 meses de guarda en botella",
-        "nota": "Color rojo rubí con matices púrpuras. Aromas de frutas negras, flores secas, malvas y especias. Boca amplia, de acidez punzante y taninos algo rústicos, propios del Carignan de secano. Persistente e intenso.",
-        "premios": "",
+        "nota": "Rubí con matices púrpura. En nariz, fruta negra, flores secas, malva y especias. En boca es amplio, con la acidez punzante y el tanino algo rústico del Carignan de secano; intenso y persistente.",
+        "premios": "92 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "El Carignan Signature de El Escorial nace como homenaje a Don Santiago Carey, forjador de la viña, y a Cauquenes, donde vivió de niño. Une dos mundos: la uva Carignan de secano del Valle del Itata con fruta del viñedo propio en Aconcagua, y 22 meses de barrica usada. Fruta negra, flores secas y especias, con la acidez punzante y el tanino rústico y noble del Carignan de secano. Intenso y de guarda.",
-    "sugiere": "Carignan potente para carnes rojas bien condimentadas y caza: jabalí, conejo o criadillas asadas, cortes a la brasa y guisos de sabor marcado. Servir entre 18 y 20 °C."
+    "opina": "Carignan del secano del Itata (85 %) con 15 % de Syrah del viñedo propio de El Escorial, en Aconcagua; la cosecha es 2022. La viña lo hizo en homenaje a Santiago Carey, su forjador, que vivió de niño en Cauquenes. Los 22 meses en barricas usadas de roble francés ordenan el vino sin cubrir la fruta negra, las flores secas y las especias. En boca es amplio, de acidez punzante y tanino algo rústico, intenso y persistente, con 13,5 % de alcohol y 92 puntos La Cav.",
+    "sugiere": "Estofado de Conejo a la Cacerola, Entrecot a la Pimienta, Cordero al Horno con Romero, Costillar de Cerdo a la BBQ, Porotos con Longaniza. La acidez punzante del Carignan corta la grasa y su tanino rústico pide proteína y condimento. Servir a 16–18 °C; la viña indica algo más, entre 18 y 20 °C, y lo propone con carnes rojas bien condimentadas, jabalí, conejo o criadillas asadas."
   },
   {
     "name": "El Escorial Signature Wines Sangiovese",
@@ -3518,17 +3518,17 @@
         "anada": "2023",
         "cepa": "Sangiovese",
         "valle": "Aconcagua",
-        "grad": "14%",
-        "crianza": "14 meses en barrica",
+        "grad": "",
+        "crianza": "14 meses en barricas usadas de roble francés y 6 meses de guarda en botella",
         "nota": "Rubí. En nariz, especiada, con ciruela, hojas de laurel, pimienta negra y chocolate amargo. En boca es maduro, cálido y de cuerpo medio.",
-        "premios": "Oro Catad'Or · 92 pts La Cav",
+        "premios": "92 pts La Cav",
         "revista": ""
       },
       {
         "anada": "2021",
         "cepa": "Sangiovese",
         "valle": "Aconcagua",
-        "grad": "14%",
+        "grad": "",
         "crianza": "14 meses en barrica",
         "nota": "Cereza con ribetes rubíes. En nariz, notas florales, rosas rojas, regaliz, guindas y casis. En boca, de acidez media, tanino sedoso, fresco y frutal.",
         "premios": "93 pts La Cav",
@@ -3542,7 +3542,7 @@
         "crianza": "14 meses en barricas usadas de roble francés",
         "nota": "Rojo cereza. En nariz, aromas definidos y elegantes, con frutos azules, malvas y flores púrpuras, hierbas y leve piel de naranja, sobre un fondo de compota de frutas silvestres y paladar de tiza con taninos granulares. En boca, acidez muy bien equilibrada con el dulzor y taninos delicados; cuerpo medio y largo final.",
         "premios": "",
-        "revista": ""
+        "revista": "https://online.fliphtml5.com/votjo/zifl/"
       },
       {
         "anada": "2018",
@@ -3551,12 +3551,12 @@
         "grad": "13,5%",
         "crianza": "14 meses en barrica",
         "nota": "",
-        "premios": "Oro Catad'Or",
+        "premios": "Oro - Catad'Or 2020",
         "revista": ""
       }
     ],
-    "opina": "Sangiovese en Chile es una rareza — es la cepa del Chianti y casi nadie la planta acá — y El Escorial la trabaja en Aconcagua con catorce meses de barrica. Mantiene lo que uno busca en ella: acidez alta, cereza ácida, hierbas secas y un tanino de textura firme, más italiano que chileno. Es un clásico de la casa: ganó Oro en el Catad'Or tanto en la 2018 como en la 2023. La 2021 es la más floral y sedosa; la 2023 va por lo especiado, con laurel y chocolate amargo; la 2019 muestra el lado más perfumado, con flores púrpuras y piel de naranja. Es un tinto que pide comida, no copa sola.",
-    "sugiere": "Tinto de cuerpo medio y acidez viva, perfecto para tomate y comida de olla: pizza de carne, pastas con salsas rojas y pomodoro, pastel de choclo, empanadas de pino y ají de gallina."
+    "opina": "Sangiovese 100 % de Panquehue, en Aconcagua: la gran cepa de la Toscana, poco común en Chile. La última que envió el club es la 2019 (13,5 %), con 14 meses en barricas usadas de roble francés que acompañan sin tapar los frutos azules, las malvas, las flores púrpuras y la piel de naranja; en boca, acidez equilibrada, taninos delicados, cuerpo medio y final largo. La 2021 es más floral y sedosa (93 puntos La Cav); la 2023, especiada y cálida, con laurel, pimienta negra y chocolate amargo (92 puntos).",
+    "sugiere": "Pizza Margherita Casera, Lasaña Boloñesa, Berenjenas a la Parmesana, Ragú de Cordero con Pappardelle, Empanadas de Pino. Su acidez equilibrada va a la par de la del tomate, y el cuerpo medio y el tanino delicado acompañan pastas y masas sin taparlas. Servir a 15–17 °C. La revista lo propone con pastas y salsa de pomodoro, y también solo, en una conversación entre amigos."
   },
   {
     "name": "El Escorial Signature Wines Zinfandel",
@@ -3569,17 +3569,17 @@
     "anadas": [
       {
         "anada": "2023",
-        "cepa": "Zinfandel",
+        "cepa": "100% Zinfandel",
         "valle": "Aconcagua — viñedo El Escorial, Panquehue",
-        "grad": "",
+        "grad": "14%",
         "crianza": "Cosecha manual, fermentación en acero inoxidable a temperatura controlada; 14 meses en barricas usadas de roble francés y 6 meses de guarda en botella",
-        "nota": "Color rojo rubí profundo con matices carmesí. Complejo en nariz, con aromas dulces de entrada, fruta roja madura, flores púrpuras y mineralidad. En boca es de cuerpo medio, largo y persistente final, con taninos granulares y una sensación mineral, de rocas, en boca.",
-        "premios": "",
+        "nota": "Rubí profundo con matices carmesí. Nariz compleja, de entrada dulce, con fruta roja madura, flores púrpuras y un fondo mineral. En boca, cuerpo medio, taninos granulares, una sensación mineral que recuerda a roca y un final largo y persistente.",
+        "premios": "Oro - Catad'Or 2025 · 91 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "El Zinfandel de la línea Signature de El Escorial, una rareza en Chile: uvas del viñedo propio en Panquehue (Aconcagua), cosecha manual y 14 meses en barrica usada que dejan hablar la fruta y el mineral. Rubí profundo, fruta roja madura y flores púrpuras, con ese fondo de roca que da el terroir; boca de cuerpo medio, taninos granulares y final largo. Un tinto de guarda y de mesa.",
-    "sugiere": "Ideal para quesos y embutidos, pastas con salsa boloñesa y carnes asadas. Servir entre 16 y 18 °C."
+    "opina": "Zinfandel 100 % del viñedo de El Escorial en Panquehue, Aconcagua, cosecha 2023: una variedad poco tradicional en Chile. Se cosecha a mano, fermenta en acero inoxidable y pasa 14 meses en barricas usadas de roble francés y 6 meses en botella, madera que acompaña sin imponerse. Es rubí profundo, de entrada dulce en nariz, con fruta roja madura, flores púrpuras y un fondo mineral; en boca, cuerpo medio, taninos granulares y final largo, con 14 % de alcohol. Oro en Catad'Or 2025 y 91 puntos La Cav.",
+    "sugiere": "Tabla de Quesos y Embutidos, Lasaña Boloñesa, Costillar de Cerdo a la BBQ, Pizza de Carne y Pepperoni, Choripán con Pebre. De cuerpo medio y fruta roja madura, va con salsas de carne y tomate y con la grasa del cerdo y los embutidos, que sus taninos granulares limpian. Servir a 16–18 °C, como indica la viña, que lo propone con quesos, embutidos, pastas con salsa boloñesa y carnes asadas."
   },
   {
     "name": "El Escorial Sypor-t Blanc Moscatel",
@@ -3594,15 +3594,15 @@
         "anada": "2024",
         "cepa": "100% Muscat de Frontignan",
         "valle": "Aconcagua",
-        "grad": "17% — vino fortificado",
+        "grad": "17%",
         "crianza": "6 meses en tanque de acero",
-        "nota": "",
-        "premios": "Oro Catad'Or · 93 pts La Cav",
+        "nota": "Amarillo pajizo. Nariz melosa, con flores blancas, manzanilla y huesillo sobre un fondo de níspero, membrillo y coco rallado. En boca es denso, licoroso y lineal, suave, con un dejo de coco al fondo y un leve amargor que le da profundidad.",
+        "premios": "Oro - Catad'Or 2024",
         "revista": ""
       }
     ],
-    "opina": "Un vino fortificado chileno, categoría rarísima por acá. El nombre Sypor-t lo dice todo: es la versión de El Escorial de un oporto — el «Oporto Blanco» que la viña de Panquehue se propuso crear — y esta es la variante blanca, hecha con Muscat de Frontignan, el moscatel de grano pequeño, el más aromático de la familia y el mismo que se usa en los grandes dulces del sur de Francia. Los 17 grados vienen de la fortificación, que corta la fermentación y deja azúcar natural en la botella. Oro en el Catad'Or.",
-    "sugiere": "Fortificado dulce, para servir frío en copa pequeña: quesos azules, foie gras, tartas de fruta y frutos secos, o simplemente solo como bajativo."
+    "opina": "Fortificado de Muscat de Frontignan 100 %, de los viñedos de El Escorial en Panquehue, Aconcagua, cosecha 2024: el blanco de Sypor-T, la línea de fortificados de la viña. La fermentación se detiene con un destilado, por eso conserva dulzor y llega a 17 % de alcohol. Sus 6 meses en tanque de acero, sin madera, dejan intacto el perfume de la cepa: flores blancas, manzanilla, huesillo, níspero y membrillo. En boca es denso, licoroso y suave, con un leve amargor final. Oro en Catad'Or 2024.",
+    "sugiere": "Tarta de Frutas Frescas, Tarta de Manzana, Tarta de Almendras, Frutillas con Crema, Jamón Serrano con Melón. Un fortificado dulce pide postres que no lo superen en dulzor, y sus flores blancas y su membrillo calzan con las tartas de fruta y con el contraste salado del jamón. Servir a 12–14 °C, como indica la viña, en copa pequeña. La viña lo propone con panna cotta, tiramisú y tartas de fruta, idealmente de uva blanca, durazno o pera."
   },
   {
     "name": "El Escorial Sypor-t Ruby Syrah",
@@ -3618,14 +3618,14 @@
         "cepa": "Syrah",
         "valle": "Aconcagua",
         "grad": "",
-        "crianza": "",
-        "nota": "",
+        "crianza": "Cosecha manual, fermentación en acero inoxidable a temperatura controlada; 24 meses en barricas usadas de roble francés y 6 meses de guarda en botella",
+        "nota": "Rojo rubí. En nariz, fruta roja y flores secas sobre un fondo de charcutería. En boca es untuoso y fresco, de final largo y aroma persistente.",
         "premios": "93 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "La versión tinta del fortificado de El Escorial. El nombre junta las dos cosas que lo definen: Syrah y port. Es un estilo ruby — joven, de color intenso y fruta viva, sin las décadas de crianza oxidativa de un tawny — y la Syrah del Aconcagua le da la pimienta y la fruta negra que sostienen el dulzor. Es de las pocas bodegas chilenas que se atreve con esta categoría, y La Cav le puso 93 puntos. La casa también embotella una versión Vintage , con añada declarada y ensamblaje Syrah-Malbec, que se llevó Oro en el Catad'Or.",
-    "sugiere": "Fortificado tinto, en copa pequeña al final de la comida: chocolate amargo, quesos azules, nueces y frutos secos, o postres de fruta negra."
+    "opina": "Syrah fortificado de los viñedos de El Escorial en Panquehue, Aconcagua, sin añada: el tinto joven de Sypor-T, la línea de fortificados de la viña, que se elaboran con un destilado. Pasa 24 meses en barricas usadas de roble francés y 6 meses en botella, menos tiempo que el tawny de la casa, y por eso conserva el color rubí y la fruta roja, con flores secas y un fondo de charcutería. En boca es untuoso y fresco, de final largo. La Cav le dio 93 puntos.",
+    "sugiere": "Brownie de Chocolate Amargo, Cheesecake de Frutos Rojos, Tabla de Quesos y Embutidos, Frutillas con Crema, Tarta de Frutas Frescas. Su fruta roja repite la de los postres de berries, y su cuerpo untuoso sostiene el chocolate amargo y los quesos de sabor fuerte. Servir a 14–16 °C, como indica la viña, en copa pequeña. La viña lo propone con chocolates, postres, carnes y quesos maduros y fuertes."
   },
   {
     "name": "El Escorial Sypor-t Tawny",
@@ -3638,17 +3638,17 @@
     "anadas": [
       {
         "anada": "",
-        "cepa": "Syrah",
+        "cepa": "80% Syrah, 20% Malbec",
         "valle": "Aconcagua — viñedos de Panquehue",
-        "grad": "",
+        "grad": "17,5%",
         "crianza": "Cosecha manual, fermentación en acero inoxidable a temperatura controlada; 40 meses en barricas usadas de roble francés y 6 meses de guarda en botella",
-        "nota": "Color rojo granate con matices ladrillo. Aromas a berries rojos maduros, con fruta confitada, higos y frutos secos. Boca amplia, con las barricas francesas aportando complejidad y uniendo los bosques del sur a la fruta madura.",
-        "premios": "",
+        "nota": "Granate con matices ladrillo. En nariz, berries rojos maduros, fruta confitada, higos y frutos secos. En boca es amplio; la barrica francesa le suma complejidad y un recuerdo de bosque del sur junto a la fruta madura.",
+        "premios": "Oro - Catad'Or 2021",
         "revista": ""
       }
     ],
-    "opina": "El tawny de la familia Sypor-t: la versión más añeja del fortificado tinto de El Escorial. Donde el Ruby es fruta joven y viva, el tawny suma 40 meses de barrica francesa usada — crianza oxidativa que le da el color granate con matices ladrillo y ese registro de fruta confitada, higos y frutos secos. Estilo oporto tawny hecho en Panquehue, categoría rarísima en Chile.",
-    "sugiere": "Bajativo por excelencia, en copa pequeña: chocolate, quesos maduros, frutos secos y postres de caramelo o café. Servir entre 14 y 16 °C."
+    "opina": "Fortificado dulce tipo tawny de Syrah (80 %) y Malbec (20 %), de los viñedos de El Escorial en Panquehue, Aconcagua, sin añada. Pasa 40 meses en barricas usadas de roble francés y 6 meses en botella, bastante más que el Ruby de la casa: ese tiempo en madera lleva el color al granate con matices ladrillo y cambia la fruta fresca por berries maduros, fruta confitada, higos y frutos secos. En boca es amplio, con 17,5 % de alcohol. Oro en Catad'Or 2021.",
+    "sugiere": "Tarta de Almendras, Tarta de Manzana, Brownie de Chocolate Amargo, Tabla de Quesos y Embutidos, Cheesecake de Frutos Rojos. Sus higos, frutos secos y fruta confitada hacen eco en los postres de almendra y manzana, y su dulzor sostiene el chocolate amargo y los quesos maduros. Servir a 14–16 °C, como indica la viña, en copa pequeña. La viña lo propone con postres, frutos secos, quesos maduros y chocolate."
   },
   {
     "name": "El Escorial Sypor-t Vintage",
@@ -3661,17 +3661,17 @@
     "anadas": [
       {
         "anada": "2017",
-        "cepa": "Syrah · Malbec (ensamblaje)",
+        "cepa": "Syrah - Malbec",
         "valle": "Aconcagua — viñedo Río Colorado, 1.600 msnm (camino a Portillo)",
         "grad": "17,8%",
         "crianza": "Cosecha manual 2017, fermentación en acero inoxidable a temperatura controlada; 30 meses en barricas usadas de roble francés y 6 meses de guarda en botella",
         "nota": "Color rojo azulado con matices rubíes. Aromas de especias, frutos negros y azules, sotobosque y musgos. Boca potente, con taninos presentes y largo final; untuoso y con un retrogusto a tabaco y minerales.",
-        "premios": "Oro Catad'Or",
+        "premios": "Oro - Catad'Or 2020",
         "revista": ""
       }
     ],
-    "opina": "El vintage es la joya de la línea Sypor-t: fortificado de añada declarada (2017), con uvas del viñedo de mayor altura del Aconcagua — Río Colorado, 1.600 metros, camino a Portillo. Esa altitud le da la columna de acidez y la tensión que sostienen el dulzor; ensamblaje Syrah-Malbec, 30 meses de barrica, y un perfil potente de frutos negros, especias y sotobosque con retrogusto a tabaco y mineral. Estilo oporto vintage, poquísimo visto en Chile, con Oro en el Catad'Or.",
-    "sugiere": "Fortificado de guarda para el final de la noche: carnes ahumadas y costillar, queso azul, chocolate amargo y, si se quiere, un puro. Servir entre 14 y 16 °C."
+    "opina": "Fortificado tipo vintage de Syrah y Malbec, cosecha 2017, del viñedo de Río Colorado, camino a Portillo: a 1600 metros, el terroir más alto del valle del Aconcagua según la viña. Tiene 17,8% de alcohol y pasa 30 meses en barricas usadas de roble francés y 6 en botella. De color rojo azulado, huele a especias, frutos negros y azules, sotobosque y musgo. En boca es potente y untuoso, con tanino presente, final largo y retrogusto a tabaco y mineral. Oro en Catad'Or 2020.",
+    "sugiere": "Brownie de Chocolate Amargo, Costillar de Cerdo a la BBQ, Costillar de Vacuno a la BBQ, Tabla de Quesos y Embutidos, Tarta de Almendras. Potente y untuoso, pide sabores igual de intensos: chocolate amargo, carnes ahumadas o glaseadas y quesos de carácter. Servir a 14–16 °C, como indica la viña, en copa pequeña. La viña lo propone con carnes ahumadas, costillar, queso azul y chocolate amargo."
   },
   {
     "name": "El Patagüino Blend Cabernet Syrah",
@@ -6021,6 +6021,16 @@
     "available": false,
     "anadas": [
       {
+        "anada": "2022",
+        "cepa": "100% Petit Verdot",
+        "valle": "Maipo",
+        "grad": "13,5%",
+        "crianza": "De 7 a 12 meses en barricas usadas neutras",
+        "nota": "De color rojo intenso con destellos azules-violeta. En nariz revela notas de regaliz y salvia. En boca su ataque es fresco y suave, luego aparece la concentración de taninos maduros que le otorga gran amplitud y longitud final.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/lxwf/"
+      },
+      {
         "anada": "2019",
         "cepa": "100% Petit Verdot",
         "valle": "Maipo",
@@ -6029,20 +6039,10 @@
         "nota": "De color rojo intenso con destellos azules-violeta. En nariz revela notas de regaliz y salvia. En boca su ataque es fresco y suave; luego aparece la concentración de taninos maduros que le otorga gran amplitud y longitud final.",
         "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/aese/"
-      },
-      {
-        "anada": "2018",
-        "cepa": "60% Syrah, 40% Petit Verdot",
-        "valle": "Colchagua",
-        "grad": "14,5%",
-        "crianza": "10 meses en barricas nuevas y de 2do uso",
-        "nota": "De color rojo rubí y violáceo, profundo y denso. En nariz destacan fruta roja y negra como guinda licorosa, mora y ciruela. En boca se siente fruta madura, sedosa, con taninos firmes pero suaves, madera muy bien integrada y una fresca acidez.",
-        "premios": "",
-        "revista": "https://online.fliphtml5.com/votjo/aese/"
       }
     ],
-    "opina": "El Clandestino de Viña Laurent, un tinto de autor de base Petit Verdot (con Syrah en algunas añadas). Color profundo con destellos violeta, regaliz, salvia y fruta negra; ataque fresco y una concentración de taninos maduros que da amplitud y largura.",
-    "sugiere": "Potencia y color para carnes rojas a la brasa y quesos de carácter: anticuchos, lomo vetado a la parrilla, ragú de cordero con pappardelle, berenjenas a la parmesana y queso manchego curado."
+    "opina": "Petit Verdot 100% del Maipo, una cepa que en Burdeos solo completa ensamblajes y que Damien Laurent, bordelés de séptima generación, embotella sola. La 2022, la última que envió el club, pasó de 7 a 12 meses en barricas usadas neutras, que redondean el tanino sin sumar madera. Rojo intenso con destellos azules-violeta, regaliz y salvia; entra fresco y suave y luego despliega taninos maduros y concentrados, de final largo. La 2019 repite esa nota, con 14% frente a 13,5% y 7 a 10 meses de barrica.",
+    "sugiere": "Entrecot a la Pimienta, Bife Ancho a la Parrilla, Osobuco Braseado al Vino Tinto, Plateada al Horno con Puré de Zapallo, Tabla de Quesos y Embutidos. Sus taninos concentrados piden la grasa y la proteína de la carne roja o de un queso maduro, que los vuelven sedosos. Servir a 16–18 °C, en copa amplia para que se abra. La revista lo propone con entrecot en salsa de echalotes y papas torneadas, y también con quesos maduros, charcutería y bœuf bourguignon."
   },
   {
     "name": "Laurent Clandestino Petit Verdot",
@@ -6055,17 +6055,27 @@
     "anadas": [
       {
         "anada": "2022",
-        "cepa": "Petit Verdot",
+        "cepa": "100% Petit Verdot",
         "valle": "Maipo",
         "grad": "13,5%",
         "crianza": "De 7 a 12 meses en barricas usadas neutras",
-        "nota": "Rojo intenso con destellos azules-violeta. Regaliz y salvia. Ataque fresco y suave, concentración de taninos maduros que otorga gran amplitud y longitud final.",
+        "nota": "De color rojo intenso con destellos azules-violeta. En nariz revela notas de regaliz y salvia. En boca su ataque es fresco y suave, luego aparece la concentración de taninos maduros que le otorga gran amplitud y longitud final.",
         "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/lxwf/"
+      },
+      {
+        "anada": "2019",
+        "cepa": "100% Petit Verdot",
+        "valle": "Maipo",
+        "grad": "14%",
+        "crianza": "7 a 10 meses en barricas usadas neutras",
+        "nota": "De color rojo intenso con destellos azules-violeta. En nariz revela notas de regaliz y salvia. En boca su ataque es fresco y suave, luego aparece la concentración de taninos maduros que le otorga gran amplitud y longitud final.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/aese/"
       }
     ],
-    "opina": "Petit Verdot de Maipo en estado puro. Rojo intenso con destellos azul-violeta, regaliz y salvia; en boca de ataque fresco y suave que se abre a una concentración de taninos maduros de gran amplitud y largura.",
-    "sugiere": "Color y potencia para brasa y cordero: bife ancho a la parrilla, cordero al horno con romero, anticuchos, lomo vetado a la parrilla y berenjenas a la parmesana."
+    "opina": "Petit Verdot 100% del Maipo, una cepa que en Burdeos solo completa ensamblajes y que Damien Laurent, bordelés de séptima generación, embotella sola. La 2022, la última que envió el club, pasó de 7 a 12 meses en barricas usadas neutras, que redondean el tanino sin sumar madera. Rojo intenso con destellos azules-violeta, regaliz y salvia; entra fresco y suave y luego despliega taninos maduros y concentrados, de final largo. La 2019 repite esa nota, con 14% frente a 13,5% y 7 a 10 meses de barrica.",
+    "sugiere": "Entrecot a la Pimienta, Bife Ancho a la Parrilla, Osobuco Braseado al Vino Tinto, Plateada al Horno con Puré de Zapallo, Tabla de Quesos y Embutidos. Sus taninos concentrados piden la grasa y la proteína de la carne roja o de un queso maduro, que los vuelven sedosos. Servir a 16–18 °C, en copa amplia para que se abra. La revista lo propone con entrecot en salsa de echalotes y papas torneadas, y también con quesos maduros, charcutería y bœuf bourguignon."
   },
   {
     "name": "Laurent Corrupto",
@@ -6085,20 +6095,10 @@
         "nota": "Fruto rojo maduro, cedro, fresco y de taninos vibrantes.",
         "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/osww/"
-      },
-      {
-        "anada": "2017",
-        "cepa": "100% Sangiovese",
-        "valle": "Isla de Maipo",
-        "grad": "14,7%",
-        "crianza": "18 meses en barricas de roble francés con más de 5 usos",
-        "nota": "Vino bastante tánico, con acidez media alta y cuerpo medio, de nariz modesta.",
-        "premios": "",
-        "revista": "https://online.fliphtml5.com/votjo/osww/"
       }
     ],
-    "opina": "El Corrupto de Laurent, un tinto de autor que cambia de cepa según la añada (Cabernet, Sangiovese). Fruta roja madura, cedro y especias sobre una boca fresca, de taninos vibrantes y buen nervio.",
-    "sugiere": "Fruta y frescura para carnes a la brasa y quesos maduros: bife ancho a la parrilla, entrecot a la pimienta, berenjenas a la parmesana, costillar de vacuno a la BBQ y queso manchego curado."
+    "opina": "Cabernet Sauvignon 100% del Maipo, cosecha 2020, de la viña que Damien y Lorena Laurent tienen en Talagante. Lo fermentan con mucho pisoneo y poca extracción, buscando un Cabernet más fino y centrado en la fruta que en la fuerza. Los 8 meses en barrica neutra sirven para que el vino se asiente, no para darle sabor a madera. En la copa hay fruto rojo maduro y cedro, una boca fresca de 13,7% y taninos vibrantes; la revista lo describió como amigable, grueso y estructurado.",
+    "sugiere": "Costillar de Vacuno a la BBQ, Lomo Vetado a la Parrilla, Entraña a la Parrilla, Osobuco Braseado al Vino Tinto, Empanadas de Pino. Sus taninos vibrantes se suavizan con la grasa y la proteína de la carne, y su frescor aguanta tanto la brasa como un guiso con salsa. Servir a 16–18 °C. La revista lo propone con carnes rojas y bœuf bourguignon; Damien Laurent, con carne grasosa, punta de ganso o un costillar, y también con guisos y cocina tradicional francesa."
   },
   {
     "name": "Laurent Corrupto Cabernet Sauvignon",
@@ -6111,17 +6111,17 @@
     "anadas": [
       {
         "anada": "2020",
-        "cepa": "Cabernet Sauvignon",
+        "cepa": "100% Cabernet Sauvignon",
         "valle": "Maipo",
         "grad": "13,7%",
         "crianza": "8 meses en barrica neutra",
-        "nota": "Un Cabernet Sauvignon amigable, muy grueso y estructurado. Una añada centrada en la elegancia, fina y con foco en la fruta.",
+        "nota": "Fruto rojo maduro, cedro, fresco y de taninos vibrantes.",
         "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/osww/"
       }
     ],
-    "opina": "Cabernet Sauvignon de Maipo en su versión más elegante: criado en barrica neutra para priorizar la fruta. Amigable y a la vez estructurado, con casis y cedro, fino y de taninos firmes pero pulidos.",
-    "sugiere": "Elegancia y estructura para carnes a la brasa y quesos firmes: bife ancho a la parrilla, entrecot a la pimienta, costillar de vacuno a la BBQ, cordero al horno con romero y queso manchego curado."
+    "opina": "Cabernet Sauvignon 100% del Maipo, cosecha 2020, de la viña que Damien y Lorena Laurent tienen en Talagante. Lo fermentan con mucho pisoneo y poca extracción, buscando un Cabernet más fino y centrado en la fruta que en la fuerza. Los 8 meses en barrica neutra sirven para que el vino se asiente, no para darle sabor a madera. En la copa hay fruto rojo maduro y cedro, una boca fresca de 13,7% y taninos vibrantes; la revista lo describió como amigable, grueso y estructurado.",
+    "sugiere": "Costillar de Vacuno a la BBQ, Lomo Vetado a la Parrilla, Entraña a la Parrilla, Osobuco Braseado al Vino Tinto, Empanadas de Pino. Sus taninos vibrantes se suavizan con la grasa y la proteína de la carne, y su frescor aguanta tanto la brasa como un guiso con salsa. Servir a 16–18 °C. La revista lo propone con carnes rojas y bœuf bourguignon; Damien Laurent, con carne grasosa, punta de ganso o un costillar, y también con guisos y cocina tradicional francesa."
   },
   {
     "name": "Laurent Generoso",
@@ -6139,12 +6139,12 @@
         "grad": "14%",
         "crianza": "7 a 10 meses en barricas usadas neutras",
         "nota": "En nariz encontramos agradables notas aromáticas de arándanos y reminiscencias de hojas de tabaco. En boca es muy redondo y equilibrado, con notas de frutas negras y sutiles especias, taninos suaves, buena acidez y un final elegante.",
-        "premios": "",
+        "premios": "92 pts La Cav",
         "revista": "https://online.fliphtml5.com/votjo/aese/"
       }
     ],
-    "opina": "Syrah de Maipo, redonda y equilibrada. Arándano y hojas de tabaco en nariz; en boca fruta negra y especias sutiles, de taninos suaves, buena acidez y un cierre elegante.",
-    "sugiere": "Especia y fruta negra para cordero y carnes a la brasa: ragú de cordero con pappardelle, cordero al horno con romero, entrecot a la pimienta, osobuco al vino tinto y queso manchego curado."
+    "opina": "Syrah 100% del Maipo, cosecha 2019, de la viña que Damien y Lorena Laurent llevan en Talagante con manejo orgánico y poca intervención. En una casa de tintos livianos y frutosos, Generoso es, en palabras de Damien, el vino que tiene cuerpo. Sus 7 a 10 meses en barricas usadas neutras lo redondean sin marcarlo de madera: arándano y hoja de tabaco en nariz, fruta negra y especias sutiles en boca, taninos suaves, buena acidez y final elegante. Tiene 14% y 92 puntos en La Cav.",
+    "sugiere": "Anticuchos a la Parrilla, Cordero al Horno con Romero, Ragú de Cordero con Pappardelle, Hamburguesa Gourmet con Queso, Pimentones Rellenos de Carne. Es el tinto con más cuerpo de la casa: sus taninos suaves agradecen la grasa de la carne a la brasa y del cordero, y su buena acidez limpia el paladar entre bocados. Servir a 16–18 °C. La revista no le fija un plato, pero Damien Laurent habla de un Syrah de lado carnívoro."
   },
   {
     "name": "Laurent Inocente",
@@ -6159,15 +6159,15 @@
         "anada": "2018",
         "cepa": "100% Carménère",
         "valle": "Maipo",
-        "grad": "13%",
-        "crianza": "100% envejecido en barricas de roble",
-        "nota": "De color rojo rubí, en nariz presenta aromas a frutillas maduras y grosellas, junto con suaves notas de chocolate. En boca se siente fresco y jugoso, con buena estructura, taninos dulces y de final agradable.",
+        "grad": "14%",
+        "crianza": "11 meses en cubas de 900 litros",
+        "nota": "De color rojo rubí, en nariz presenta aromas a frutillas maduras y grosellas, junto con suaves notas de chocolate. En boca se siente fresco y jugoso, con buena estructura, taninos dulces y de final suave.",
         "premios": "",
-        "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---SEPTIEMBRE-2019/"
+        "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---OCTUBRE-2019/"
       }
     ],
-    "opina": "Carménère de Maipo criado en roble. Rojo rubí, con frutilla madura, grosella y suaves notas de chocolate; boca fresca y jugosa, de buena estructura, taninos dulces y final agradable.",
-    "sugiere": "Fruta y suavidad para carnes a la brasa y cordero: berenjenas a la parmesana, anticuchos, lomo vetado a la parrilla, costillar de vacuno a la BBQ y ragú de cordero con pappardelle."
+    "opina": "Carménère 100% del Maipo, de los viñedos de la familia Laurent en Talagante, que la revista presentó como un Carménère chileno a la francesa. La 2018 se cosechó en mayo, casi al final de la vendimia, y pasó 11 meses en cubas de 900 litros: la idea de Damien Laurent es que la estrella sea la uva y no la vinificación. Rojo rubí, huele a frutilla madura, grosella y un suave toque de chocolate. Es fresco y jugoso, con buena estructura, taninos dulces y final suave.",
+    "sugiere": "Pastel de Choclo, Empanadas de Pino, Costillar de Cerdo a la BBQ, Charquicán con Huevo Frito, Lasaña Boloñesa. Sus taninos dulces y su boca jugosa van con platos de peso medio, donde la fruta del vino acompaña el dulzor del choclo, del cerdo o de una salsa de carne sin taparlos. Servir a 15–17 °C. La revista no le propone un plato; Damien Laurent lo describe como un vino fresco, que busca la densidad y la redondez propias del Carménère chileno."
   },
   {
     "name": "Laurent Inocente Carménère",
@@ -6179,18 +6179,18 @@
     "available": false,
     "anadas": [
       {
-        "anada": "2016",
-        "cepa": "Carménère",
+        "anada": "2018",
+        "cepa": "100% Carménère",
         "valle": "Maipo",
-        "grad": "",
-        "crianza": "",
+        "grad": "14%",
+        "crianza": "11 meses en cubas de 900 litros",
         "nota": "De color rojo rubí. En nariz presenta aromas a frutillas maduras y grosellas, junto con suaves notas de chocolate. En boca se siente fresco y jugoso, con buena estructura, taninos dulces y de final suave.",
         "premios": "",
-        "revista": ""
+        "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---OCTUBRE-2019/"
       }
     ],
-    "opina": "Carménère de Maipo de perfil goloso. Rubí brillante, con frutilla madura, grosella y chocolate; en boca fresco y jugoso, de buena estructura, taninos dulces y un final suave y amable.",
-    "sugiere": "Especia dulce y fruta para carnes a la brasa y quesos: ragú de cordero con pappardelle, costillar de vacuno a la BBQ, entrecot a la pimienta, cordero al horno con romero y anticuchos."
+    "opina": "Carménère 100 % del Maipo, cosecha 2018, de la viña familiar que Damien y Lorena Laurent tienen en Talagante, donde un suelo franco guarda la humedad y la acidez que buscan. Se crió 11 meses en cubas de 900 litros y la idea de la casa es que la estrella sea la uva y no la vinificación. Rojo rubí, huele a frutilla madura y grosella con suaves notas de chocolate. En boca es fresco y jugoso, de buena estructura, taninos dulces, 14 % de alcohol y final suave.",
+    "sugiere": "Pastel de Choclo, Costillar de Cerdo a la BBQ, Lomo de Cerdo a las Finas Hierbas, Empanadas de Pino, Berenjenas a la Parmesana. Tinto de cuerpo medio, fresco y de taninos dulces: su fruta roja madura acompaña el dulzor del choclo y del cerdo glaseado, y su frescor limpia la grasa sin pelear con el plato. Servir a 15–17 °C."
   },
   {
     "name": "Laurent Polémico",
@@ -6216,14 +6216,14 @@
         "cepa": "100% País",
         "valle": "Secano Interior",
         "grad": "13%",
-        "crianza": "100% envejecido en barricas de roble",
+        "crianza": "",
         "nota": "Color rojo ciruela. En nariz, frutillas maduras, algo de menta, clavo de olor y pimienta fresca. En boca es jugoso, frutal y de cuerpo medio.",
-        "premios": "",
+        "premios": "90 pts La Cav · 92 pts Decanter",
         "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---SEPTIEMBRE-2019/"
       }
     ],
-    "opina": "El Polémico de Laurent: País de secano interior del Itata, criado en huevo de plástico. Fruta roja fresca —frutilla aplastada—, ligereza y una raíz campesina muy chilena; jugoso, fresco y honesto.",
-    "sugiere": "Ligereza y fruta fresca para aves, charcutería y hongos: pato confitado, salmón a la plancha, pollo asado con hierbas, quiche lorraine y tabla de charcutería."
+    "opina": "País 100 % del secano interior de Itata, de parras de unos 150 años; la última añada enviada es la 2019. Se macera corto, siete días, y se cría en huevo de plástico, con una parte en barrica vieja: no hay madera en la copa, sino frutilla aplastada, en un vino fresco y jugoso, con el tanino algo rústico de la cepa y 13,5 % de alcohol. La 2018, de 13 %, fue más especiada: frutilla madura, menta, clavo de olor y pimienta fresca, en un cuerpo medio.",
+    "sugiere": "Empanadas de Pino, Anticuchos a la Parrilla, Choripán con Pebre, Charquicán con Huevo Frito, Tabla de Quesos y Embutidos. Tinto liviano, frutal y de tanino rústico: acompaña la cocina chilena de mano y de brasa sin taparla, y su frescor limpia la grasa del chorizo y de la masa. Servir a 13–15 °C; Damien Laurent lo toma a 14 °C, recién salido del refrigerador, como tinto de verano. La revista lo propone con empanadas, anticuchos y choripán."
   },
   {
     "name": "Laurent Ridículo",
@@ -6245,8 +6245,8 @@
         "revista": "https://online.fliphtml5.com/votjo/pimz/"
       }
     ],
-    "opina": "Cabernet Franc de Maipo, fresco y perfumado. Rojo vivo, con fruto rojo, frutos del bosque y frutilla aplastada; en boca de acidez media, taninos suaves y redondos y un final amable de cepa herbal.",
-    "sugiere": "Frescura herbal para cordero y carnes a la brasa: cordero al horno con romero, berenjenas a la parmesana, costillar de vacuno a la BBQ, ragú de cordero con pappardelle y anticuchos."
+    "opina": "Cabernet Franc 100 % del Maipo, cosecha 2021: la primera vez que Lorena y Damien Laurent hacen en Chile la cepa favorita de ella, de un viñedo de piedra de río y suelo franco vecino a la bodega. Fermenta con levaduras nativas a baja temperatura, buscando fineza y no extracción, y pasa 11 meses en barrica de roble sin que la madera se imponga. Rojo vivo, con fruto rojo, frutos del bosque y frutilla aplastada; acidez media, taninos suaves, 13,5 % y final mediano. Un tinto ligero, de sed.",
+    "sugiere": "Pechuga de Pollo en Salsa de Crema, Curry de Pollo Estilo Hindú, Pad Thai de Camarones, Lomo de Cerdo a las Finas Hierbas, Salmón al Horno con Hierbas. Tinto ligero, de taninos suaves y acidez media: no necesita la grasa de una carne roja y se entiende con salsas cremosas y con especias. Servir a 15–17 °C. La revista lo propone con carne blanca en salsa de crema y con comida thai e hindú, y agrega que el pescado le funciona bastante bien."
   },
   {
     "name": "Laurent Vanidoso",
@@ -6258,18 +6258,28 @@
     "available": false,
     "anadas": [
       {
+        "anada": "2022",
+        "cepa": "100% Chardonnay",
+        "valle": "Valle Central",
+        "grad": "13%",
+        "crianza": "5 meses en barricas usadas neutras",
+        "nota": "Con un color amarillo pálido, posee destellos color miel y aromas como lichi, limón y algunas notas florales de azahar. En boca es fresco y envuelve el paladar en forma agradable, es vivo e intenso.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/lxwf/"
+      },
+      {
         "anada": "2020",
         "cepa": "100% Chardonnay",
         "valle": "Valle Central",
         "grad": "13%",
         "crianza": "Estanque de acero inoxidable",
-        "nota": "Chardonnay fresco y cítrico, de buena acidez y final limpio.",
-        "premios": "",
+        "nota": "De color amarillo plateado. En nariz es cremoso, con piña madura, chocolate blanco y hojas verdes. En boca es jugoso y sabroso, de rica acidez media, controlada.",
+        "premios": "92 pts Guía Vinau · 92 pts La Cav",
         "revista": "https://online.fliphtml5.com/votjo/osww/"
       }
     ],
-    "opina": "Chardonnay del Valle Central criado en acero: fresco y directo. Fruta blanca y cítrico limpio, de buena acidez y un final nítido, pensado para la mesa cotidiana.",
-    "sugiere": "Frescura y cítrico para pescados, aves y pastas cremosas: fetuccine Alfredo, pollo al limón con hierbas, salmón a la crema, pavo al horno y queso brie."
+    "opina": "Chardonnay 100 % del Valle Central; la última añada enviada es la 2022. Pasó 5 meses en barricas usadas neutras, que dan textura sin sabor a madera: amarillo pálido con destellos miel, lichi, limón y azahar, boca fresca, viva e intensa, con 13 %. La 2020, el debut, vino de una parcela a unos 700 metros, cerca de Curicó, y se hizo sin madera, en acero: nariz cremosa, con piña madura y chocolate blanco, boca jugosa y de acidez media. Damien Laurent buscaba frescura, no mantequilla ni vainilla.",
+    "sugiere": "Salmón al Horno con Hierbas, Pastel de Jaiba, Fetuccine Alfredo, Pato Confitado, Tabla de Quesos y Embutidos. Blanco fresco y con cuerpo: su acidez corta la grasa del salmón, de la crema y del confit, y su textura aguanta platos de fondo sin perderse. Servir a 10–12 °C. La revista lo propone con pescados y mariscos y con quesos de aperitivo; también con pescados grasos, pastas con crema y confit de pato, y Damien Laurent destaca el salmón chileno."
   },
   {
     "name": "Laurent Vanidoso Chardonnay",
@@ -6282,11 +6292,11 @@
     "anadas": [
       {
         "anada": "2022",
-        "cepa": "Chardonnay",
+        "cepa": "100% Chardonnay",
         "valle": "Valle Central",
         "grad": "13%",
         "crianza": "5 meses en barricas usadas neutras",
-        "nota": "Amarillo pálido con destellos color miel. Lichi, limón y notas florales de azahar. Fresco, envuelve el paladar de forma agradable, vivo e intenso.",
+        "nota": "Con un color amarillo pálido, posee destellos color miel y aromas como lichi, limón y algunas notas florales de azahar. En boca es fresco y envuelve el paladar en forma agradable, es vivo e intenso.",
         "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/lxwf/"
       },
@@ -6296,13 +6306,13 @@
         "valle": "Valle Central",
         "grad": "13%",
         "crianza": "Estanque de acero inoxidable",
-        "nota": "Amarillo pálido con destellos color miel. Lichi, limón y notas florales de azahar. Un Chardonnay que brilla por su versatilidad, tanto de aperitivo como de acompañante de platos de fondo.",
-        "premios": "92 pts Guía Vinau",
-        "revista": ""
+        "nota": "De color amarillo plateado. En nariz es cremoso, con piña madura, chocolate blanco y hojas verdes. En boca es jugoso y sabroso, de rica acidez media, controlada.",
+        "premios": "92 pts Guía Vinau · 92 pts La Cav",
+        "revista": "https://online.fliphtml5.com/votjo/osww/"
       }
     ],
-    "opina": "El Vanidoso de Laurent: Chardonnay del Valle Central de perfil fresco y goloso. Amarillo pálido con destellos miel, lichi, limón y azahar; envuelve el paladar con volumen sin perder frescura, versátil de aperitivo a plato de fondo.",
-    "sugiere": "Volumen y fruta blanca para pescados en salsa y aves cremosas: pastel de jaiba, pollo al limón con hierbas, risotto de camarones, curry suave de pollo y congrio a la mantequilla."
+    "opina": "Chardonnay 100 % del Valle Central; la última añada enviada es la 2022. Pasó 5 meses en barricas usadas neutras, que dan textura sin sabor a madera: amarillo pálido con destellos miel, lichi, limón y azahar, boca fresca, viva e intensa, con 13 %. La 2020, el debut, vino de una parcela a unos 700 metros, cerca de Curicó, y se hizo sin madera, en acero: nariz cremosa, con piña madura y chocolate blanco, boca jugosa y de acidez media. Damien Laurent buscaba frescura, no mantequilla ni vainilla.",
+    "sugiere": "Salmón al Horno con Hierbas, Pastel de Jaiba, Fetuccine Alfredo, Pato Confitado, Tabla de Quesos y Embutidos. Blanco fresco y con cuerpo: su acidez corta la grasa del salmón, de la crema y del confit, y su textura aguanta platos de fondo sin perderse. Servir a 10–12 °C. La revista lo propone con pescados y mariscos y con quesos de aperitivo; también con pescados grasos, pastas con crema y confit de pato, y Damien Laurent destaca el salmón chileno."
   },
   {
     "name": "Laurent Zaphir",
@@ -6315,27 +6325,27 @@
     "anadas": [
       {
         "anada": "2018",
-        "cepa": "Ensamblaje tipo Bordeaux Blend",
-        "valle": "Isla de Maipo",
+        "cepa": "100% Viognier",
+        "valle": "Maipo",
         "grad": "13,5%",
         "crianza": "Fermentación y crianza en barrica; la mitad en barrica nueva",
-        "nota": "De color rojo profundo con tonos violetas. Aroma intenso que recuerda cerezas y frutilla, mezcladas con notas de tabaco, cedro y violeta, y suaves toques ahumados. En boca tiene gran volumen, cuerpo untuoso y un final largo.",
-        "premios": "",
+        "nota": "Sus aromas delicados recuerdan a flores como la magnolia y a frutas dulces como el damasco y el melón, con presencia de vainilla. En boca tiene un gran volumen, sumado a un cuerpo untuoso y un final largo.",
+        "premios": "92 pts La Cav",
         "revista": "https://online.fliphtml5.com/votjo/djyq/"
       },
       {
         "anada": "2016",
-        "cepa": "Ensamblaje tipo Bordeaux Blend con un toque de Syrah",
+        "cepa": "40% Carménère, 40% Cabernet Sauvignon, 20% Petit Verdot",
         "valle": "Isla de Maipo",
-        "grad": "13,5%",
+        "grad": "",
         "crianza": "10 meses en barrica de roble francés",
-        "nota": "De color rojo profundo con tonos violetas. Cerezas y frutilla mezcladas con tabaco, cedro y violeta, con suaves toques ahumados. Jugoso, con taninos maduros y dulces, y una acidez algo más alta que los vinos tradicionales.",
+        "nota": "De color rojo profundo con tonos violetas. En nariz, aroma intenso que recuerda cerezas y frutillas mezcladas delicadamente con notas de tabaco, cedro y violeta, y suaves toques ahumados. En boca, jugoso, con taninos maduros y dulces que proveen de una buena estructura y volumen, de final largo, fresco y elegante.",
         "premios": "",
-        "revista": ""
+        "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---AGOSTO-2018---IMP2/"
       }
     ],
-    "opina": "El Zaphir de Laurent, un ensamblaje tipo Bordeaux de Isla de Maipo. Rojo profundo con violeta, cerezas y frutilla sobre tabaco, cedro y toques ahumados; boca de gran volumen, cuerpo untuoso, taninos maduros y final largo.",
-    "sugiere": "Volumen y estructura para carnes rojas de cocción lenta: bife ancho a la parrilla, cordero al horno con romero, osobuco al vino tinto, entrecot a la pimienta y queso manchego curado."
+    "opina": "Viognier 100 % del Maipo en su última entrega, la 2018: Zaphir es la etiqueta de barrica de Laurent, con un blanco y un tinto. El blanco fermenta y se cría en barrica, la mitad nueva: suma vainilla a la magnolia, el damasco y el melón, con gran volumen, cuerpo untuoso, 13,5 % y final largo. El tinto 2016, de Isla de Maipo, une Carménère, Cabernet Sauvignon y Petit Verdot tras 10 meses en roble francés: cereza y frutilla sobre tabaco, cedro y violeta, taninos maduros y final fresco.",
+    "sugiere": "Lomo de Cerdo a las Finas Hierbas, Jamón Serrano con Melón, Pad Thai de Camarones, Curry de Pollo Estilo Hindú, Pechuga de Pollo en Salsa de Crema. El blanco 2018, untuoso y de gran volumen, pide grasa suave o especias, que su fruta dulce acompaña. Servir a 10–12 °C. La revista lo propone con cerdo a la plancha, jamón ibérico y comida thai. El tinto 2016 es otra mesa: pastas, guisos, quesos y asados de vacuno, a 16–18 °C y decantado 20 minutos."
   },
   {
     "name": "Lof",
