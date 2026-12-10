@@ -2100,14 +2100,14 @@
         "cepa": "100% Cabernet Sauvignon",
         "valle": "Colchagua",
         "grad": "13,5%",
-        "crianza": "",
+        "crianza": "4 a 6 meses en barricas de madera americana",
         "nota": "De color rojo rubí, con notas a frutas rojas maduras, intenso aroma a vainilla y caramelo con suaves toques a madera tostada. Vino amigable y fácil de beber, sin grandes pretensiones.",
         "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/rbig/"
       }
     ],
-    "opina": "Cabernet de Colchagua, amable y de fácil disfrute. Rubí, con fruta roja madura, vainilla y caramelo sobre madera tostada suave; un Cabernet sin pretensiones, redondo y directo.",
-    "sugiere": "Fruta y calidez para carnes a la brasa y cordero: bife ancho a la parrilla, berenjenas a la parmesana, osobuco al vino tinto, anticuchos y cordero al horno con romero."
+    "opina": "Cabernet Sauvignon 100% de Colchagua, cosecha 2019, de Casa Nicolás, la viña que los hermanos Nicolás Novoa llevan desde Villarrica con uvas de distintos valles. Pasó de 4 a 6 meses en barricas de madera americana, que suman vainilla, caramelo y un toque de madera tostada a la fruta roja madura. Es un tinto amigable y fácil de beber, sin grandes pretensiones, de color rojo rubí y 13,5% de alcohol.",
+    "sugiere": "Bife Ancho a la Parrilla, Empanadas de Pino, Lasaña Boloñesa, Hamburguesa Gourmet con Queso, Choripán con Pebre. Un Cabernet amable y de fruta madura acompaña carnes y masas de todos los días sin pedir platos de gran intensidad. Servir a 16–18 °C. La revista lo propone para el día a día, en la mesa del almuerzo o de la cena, y para las tertulias largas con los amigos."
   },
   {
     "name": "Casa Nicolás Carignan",
@@ -2122,15 +2122,15 @@
         "anada": "2017",
         "cepa": "Carignan",
         "valle": "Colchagua",
-        "grad": "",
+        "grad": "13%",
         "crianza": "",
-        "nota": "",
-        "premios": "92 pts Guía Vinau",
-        "revista": "https://online.fliphtml5.com/votjo/01---UTW-REVISTA---JULIO-2018/"
+        "nota": "En nariz, fruta negra madura, matices lácteos y chocolate amargo. En boca entra con acidez fresca, taninos redondos y cuerpo medio; el final es equilibrado y especiado.",
+        "premios": "93 pts La Cav · 92 pts Guía Vinau",
+        "revista": ""
       }
     ],
-    "opina": "Carignan de Colchagua, premiado con 92 puntos Guía Vinau. Fruta roja de secano, alta acidez y ese carácter rústico y fresco que hace tan singular a la cepa; nervio y personalidad en cada trago.",
-    "sugiere": "Acidez y carácter para carnes a la brasa y cordero: cordero al horno con romero, bife ancho a la parrilla, lomo vetado a la parrilla, ragú de cordero con pappardelle y berenjenas a la parmesana."
+    "opina": "Carignan de Colchagua, cosecha 2017, de Casa Nicolás, la viña familiar de Villarrica que busca sus uvas en distintos valles. En nariz muestra fruta negra madura, matices lácteos y chocolate amargo; en boca entra con acidez fresca, taninos redondos y cuerpo medio, y termina equilibrado y especiado, con 13% de alcohol. Tiene 93 puntos en La Cav y 92 en la Guía Vinau.",
+    "sugiere": "Costillar de Cerdo a la BBQ, Porotos con Longaniza, Anticuchos a la Parrilla, Pastel de Choclo, Tabla de Quesos y Embutidos. Su acidez fresca corta la grasa del cerdo y de los embutidos, y su cuerpo medio acompaña los guisos chilenos sin taparlos. Servir a 15–17 °C, la temperatura de un tinto de cuerpo medio, para que la acidez se sienta jugosa y no punzante."
   },
   {
     "name": "Casa Nicolás Petit Verdot",
@@ -2147,13 +2147,23 @@
         "valle": "Colchagua",
         "grad": "12%",
         "crianza": "24 meses en barricas de roble",
-        "nota": "",
+        "nota": "En nariz es intenso: fruta negra madura, ciruela y murtilla, con toques de especias, cuero y tabaco. En boca es seco, de taninos robustos y firmes bien integrados a la madera, y termina con fruta roja madura.",
         "premios": "92 pts Guía Vinau",
+        "revista": ""
+      },
+      {
+        "anada": "2016",
+        "cepa": "85% Petit Verdot / 15% Cabernet Sauvignon",
+        "valle": "Colchagua",
+        "grad": "14%",
+        "crianza": "12 meses en barrica de roble francés usadas",
+        "nota": "",
+        "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/01---UTW-REVISTA---JULIO-2018/"
       }
     ],
-    "opina": "Petit Verdot de Colchagua con 24 meses de roble (92 puntos Guía Vinau). Color profundo y fruta negra sobre una estructura potente; la larga crianza redondea unos taninos serios para un tinto de guarda.",
-    "sugiere": "Potencia y color para carnes de cocción lenta y quesos: costillar de vacuno a la BBQ, ragú de cordero con pappardelle, cordero al horno con romero, lomo vetado a la parrilla y queso manchego curado."
+    "opina": "Petit Verdot (85%) con 15% de Cabernet Sauvignon de Colchagua, cosecha 2016: la que envió el club, de Casa Nicolás, viña familiar de Villarrica. Sus 12 meses en barricas usadas de roble francés ordenan una cepa de mucha tensión sin imponer madera, y el Cabernet le suma fruta madura al final; tiene 14% de alcohol y la viña la describe como corpulenta y fácil de beber. La 2018, con 92 puntos en la Guía Vinau, da fruta negra madura, ciruela, murtilla, especias, cuero y tabaco, con taninos robustos y firmes.",
+    "sugiere": "Cordero al Horno con Romero, Costillar de Vacuno a la BBQ, Entrecot a la Pimienta, Pollo Asado con Hierbas, Tabla de Quesos y Embutidos. Un tinto corpulento como este pide la proteína y la grasa de las carnes asadas, que suavizan su tanino. La revista indica servir la 2016 a 18 °C, con 45 minutos de decantación, y la propone con carnes rojas y blancas, asados, quesos maduros y una larga conversación junto a seres queridos."
   },
   {
     "name": "Casa Romero Viento Puelche Syrah",
@@ -3766,15 +3776,15 @@
         "anada": "2019",
         "cepa": "50% Cabernet Sauvignon / 50% Syrah",
         "valle": "Colchagua (Cabernet) y Cachapoal (Syrah)",
-        "grad": "14%",
-        "crianza": "12 meses en barricas de roble francés de más de un uso",
-        "nota": "",
+        "grad": "13,9%",
+        "crianza": "12 meses en barrica de roble francés de segundo y tercer uso",
+        "nota": "Color rojo vibrante. En nariz, frutos del bosque y especias. En boca, frutos rojos, frutos negros, taninos equilibrados y sedosos.",
         "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/ueyh/"
       }
     ],
-    "opina": "Ensamblaje a dos manos: Cabernet de Colchagua por estructura y casis, Syrah de Cachapoal por pimienta y fruta negra. El conjunto es más completo y equilibrado que sus partes, de taninos firmes y buena crianza francesa.",
-    "sugiere": "Estructura y especia para carnes a la brasa y cordero: bife ancho a la parrilla, ragú de cordero con pappardelle, cordero al horno con romero, lomo vetado a la parrilla y anticuchos."
+    "opina": "Mitad Cabernet Sauvignon de Colchagua y mitad Syrah de Cachapoal: es el Loica Blend de El Patagüino, cosecha 2019. Se hace con levaduras nativas y sin filtrar, y pasa 12 meses en barricas francesas de segundo y tercer uso, que pulen el tanino sin marcar la madera. De color rojo vibrante, huele a frutos del bosque y especias; en boca trae frutos rojos y negros, taninos equilibrados y sedosos y 13,9 % de alcohol. El tanino lo pone el Cabernet; el Syrah lo afina.",
+    "sugiere": "Empanadas de Pino, Pastel de Choclo, Lasaña Boloñesa, Pizza de Carne y Pepperoni, Tabla de Quesos y Embutidos. Sus taninos sedosos y su fruta roja y negra acompañan masas, salsas de tomate y carne de horno sin endurecerse, y los quesos maduros le dan la grasa que pide el Cabernet. Servir a 16–18 °C. La revista lo propone con gastronomía típica chilena, empanadas y guisos, pastas, pizzas y quesos maduros."
   },
   {
     "name": "El Patagüino Carménère",
@@ -3796,8 +3806,8 @@
         "revista": "https://online.fliphtml5.com/votjo/fjse/"
       }
     ],
-    "opina": "Carménère del Cachapoal con 18 meses de roble francés. Color intenso y concentrado, con frutos rojos, rosas del bosque y especias; boca redonda, de taninos suaves y aterciopelados y un final largo.",
-    "sugiere": "Carménère amable para cocina chilena de olla y quesos: pastel de choclo, ají de gallina, pimentones rellenos de carne, chorrillana y queso gouda maduro."
+    "opina": "Carménère 100 % de Santa Amelia de Almahue, en Cachapoal, hecho con uva de algunas de las parras de la cepa más antiguas del país. Se desgranó a mano, fermentó en huevo de concreto, donde el mosto circula solo y no necesita batonajes, y pasó 18 meses en barricas francesas de segundo y tercer uso. La 2019 es de color intenso y concentrado, con frutos rojos, rosas del bosque y especias; en boca es redonda, de taninos suaves y aterciopelados, 14,1 % de alcohol y final largo.",
+    "sugiere": "Risotto de Champiñones, Lasaña Boloñesa, Ragú de Cordero con Pappardelle, Berenjenas a la Parmesana, Pastel de Choclo. Su boca redonda y sus taninos aterciopelados se llevan bien con platos cremosos y pastas con salsa, que no necesitan un tanino duro para limpiar el paladar. Servir a 15–17 °C. La revista lo propone con pastas y risotto, y sus creadores cuentan que al segundo y tercer día de abierta la botella abre más aromas y sabores."
   },
   {
     "name": "El Patagüino Garnacha",
@@ -3810,17 +3820,17 @@
     "anadas": [
       {
         "anada": "2020",
-        "cepa": "100% Garnacha",
-        "valle": "Maule",
-        "grad": "13,5%",
-        "crianza": "La fermentación inicia con levaduras nativas en acero inoxidable; luego 12 meses de guarda en barricas de roble francés de más de un uso",
-        "nota": "Color rubí. En nariz frutos rojos, frambuesas y especias. En boca fresco, de cuerpo ligero, con taninos suaves y jugosos.",
+        "cepa": "100% Grenache",
+        "valle": "Almahue",
+        "grad": "14,1%",
+        "crianza": "12 meses en barricas de roble francés de segundo y tercer uso",
+        "nota": "Color rubí intenso. En nariz encontramos notas a frambuesas, ciruelas y especias. En boca tiene un cuerpo ligero, con taninos suaves, jugosos y un final medio.",
         "premios": "",
-        "revista": "https://online.fliphtml5.com/votjo/ueyh/"
+        "revista": "https://online.fliphtml5.com/votjo/pimz/"
       }
     ],
-    "opina": "Garnacha del Maule con fermentación nativa y guarda en roble. Rubí luminoso, con frutos rojos, frambuesa y especias; en boca fresca, de cuerpo ligero, taninos suaves y un perfil cálido y goloso.",
-    "sugiere": "Fruta roja golosa para comida de olla y quesos maduros: chorrillana, ají de gallina, pastel de choclo, pimentones rellenos de carne y queso gouda maduro."
+    "opina": "Grenache 100 % del valle de Almahue, en Pichidegua: es La Patagüina, cosecha 2020, el tinto liviano de El Patagüino. Es un vino hecho a mano, con levaduras nativas, que pasó 12 meses en barricas francesas de segundo y tercer uso: madera usada que redondea sin tapar la fruta. De color rubí intenso, huele a frambuesas, ciruelas y especias; en boca es de cuerpo ligero, con taninos suaves y jugosos, final medio y 14,1 % de alcohol, que pide servirlo fresco.",
+    "sugiere": "Tabla de Quesos y Embutidos, Jamón Serrano con Melón, Pizza Margherita Casera, Empanadas de Pino, Camarones al Ajillo. De cuerpo ligero y taninos suaves, va con comida fresca y de sabor medio, que no lo tape; su fruta jugosa aguanta bien lo salado del picoteo. Servir a 14 °C, que según la revista se logran con unos quince minutos de refrigerador. La revista lo propone para un atardecer en terraza, con coctelería, comidas frescas y postres dulces; la viña suma camarones al ajillo."
   },
   {
     "name": "El Rescate Ladino",
@@ -3870,23 +3880,23 @@
         "valle": "Colchagua",
         "grad": "14,5%",
         "crianza": "12 meses en barrica",
-        "nota": "Cereza oscuro con visos violetas. En nariz seduce con aromas a frutos rojos, ciruela y cerezas, sobre un fondo especiado de pimienta verde. En boca, el ataque revela taninos firmes y suaves, con notas de cassis y hierbas complementadas por toques de madera y tabaco en el final.",
-        "premios": "Medalla de Oro — Catad'Or",
+        "nota": "En nariz, frutos rojos, ciruela y cereza sobre un fondo especiado de pimienta verde. En boca, entra con taninos firmes y suaves a la vez, notas de cassis y hierbas, y cierra con toques de madera y tabaco.",
+        "premios": "Oro - Catad'Or 2023",
         "revista": ""
       },
       {
         "anada": "2020",
         "cepa": "Carménère",
         "valle": "Colchagua",
-        "grad": "12,6%",
+        "grad": "",
         "crianza": "",
         "nota": "Cereza oscuro con visos violetas. En nariz, fruta roja madura, especiada y perfumada. En boca, madura, frutal, tersa y amable.",
         "premios": "92 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "El Carménère de la casa, y el que mejor muestra de qué se trata Encierra. Es un Colchagua clásico en el buen sentido: pimientón, especias dulces y frutos rojos, con taninos trabajados para que no molesten. La 2021 es la más ambiciosa — doce meses en barrica, 14,5 grados y una medalla de Oro en el Catad'Or — y se nota en el final con madera y tabaco. La 2020, en cambio, es más liviana y directa, con fermentación espontánea y apenas 12,6 grados. Dos maneras distintas de entender la misma cepa.",
-    "sugiere": "Tinto de fruta y cuerpo medio, ideal para la mesa chilena: pastel de choclo, ají de gallina, pimentones rellenos de carne, pizza de carne y queso gouda maduro."
+    "opina": "Carménère de Colchagua, de los viñedos que la enóloga María Ignacia Eyzaguirre trabaja en Peralillo. La 2023 es de nariz dulce y especiada, con frutillas maceradas, laurel y pimienta fresca, y de boca jugosa, madura, de cuerpo medio y taninos cuidados. La 2021 suma 12 meses de barrica y 14,5 %: ciruela, cereza y pimienta verde, taninos firmes y un final donde asoman la madera y el tabaco. La 2020 es fruta roja madura y perfumada, de boca tersa y amable.",
+    "sugiere": "Pastel de Choclo, Plateada al Horno con Puré de Zapallo, Costillar de Cerdo a la BBQ, Pimentones Rellenos de Carne, Empanadas de Pino. Su fruta madura y sus taninos cuidados acompañan carnes de cocción lenta y platos de horno sin secar la boca, y su lado especiado calza con el aliño de la cocina chilena. Servir a 15–17 °C. La Cav lo recomienda con carnes rojas y cerdo."
   },
   {
     "name": "Encierra Porel",
@@ -3901,15 +3911,15 @@
         "anada": "2018",
         "cepa": "Carménère · Syrah · Petit Verdot",
         "valle": "Colchagua",
-        "grad": "",
+        "grad": "15%",
         "crianza": "",
         "nota": "Cereza opaco. En nariz, fruta roja en evolución, bien integrada, algo ahumada y tostada al final. En boca, jugosa, tersa, con toques minerales, madura y larga.",
         "premios": "93 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "Porel es el vino ícono de Encierra y se nota en la copa: una mezcla de Carménère, Syrah y Petit Verdot donde cada cepa aporta lo suyo — el pimientón y la especia dulce del Carménère, la pimienta y la fruta negra de la Syrah, y el color y la potencia del Petit Verdot. Con la cosecha 2018 ya llevando años, la fruta roja aparece en evolución, bien integrada, con ese fondo ahumado y tostado que dan el tiempo y la barrica. Es de los tintos más serios del catálogo.",
-    "sugiere": "Tinto estructurado y de guarda: bife ancho a la parrilla, cordero al horno con romero, ragú de cordero con pappardelle, anticuchos y queso manchego curado."
+    "opina": "Ensamblaje de Carménère, Syrah y Petit Verdot de Colchagua: el tinto ícono de Encierra, la viña de María Ignacia Eyzaguirre en Peralillo. La 2018 es de color cereza opaco y ya muestra la fruta roja en evolución, bien integrada, con un fondo ahumado y tostado. En boca es jugosa y tersa, madura y larga, con toques minerales. Sus 15 % de alcohol le dan cuerpo y calor: conviene no servirlo tibio.",
+    "sugiere": "Bife Ancho a la Parrilla, Cordero al Horno con Romero, Osobuco Braseado al Vino Tinto, Costillar de Cerdo a la BBQ, Tabla de Quesos y Embutidos. Un tinto maduro, largo y con 15 % de alcohol necesita platos de grasa y sabor intenso que lo sostengan, y su fondo ahumado y tostado se encuentra con la brasa. Servir a 16–18 °C, sin dejar que se entibie en la mesa. La Cav lo recomienda con carnes rojas y cerdo."
   },
   {
     "name": "Encierra Puquillay Gran Reserva Carmenere",
@@ -3921,28 +3931,18 @@
     "available": false,
     "anadas": [
       {
-        "anada": "2023",
-        "cepa": "Cabernet Sauvignon",
-        "valle": "Colchagua",
-        "grad": "",
-        "crianza": "",
-        "nota": "Rubí oscuro con notas violetas. En nariz, aromas muy frutales de cerezas, con algo de hierbas aromáticas y especias. En boca, jugosa, frutal, amena y de media profundidad.",
-        "premios": "91 pts La Cav",
-        "revista": ""
-      },
-      {
         "anada": "2022",
         "cepa": "Carménère",
         "valle": "Colchagua",
-        "grad": "",
+        "grad": "14%",
         "crianza": "",
         "nota": "Violeta. En nariz, perfumada y especiada, con moras, hojas de té, clavo de olor y chocolate amargo. En boca es dulce, de cuerpo medio y tanino amable.",
         "premios": "91 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "Puquillay es la línea Gran Reserva de Encierra y se elabora en distintas cepas según la cosecha: el 2023 salió como Cabernet Sauvignon y el 2022 como Carménère, ambos de Colchagua y ambos con 91 puntos de La Cav. El Cabernet es el más frutal y directo, con cereza y hierbas aromáticas sobre una boca amena de media profundidad. El Carménère va por otro lado: más perfumado y especiado, con mora, clavo de olor y un fondo de chocolate amargo, de tanino más dulce. Conviene revisar la etiqueta para saber cuál se está sirviendo.",
-    "sugiere": "Tinto estructurado para carnes rojas y cocciones lentas: bife ancho a la parrilla, osobuco braseado al vino tinto, entrecôte a la pimienta, costillar de vacuno a la BBQ y lomo vetado."
+    "opina": "Carménère de Colchagua, de la línea Gran Reserva de Encierra, la viña de la enóloga María Ignacia Eyzaguirre en Peralillo. La 2022 es de color violeta y nariz perfumada y especiada: moras, hojas de té, clavo de olor y chocolate amargo. En boca es de cuerpo medio, con 14 % de alcohol, paso dulce y un tanino amable, que no seca. Es un Carménère franco, más de fruta y especia que de estructura.",
+    "sugiere": "Costillar de Cerdo a la BBQ, Lomo de Cerdo a las Finas Hierbas, Pastel de Choclo, Pizza de Carne y Pepperoni, Tabla de Quesos y Embutidos. Su cuerpo medio y su tanino amable van mejor con cerdo, masas y quesos que con cortes muy grasos, y su lado especiado y dulce acompaña salsas agridulces y el choclo. Servir a 15–17 °C. La Cav lo recomienda con cerdo y quesos."
   },
   {
     "name": "Erasmo Almaule",
@@ -3964,8 +3964,8 @@
         "revista": ""
       }
     ],
-    "opina": "País del Maule, la cepa que los españoles trajeron en el siglo XVI y que durante décadas se despreció antes de que el vino de autor la reivindicara. Este Almaule está en su versión perfumada: floral, con hoja de parra, menta y clavo de olor, más cerca de las especias que de la fruta obvia. En boca es jugoso y de acidez media, con una rugosidad leve que le da carácter campesino sin volverse áspero. Se agradece servirlo algo fresco.",
-    "sugiere": "País de mesa chilena, servido algo fresco: empanadas de pino, pastel de choclo, cazuela de ave, prietas, charcutería y quesos de campo."
+    "opina": "País del valle del Maule, cosecha 2022, que Erasmo elabora bajo Almaule, la marca asociativa con que productores del Maule buscan posicionar su territorio. La ficha no declara crianza y en la copa manda el perfume: flores, hojas de parra, menta, pimienta negra y clavo de olor. En boca es un tinto liviano y jugoso, de acidez media y sabroso, con una leve rugosidad de tanino que le da agarre. Tiene 93 puntos de La Cav.",
+    "sugiere": "Empanadas de Pino, Pastel de Choclo, Cazuela de Vacuno, Charquicán con Huevo Frito, Tabla de Quesos y Embutidos. Es un tinto liviano hecho para la cocina chilena de olla y horno: su acidez media refresca los guisos y su leve rugosidad se suaviza con la grasa del pino y de los embutidos, mientras la pimienta y el clavo acompañan el aliño. Servir fresco, a 13–15 °C. La Cav lo recomienda con carnes rojas y cocina chilena."
   },
   {
     "name": "Erasmo Javier Rousseau",
@@ -3997,8 +3997,8 @@
         "revista": ""
       }
     ],
-    "opina": "Javier Rousseau cambia de cepa según la cosecha, siempre en el Maule: País el 2023 y Carignan el 2019, ambos con 93 puntos de La Cav. Son vinos de carácter distinto. El País es más terroso y de bosque, frutal y de tanino amplio. El Carignan es el más serio de los dos: potente, estructurado, con acidez media-alta y un abanico aromático amplio que va de la fruta negra al cuero y el tabaco. Conviene revisar la etiqueta.",
-    "sugiere": "El País pide cosas más livianas — risotto de hongos, cerdo a las finas hierbas, charcutería — y el Carignan aguanta carnes rojas a la brasa, cocciones lentas y quesos curados."
+    "opina": "País del valle del Maule en la cosecha 2023, la más reciente de una etiqueta de Erasmo que cambia de cepa: la 2019 es Carignan. El País es de nariz intensa y madura, con frutos rojos, tierra húmeda y bosque, y de boca frutal, sabrosa y de tanino amplio. El Carignan es más serio: potente y estructurado, de acidez media-alta y taninos firmes y abundantes, con grosella negra, mora, regaliz, tabaco, cuero y vainilla. Ambos tienen 93 puntos de La Cav.",
+    "sugiere": "Porotos con Longaniza, Cazuela de Vacuno, Sándwich de Carne Mechada, Lomo de Cerdo a las Finas Hierbas, Risotto de Champiñones. Son para el País 2023: su fruta madura y su tanino amplio piden guisos y carnes de cocción larga, y su fondo de tierra húmeda y bosque calza con los champiñones; va a 13–15 °C. El Carignan 2019, potente y de taninos firmes, pide parrilla o cordero, a 16–18 °C. La Cav propone el País con carnes rojas y cocina chilena."
   },
   {
     "name": "Erasmo La Reserva de Caliboro blend",
@@ -4015,13 +4015,13 @@
         "valle": "Maule",
         "grad": "14,5%",
         "crianza": "18 meses en barrica de roble francés",
-        "nota": "En boca, de acidez media-alta, fresco y de tanino intenso.",
+        "nota": "Rubí con ribetes guinda. En nariz, frutal y especiado, con frutas negras frescas (mora, arándano y ciruela), notas ahumadas, tabaco y cuero. En boca, de acidez media-alta, fresco y de tanino intenso.",
         "premios": "92 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "Un ensamblaje bordelés hecho en Caliboro, en el secano del Maule: el Cabernet Sauvignon pone la estructura y el casis, el Cabernet Franc la frescura herbal y el Merlot la redondez y la ciruela. Dieciocho meses en roble francés le dan el marco sin taparlo. Es un tinto de guarda, de acidez media-alta y tanino intenso, que a diez años de la cosecha recién se está poniendo interesante.",
-    "sugiere": "Tinto estructurado para carnes rojas a la brasa y cocciones lentas: bife ancho a la parrilla, cordero al horno con romero, costillar de vacuno a la BBQ, ragú de cordero con pappardelle y berenjenas a la parmesana."
+    "opina": "Ensamblaje de Cabernet Sauvignon, Cabernet Franc y Merlot del valle del Maule, cosecha 2015, de la viña que Francesco Marone Cinzano fundó en Caliboro, en el secano interior. Con 14,5% de alcohol es un tinto de cuerpo y estructura, de nariz frutal y especiada: mora, arándano y ciruela frescos sobre notas ahumadas, tabaco y cuero. En boca manda la acidez media-alta, que lo mantiene fresco, y un tanino intenso que pide comida. Tiene 92 puntos de La Cav.",
+    "sugiere": "Bife Ancho a la Parrilla, Cordero al Horno con Romero, Osobuco Braseado al Vino Tinto, Plateada al Horno con Puré de Zapallo, Lasaña Boloñesa. Su tanino intenso necesita la proteína y la grasa de la carne para volverse sedoso, y su acidez media-alta limpia el paladar en las cocciones largas; sus notas ahumadas van bien con la parrilla. Servir a 16–18 °C, en copa amplia. La Cav lo recomienda con carnes rojas y carnes de caza."
   },
   {
     "name": "Erasmo La Reserva de Caliboro País",
@@ -4043,8 +4043,8 @@
         "revista": ""
       }
     ],
-    "opina": "Con 95 puntos de La Cav, es el vino mejor evaluado de Erasmo — y llama la atención que lo consiga un País y no el ensamblaje bordelés de la casa. Viene del Secano Interior del Maule, sin riego, donde estas parras llevan generaciones. Es un País de perfil goloso: berries maduros, un dejo de caramelo y frambuesa suave, sobre un fondo especiado dulce. En boca es tersa y compacta, con largo final, lejos de la rusticidad que muchos todavía asocian a la cepa.",
-    "sugiere": "País goloso y fresco para comida chilena y de mesa, mejor servido algo frío: empanadas de pino, pastel de choclo, cazuela de ave, pollo asado con hierbas, risotto de hongos y tabla de charcutería."
+    "opina": "País del secano interior del Maule, cosecha 2023, de La Reserva de Caliboro, la casa de Erasmo, en la ribera norte del río Perquilauquén. La ficha no declara crianza y lo que muestra es fruta madura: berries, suave frambuesa y algo de caramelo sobre un fondo especiado dulce. En boca es jugosa, tersa y fresca, compacta y larga, un tinto liviano de cuerpo pero con persistencia. Tiene 95 puntos de La Cav.",
+    "sugiere": "Pastel de Choclo, Empanadas de Pino, Costillar de Cerdo a la BBQ, Pollo Asado con Hierbas, Porotos Granados con Mazamorra. Su fruta madura y su fondo especiado dulce acompañan el dulzor del choclo y del glaseado del cerdo, y su frescor aligera cada bocado sin que el vino pierda presencia. Servir fresco, a 13–15 °C. La Cav lo recomienda con cerdo y cocina chilena."
   },
   {
     "name": "Erasmo Late Harvest",
@@ -4059,10 +4059,10 @@
         "anada": "2015",
         "cepa": "Torontel",
         "valle": "Maule",
-        "grad": "14,5%",
-        "crianza": "16 meses",
+        "grad": "",
+        "crianza": "",
         "nota": "Amarillo damasco intenso. En nariz, huesillo de durazno, damascos turcos, dulce de membrillo, naranjas confitadas, miel, flores de azahar y dátiles. En boca, de acidez balanceada, textura oleosa y final largo.",
-        "premios": "Oro Catad'Or 2019 · 93 pts Tim Atkin · 90 pts La Cav",
+        "premios": "90 pts La Cav",
         "revista": ""
       },
       {
@@ -4071,13 +4071,13 @@
         "valle": "Maule",
         "grad": "12%",
         "crianza": "",
-        "nota": "",
-        "premios": "93 pts Tim Atkin",
+        "nota": "Amarillo oro con tono ocre, brillante. En nariz, fruta blanca muy madura, durazno blanco, pepino y uva fresca. En boca es ameno, con una rica acidez que equilibra su dulzor natural y le da persistencia.",
+        "premios": "93 pts Tim Atkin · 93 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "Un vino dulce de cosecha tardía hecho con Torontel, cepa aromática histórica del sur de Chile que rara vez se ve en este formato. La uva se deja en la parra hasta concentrar azúcar, y el resultado va mucho más allá de lo dulce: huesillo, damascos turcos, dulce de membrillo, naranjas confitadas y dátiles, con flores de azahar de fondo. Lo que lo salva de empalagar es la acidez, que queda balanceada, y una textura oleosa que se queda en la boca. Oro en el Catad'Or y 93 puntos de Tim Atkin.",
-    "sugiere": "Vino dulce para el final de la comida o de aperitivo con contraste salado: foie gras, queso azul con miel, tarta de almendras, tarta de manzana y postre de limón."
+    "opina": "Torontel del valle del Maule en cosecha tardía; la 2015 es la añada más reciente. Según el reportaje de la revista, viene de parras centenarias: los racimos se cuelgan dos meses bajo techo y el vino fermenta y madura en barriles de roble francés. Ese secado concentra el azúcar y da huesillo, damascos turcos, membrillo, naranja confitada, miel y dátiles, con textura oleosa, acidez balanceada y final largo. La 2012, de 12%, suma 93 puntos de Tim Atkin y 93 de La Cav.",
+    "sugiere": "Tarta de Almendras, Tarta de Manzana, Tarta de Frutas Frescas, Cheesecake de Frutos Rojos, Tabla de Quesos y Embutidos. Con un vino dulce el postre no debe ser más dulce que la copa: por eso van tartas de fruta y de frutos secos, que repiten su damasco, su membrillo y su miel, y los quesos, cuya sal contrasta con el dulzor. Servir frío, a 6–8 °C, en copa pequeña. La Cav lo recomienda con quesos y postres."
   },
   {
     "name": "Escandalo Carignan",
@@ -4823,13 +4823,13 @@
         "valle": "Leyda",
         "grad": "13%",
         "crianza": "Fermentación y guarda en barricas por 10 meses",
-        "nota": "Color verde pálido. Intensos aromas a frutas como durazno, pomelo y notas florales. Fresco, de gran volumen y mineral.",
-        "premios": "90 pts Tim Atkin",
+        "nota": "Delicado y vibrante ensamblaje de color verde pálido que presenta intensos aromas a frutas como durazno, pomelo y notas florales. En el paladar es un vino fresco, de gran volumen y mineral.",
+        "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/aclo/"
       }
     ],
-    "opina": "Blanco de guarda de Leyda: el Chardonnay pone cremosidad y volumen, el Sauvignon Blanc cítrico y frescura. Verde pálido, con durazno, pomelo y notas florales; fresco, mineral y de gran volumen, con la complejidad de la barrica.",
-    "sugiere": "Blanco con cuerpo para pescados en salsa y mariscos gratinados: risotto de camarones, pastel de jaiba, congrio a la mantequilla, pollo al limón con hierbas y machas a la parmesana."
+    "opina": "Chardonnay (85%) con 15% de Sauvignon Blanc de Leyda, cosecha 2020: el blanco de InsTinto, que siempre parte de una base de Chardonnay y va cambiando de valle y de cepa acompañante. Las dos variedades fermentaron en barrica, algo poco común para un Sauvignon Blanc, y la guarda completó 10 meses: de ahí su gran volumen. De color verde pálido, da durazno, pomelo y notas florales; en boca es fresco y mineral, con 13% de alcohol.",
+    "sugiere": "Ostras al Limón, Ceviche Chileno de Reineta, Reineta al Vapor con Cilantro, Congrio a la Mantequilla, Pastel de Jaiba. Su volumen de barrica acompaña pescados y mariscos con algo de untuosidad, y su frescor mineral limpia el paladar después de cada bocado. Servir a 10–12 °C, como corresponde a un blanco con cuerpo y barrica. La revista lo propone para la primavera, junto a un aperitivo, con productos del mar como ostras, ceviche o erizos, o con un pescado a la plancha."
   },
   {
     "name": "Instinto de Colchagua",
@@ -4846,13 +4846,13 @@
         "valle": "Colchagua",
         "grad": "13,1%",
         "crianza": "14 meses en barrica de roble francés",
-        "nota": "Amable y redondo ensamblaje de color rojo violáceo que presenta intensos aromas a frutos rojos como frutillas maduras, cerezas y notas a canela, clavo de olor y chocolate negro. En el paladar es un vino fresco, de taninos suaves y con un final placentero. 91 puntos Tim Atkin.",
-        "premios": "",
+        "nota": "Amable y redondo ensamblaje de color rojo violáceo que presenta intensos aromas a frutos rojos como frutillas maduras, cerezas y notas a canela, clavo de olor y chocolate negro. En el paladar es un vino fresco, de taninos suaves y con un final placentero.",
+        "premios": "91 pts Tim Atkin · 91 pts La Cav · 93 pts Guía Vinau",
         "revista": "https://online.fliphtml5.com/votjo/01---UTW-REVISTA---JULIO-2018/"
       }
     ],
-    "opina": "Ensamblaje de Colchagua, 91 puntos Tim Atkin: el Carménère aporta frutilla madura, canela y clavo, la Syrah pimienta y fruta negra. Amable y redondo, de taninos suaves y un final placentero.",
-    "sugiere": "Especia dulce y fruta para carnes a la brasa y guisos: ragú de cordero con pappardelle, bife ancho a la parrilla, osobuco al vino tinto, costillar de vacuno a la BBQ y queso manchego curado."
+    "opina": "Carménère (75%) con 25% de Syrah de Colchagua, cosecha 2014, de la línea más antigua de InsTinto, que busca mostrar cada valle a partir de una cepa. El Carménère viene de laderas empinadas y la Syrah de Lolol, la zona más fría del valle. Sus 14 meses en barrica de roble francés redondean el tanino; da frutillas maduras, cerezas, canela, clavo de olor y chocolate negro. Fresco, de taninos suaves y 13,1% de alcohol, tiene 91 puntos de Tim Atkin y de La Cav y 93 de la Guía Vinau.",
+    "sugiere": "Entraña a la Parrilla, Pastel de Choclo, Costillar de Cerdo a la BBQ, Pimentones Rellenos de Carne, Tabla de Quesos y Embutidos. Sus taninos suaves y su frescor van bien con carnes jugosas y platos de intensidad media, y su especia dulce calza con el choclo y las salsas ahumadas. La revista indica servirlo a 18 °C, con 30 minutos de decantación, y lo propone con carnes rojas y quesos."
   },
   {
     "name": "Instinto del Maule",
@@ -4872,10 +4872,20 @@
         "nota": "Un complejo y elegante ensamblaje que presenta aromas a frutos negros, cassis, tabaco y delicadas notas a mentol. En boca es un vino completo y balanceado, de gran estructura con una rica acidez y largo final.",
         "premios": "90 pts La Cav",
         "revista": "https://online.fliphtml5.com/votjo/aclo/"
+      },
+      {
+        "anada": "2014",
+        "cepa": "60% Cabernet Sauvignon, 20% Malbec, 15% Syrah y 5% Petit Verdot",
+        "valle": "Maule",
+        "grad": "14%",
+        "crianza": "16 meses en barricas de roble francés",
+        "nota": "Un elegante y complejo ensamblaje que presenta intensos aromas a frutos negros, cassis, tabaco y especias. En el paladar es un vino completo, redondo, con taninos suaves y con un final largo y placentero.",
+        "premios": "91 pts Tim Atkin · 92 pts La Cav",
+        "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---SEPTIEMBRE-2019/"
       }
     ],
-    "opina": "Ensamblaje de Maipo, 90 puntos La Cav: el Petit Verdot pone color y potencia, el Cabernet Franc frescura herbal y tabaco. Complejo y elegante, de gran estructura, rica acidez y un final largo.",
-    "sugiere": "Estructura y frescura herbal para cordero y carnes a la brasa: cordero al horno con romero, ragú de cordero con pappardelle, anticuchos, lomo vetado a la parrilla y berenjenas a la parmesana."
+    "opina": "Petit Verdot (70%) con 30% de Cabernet Franc del Maipo, cosecha 2019: el último ensamblaje de InsTinto que envió el club; esta ficha guarda también el del Maule 2014. Sus 14 meses en barricas francesas de segundo y tercer uso dan estructura y suavidad a un tinto de frutos negros, cassis, tabaco y mentol, con rica acidez, 13,7% y 90 puntos en La Cav. El del Maule, 60% Cabernet Sauvignon con Malbec, Syrah y Petit Verdot y 16 meses en roble francés, es más redondo, de taninos suaves.",
+    "sugiere": "Lomo Vetado a la Parrilla, Cordero al Horno con Romero, Osobuco Braseado al Vino Tinto, Plateada al Horno con Puré de Zapallo, Tabla de Quesos y Embutidos. La estructura de ambos ensamblajes pide la proteína y la grasa de la carne, y su acidez sostiene las cocciones largas. Servir a 16–18 °C. La revista propone el del Maipo 2019 con carnes, parrilla o algún estofado, y también con unos quesos para compartir y conversar."
   },
   {
     "name": "InsTinto Tintonero",
@@ -4897,8 +4907,8 @@
         "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---SEPTIEMBRE-2019/"
       }
     ],
-    "opina": "Carignan y Syrah del Rapel a partes iguales: la acidez y el nervio del Carignan con la pimienta y la fruta negra de la Syrah. Intenso rojo oscuro, con moras, ciruela, pimienta y violetas; boca completa, de taninos redondos y rica acidez.",
-    "sugiere": "Fruta negra y frescura para carnes a la brasa y cordero: cordero al horno con romero, bife ancho a la parrilla, ragú de cordero con pappardelle, berenjenas a la parmesana y queso manchego curado."
+    "opina": "Carignan y Syrah a partes iguales (50% y 50%) del valle de Rapel, cosecha 2017: la segunda versión de Tintonero, la línea itinerante de InsTinto, que cambia de valle y de cepas pero siempre es una mezcla. Pasó 9 meses en barricas de roble francés, que redondean el tanino sin tapar la fruta. De intenso color rojo oscuro, da moras, ciruelas, pimienta y violetas; en boca es fresco, frutal y completo, con taninos redondos, rica acidez y 14% de alcohol.",
+    "sugiere": "Anticuchos a la Parrilla, Costillar de Cerdo a la BBQ, Empanadas de Pino, Ragú de Cordero con Pappardelle, Pizza de Carne y Pepperoni. Su rica acidez corta la grasa de la parrilla y de las masas, y la pimienta de la Syrah calza con adobos y carnes especiadas. Servir a 16–18 °C. En la revista, su enólogo lo describe como un vino muy frutal y fácil de tomar, de taninos suaves y redondos."
   },
   {
     "name": "James Beneficus",
@@ -8061,13 +8071,23 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2020",
         "cepa": "60% Chardonnay · 40% Pinot Noir",
         "valle": "Valle del Biobío",
         "grad": "12%",
-        "crianza": "",
-        "nota": "Amarillo pálido, transparente y brillante, con burbujas de tamaño medio bien integradas. En nariz, agradables notas cítricas de pomelo y aromas de manzana verde. En boca es fresco, de buena acidez y final limpio.",
+        "crianza": "Sigue el método de Charmat, con uvas Chardonnay y Pinot Noir",
+        "nota": "Color amarillo pálido, transparente y brillante. Presenta burbujas de tamaño medio, bien integradas. En nariz, agradables notas cítricas, como a pomelo, y aromas de manzana verde y durazno blanco, con suaves toques de pan tostado y flores silvestres. En boca presenta gran frescura y una notable pero balanceada acidez. Cremoso en el paladar, tiene un largo y equilibrado final.",
         "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/xqhp/"
+      },
+      {
+        "anada": "2019",
+        "cepa": "60% Chardonnay · 40% Pinot Noir",
+        "valle": "Valle del Biobío",
+        "grad": "12%",
+        "crianza": "",
+        "nota": "",
+        "premios": "Oro - Catad'Or 2021",
         "revista": ""
       },
       {
@@ -8075,24 +8095,14 @@
         "cepa": "60% Chardonnay · 40% Pinot Noir",
         "valle": "Valle del Biobío",
         "grad": "12%",
-        "crianza": "",
-        "nota": "Damasco brillante, con burbujas pequeñas que forman corona. En nariz, notas sutiles a flores blancas, bollería y frutos secos. En boca es jugoso, de acidez media y amable. Envolvente.",
-        "premios": "Oro — Catad'Or",
-        "revista": ""
-      },
-      {
-        "anada": "",
-        "cepa": "Chardonnay · Pinot Noir",
-        "valle": "Valle del Biobío",
-        "grad": "12%",
-        "crianza": "",
+        "crianza": "Método Charmat",
         "nota": "Amarillo dorado con ribetes verdosos. Burbuja fina y constante, que forma corona. Aromas frutales de piña madura y ciruela amarilla, con notas a panadería, levaduras y caramelo. En boca, de acidez y volumen medio, cremoso y frutal.",
-        "premios": "92 pts La Cav",
+        "premios": "92 pts La Cav · 90 pts Descorchados 2025",
         "revista": ""
       }
     ],
-    "opina": "Espumante del Biobío por método Charmat, con la mezcla clásica de Chardonnay y Pinot Noir. El clima frío del sur da la acidez que un buen espumante necesita: burbuja fina, cítricos, manzana verde y un fondo de panadería y levaduras. Seco y fresco, con Oro en el Catad'Or y 92 puntos La Cav.",
-    "sugiere": "Empanaditas de queso, croquetas de jamón, ostras al limón, ceviche de reineta y tempura de camarón. Espumante fresco: aperitivo, mariscos, frituras ligeras y tablas de fiesta. Servir a 6-8 grados."
+    "opina": "Espumante brut de 60% Chardonnay y 40% Pinot Noir del Valle del Biobío; la última cosecha que envió el club es la 2020. Se elabora por método Charmat, con la segunda fermentación en estanque cerrado, que privilegia la fruta: pomelo, manzana verde y durazno blanco, con toques de pan tostado y flores silvestres. En boca es fresco, de acidez notable pero balanceada, cremoso y de final largo, con 12% de alcohol. La versión sin añada es más madura, con piña, ciruela amarilla y notas de panadería.",
+    "sugiere": "Ostras al Limón, Ceviche Chileno de Reineta, Machas al Natural, Empanaditas de Queso Fritas, Tempura de Camarón. Su acidez limpia el paladar frente al yodo de los mariscos y corta la grasa de las frituras, mientras la burbuja cremosa acompaña sin tapar. Servir a 6–8 °C, en copa tulipa y con la copa inclinada. La revista lo recomienda para ostras y ceviches, y también con mariscos, pescados, quesos, tapas y frutillas."
   },
   {
     "name": "Mujer Andina El Infaltable",
@@ -8104,28 +8114,28 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2022",
         "cepa": "Carménère",
         "valle": "Valle del Maipo",
-        "grad": "",
+        "grad": "14%",
         "crianza": "",
-        "nota": "Ciruela. En nariz, especiada, con violeta, moras, pimiento morrón y chocolate amargo. En boca es maduro, tánico, de cuerpo medio y firme.",
+        "nota": "Color rojo ciruela. En nariz es especiado, con violeta, moras y pimiento morrón, sobre un fondo de chocolate amargo. En boca es maduro y tánico, de cuerpo medio y firme.",
         "premios": "92 pts La Cav",
         "revista": ""
       },
       {
-        "anada": "",
+        "anada": "2018",
         "cepa": "Carménère",
         "valle": "Maipo Costa",
-        "grad": "",
-        "crianza": "",
-        "nota": "",
+        "grad": "14%",
+        "crianza": "14 meses en barricas nuevas y de segundo y tercer uso",
+        "nota": "Color púrpura carmín, brillante e intenso. En nariz es intenso, con frutas rojas y negras —arándanos, moras y cerezas— entre notas especiadas, de humo y chocolate negro. En boca tiene una entrada golosa, taninos suaves y aterciopelados, sabores maduros, rica acidez y un final largo y persistente.",
         "premios": "92 pts Descorchados",
         "revista": ""
       }
     ],
-    "opina": "El Carménère de la casa y, como dice su nombre, el que no puede faltar. Pimentón, especias dulces y frutos rojos con taninos amables, más un fondo de chocolate amargo que le da seriedad. Dos cosechas con 92 puntos en distintas guías —La Cav el 2022, Descorchados el 2018—, lo que habla de consistencia año a año.",
-    "sugiere": "Pastel de choclo, costillar de cerdo a la BBQ, pimentones rellenos de carne, queso gouda maduro y ají de gallina. Tinto de fruta y cuerpo medio: guisos, comida chilena de olla y quesos maduros."
+    "opina": "Carménère del Valle del Maipo, de la línea de tintos de Mujer Andina, bodega conocida por sus espumantes; la cosecha más reciente de la ficha es la 2022. Es especiado, con violeta, moras, pimiento morrón y un fondo de chocolate amargo; en boca resulta maduro, de cuerpo medio y tanino firme, con 14% de alcohol. La 2018, de Maipo Costa, pasó 14 meses en barricas nuevas y de segundo y tercer uso: de ahí su humo, su chocolate negro y un tanino más suave y aterciopelado.",
+    "sugiere": "Pastel de Choclo, Empanadas de Pino, Costillar de Cerdo a la BBQ, Chuletas de Cordero a la Menta, Tabla de Quesos y Embutidos. Su tanino firme pide la grasa y la proteína de la carne para volverse sedoso, y su lado especiado calza con los aliños de la cocina chilena de horno. Servir a 15–17 °C. La viña lo propone con carnes a la parrilla, chuletas de cordero, pastel de choclo, empanadas de pino y tablas de quesos maduros."
   },
   {
     "name": "Mujer Andina El infaltable Pinot Noir",
@@ -8137,18 +8147,18 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2021",
         "cepa": "Pinot Noir",
         "valle": "Valle de Cautín",
         "grad": "",
         "crianza": "",
         "nota": "Cereza con ribetes rubíes. En nariz, cereza, mora y guinda, con notas terrosas, regaliz y pimienta negra. En boca, acidez media-alta, tanino fresco y jugoso, de final medio.",
-        "premios": "92 pts La Cav",
+        "premios": "94 pts La Cav 2026 · 92 pts La Cav 2024 · 92 pts Descorchados 2026 · 91 pts Descorchados 2025",
         "revista": ""
       }
     ],
-    "opina": "Pinot Noir del Valle de Cautín, en plena Araucanía: una de las zonas vitícolas más australes de Chile y todavía poco explorada. El clima frío y lluvioso es exigente, pero cuando la cosecha acompaña da Pinot de acidez viva y perfil sedoso. Cereza, guinda y un fondo terroso con pimienta negra. 92 puntos La Cav para una zona que recién se está poniendo en el mapa.",
-    "sugiere": "Pato confitado, tabla de charcutería, risotto de hongos, queso brie y champiñones rellenos. Tinto ligero y fresco: salmón, hongos, aves y charcutería. Servir a 14-16 grados."
+    "opina": "Pinot Noir del Valle de Cautín, en La Araucanía, una de las zonas vitícolas más australes de Chile; la ficha describe la cosecha 2021. El frío del sur se nota en su acidez media-alta y en una fruta roja fresca: cereza, mora y guinda, sobre notas terrosas, regaliz y pimienta negra. Es un tinto de perfil liviano, con tanino fresco y jugoso y final medio. Esa misma cosecha tiene 94 puntos en La Cav 2026 y 92 en Descorchados 2026.",
+    "sugiere": "Pato Confitado, Risotto de Champiñones, Salmón al Horno con Hierbas, Cazuela de Pava, Champiñones Rellenos. Sus notas terrosas se encuentran con los hongos, y su acidez media-alta limpia la grasa del pato y del salmón sin que el tanino, fresco y jugoso, endurezca el plato. Servir a 13–15 °C, en copa amplia. La Cav lo sugiere con quesos y pastas."
   },
   {
     "name": "Mujer Andina Kelüna Rosé",
@@ -8160,28 +8170,28 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2024",
         "cepa": "Cabernet Sauvignon · Cabernet Franc",
         "valle": "Valle del Maipo",
         "grad": "",
         "crianza": "",
-        "nota": "En boca, jugosa, tersa y cítrica, de fondo levemente amargo.",
-        "premios": "91 pts La Cav",
+        "nota": "Color damasco anaranjado. En nariz, aromas frutales con matices tostados y un fondo especiado. En boca es jugosa, tersa y cítrica, de fondo levemente amargo.",
+        "premios": "91 pts La Cav · 92 pts Descorchados 2026",
         "revista": ""
       },
       {
-        "anada": "",
+        "anada": "2021",
         "cepa": "Cabernet Sauvignon",
         "valle": "Valle del Maipo",
-        "grad": "",
+        "grad": "13%",
         "crianza": "",
         "nota": "Damasco intenso y brillante. En nariz, aromas frutales de cereza, frutilla y mora madura, con notas a miel y caramelo. En boca, acidez media y frutal.",
         "premios": "91 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "El rosé de Mujer Andina: un Cabernet del Valle del Maipo vinificado en rosado, con Cabernet Franc sumado en la cosecha 2024. Fruta roja fresca —frutilla, cereza y damasco— sobre una boca cítrica, jugosa y de buena acidez. Seco, liviano y muy versátil para la mesa. Ambas cosechas con 91 puntos La Cav.",
-    "sugiere": "Ceviche de salmón, ensalada caprese, sushi rolls, salmón a la plancha y pad thai de camarones. Rosado versátil: ideal para cocina fresca, pescados, mariscos, sushi y ensaladas de verano. Servir bien frío, a 8-10 grados."
+    "opina": "Rosado del Valle del Maipo: Cabernet Sauvignon con Cabernet Franc en la cosecha 2024, la más reciente de la ficha, y solo Cabernet Sauvignon en la 2021. La 2024 es de color damasco anaranjado, frutal, con matices tostados y un fondo especiado; en boca es jugosa, tersa y cítrica, con un leve amargor final que pide comida. La 2021, de 13% de alcohol, muestra fruta más madura —cereza, frutilla y mora— con notas de miel y caramelo y acidez media.",
+    "sugiere": "Jamón Serrano con Melón, Sushi Rolls y Nigiri de Salmón, Curry de Pollo Estilo Hindú, Pad Thai de Camarones, Ensalada Caprese. Su acidez cítrica y su textura tersa refrescan platos salados y especiados sin competir con ellos, y el leve amargor final limpia el paladar. Servir a 8–10 °C. La viña lo recomienda con aperitivos de jamón serrano y quesos, cocina asiática, curry, pastas y ensaladas; La Cav, con quesos y cocina oriental."
   },
   {
     "name": "Mujer Andina Levita Extra Brut Vintage Rosé",
@@ -8193,7 +8203,17 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2020",
+        "cepa": "100% Syrah Orgánico",
+        "valle": "Valle del Maipo",
+        "grad": "12%",
+        "crianza": "De 6 a 8 meses sobre sus lías de acero. La segunda fermentación bajo el método tradicional de Champenoise, todo el proceso duró 24 meses, incluyendo 6 meses que demoró en salir a la venta.",
+        "nota": "Color rosado brillante y atractivo, en la gama de la tonalidad palo de rosa. En nariz, aromas elegantes y complejos, generoso en frutos rojos, como guindas y frambuesas, además de duraznos y flores blancas. En boca, complejo, intenso, equilibrado y muy fructuoso. Su burbuja es elegante y fina. Tiene un ataque semi dulce que se equilibra muy bien con su acidez final.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/xqhp/"
+      },
+      {
+        "anada": "2019",
         "cepa": "100% Syrah",
         "valle": "Valle del Maipo",
         "grad": "12%",
@@ -8203,18 +8223,28 @@
         "revista": ""
       },
       {
-        "anada": "",
+        "anada": "2017",
         "cepa": "100% Syrah",
         "valle": "Valle del Maipo",
         "grad": "12,5%",
-        "crianza": "",
-        "nota": "",
-        "premios": "Plata — Catad'Or · 93 pts Descorchados",
+        "crianza": "36 meses de guarda en botella",
+        "nota": "Color naranjo medio y brillante, de burbuja pequeña. En nariz es frutal, con cerezas, moras y frutillas, más notas de miel y levadura. En boca tiene acidez media y un carácter frutal que recuerda a cerezas y guindas.",
+        "premios": "Plata - Catad'Or 2022 · 93 pts Descorchados · Vino Revelación - Descorchados 2021 · 92 pts La Cav",
         "revista": ""
+      },
+      {
+        "anada": "2015",
+        "cepa": "Syrah",
+        "valle": "Valle del Maipo",
+        "grad": "12%",
+        "crianza": "12 meses en botella",
+        "nota": "Color rosado brillante y atractivo en la gama de la tonalidad palo de rosa. En nariz, frutal y generoso en frutos rojos, como guindas y frambuesas, además de duraznos blancos. En boca es fresco y equilibrado, muy frutoso. Posee finas burbujas de alta persistencia, las que suben desde el fondo de la copa a la superficie formando una cadena hasta crear una corona, con la que se completa este elegante, complejo e intenso espumante.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/06---UTW-REVISTA---DICIEMBRE-2018/"
       }
     ],
-    "opina": "El espumante de más alto vuelo de Mujer Andina: un rosé extra brut de Syrah pura, con añada declarada —algo poco común en Chile, donde casi todos los espumantes son sin cosecha. Los 94 puntos La Cav de la cosecha 2019 son el puntaje más alto de la viña, y el Oro del Catad'Or lo respalda. Burbuja fina, bollería y frutos secos sobre una boca envolvente. Extra brut: prácticamente sin azúcar.",
-    "sugiere": "Croquetas de jamón, jamón serrano con melón, empanaditas de queso, ostras al limón y tartaletas de frutos rojos. Espumante seco de aperitivo, que también aguanta mariscos, frituras ligeras y tablas de fiesta. Servir a 6-8 grados."
+    "opina": "Espumante rosado de Syrah orgánico del Valle del Maipo, hecho por método tradicional; la última cosecha que envió el club es la 2020. Pasó de 6 a 8 meses sobre sus lías en un proceso de 24 meses: guindas, frambuesas, duraznos y flores blancas, burbuja fina y una entrada apenas dulce que la acidez equilibra. La 2019 suma bollería y frutos secos; la 2017, con 36 meses de guarda en botella, miel y levadura. La 2015, de 12 meses en botella, es la más frutal.",
+    "sugiere": "Salmón al Horno con Hierbas, Sushi Rolls y Nigiri de Salmón, Pad Thai de Camarones, Pollo Asado con Hierbas, Empanadas de Mariscos. Su acidez y su burbuja fina limpian la grasa del salmón y de la masa frita, y refrescan los platos especiados. Servir a 6–8 °C, en copa tulipa. La revista lo propone con salmón, pulpo y aves, y también con comida thai, sushi y cheesecake de frutos rojos."
   },
   {
     "name": "Narbona Cabernet Sauvignon",
@@ -8454,48 +8484,58 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2022",
         "cepa": "Petite Sirah",
         "valle": "Valle de Colchagua",
-        "grad": "13%",
-        "crianza": "15 meses en barrica de roble francés",
+        "grad": "",
+        "crianza": "",
         "nota": "Violeta. En nariz, moras, violetas, hoja de laurel, pimienta fresca y clavo de olor. En boca es jugoso y firme, de tanino medio.",
         "premios": "93 pts La Cav",
         "revista": ""
       },
       {
-        "anada": "",
+        "anada": "2020",
         "cepa": "Carménère",
         "valle": "Valle de Colchagua",
-        "grad": "13%",
-        "crianza": "15 meses en barrica de roble francés",
+        "grad": "13,8%",
+        "crianza": "24 meses en barricas francesas de 4º uso",
         "nota": "Cereza medio. En nariz, fruta roja madura, suaves especias y algo de hoja de betarraga. En boca, jugosa, frutal y tersa, de rica textura.",
         "premios": "92 pts La Cav",
         "revista": ""
       },
       {
-        "anada": "",
+        "anada": "2019",
         "cepa": "Carménère",
         "valle": "Valle de Colchagua",
-        "grad": "13%",
-        "crianza": "15 meses en barrica de roble francés",
+        "grad": "13,5%",
+        "crianza": "25 meses en barricas francesas de 4º uso",
         "nota": "Guinda con ribetes púrpuras. En nariz, aromas frutales de cereza, mora y grosella, con notas a tabaco, chocolate amargo y pimentón rojo asado. En boca, acidez media y tanino equilibrado.",
         "premios": "92 pts La Cav · 93 pts Descorchados",
         "revista": ""
       },
       {
-        "anada": "",
-        "cepa": "Ensamblaje tinto",
+        "anada": "2018",
+        "cepa": "Carménère",
+        "valle": "Valle de Colchagua",
+        "grad": "14%",
+        "crianza": "24 meses en barricas francesas de 3º y 4º uso",
+        "nota": "Rojo rubí intenso, fresco, con taninos de buena estructura, redondos, con carácter, medio a largo, donde destacan frutos como arándanos, moras y notas a cedro.",
+        "premios": "92 pts La Cav · 92 pts Descorchados",
+        "revista": "https://online.fliphtml5.com/votjo/ekay/"
+      },
+      {
+        "anada": "2016",
+        "cepa": "50% Tempranillo · 50% Cabernet Sauvignon",
         "valle": "Valle de Colchagua",
         "grad": "13%",
         "crianza": "15 meses en barrica de roble francés",
         "nota": "Rojo rubí violeta. En nariz, aromas a cereza y ciruela y a especias como clavo de olor y un leve tabaco. En boca es aterciopelado, con taninos suaves, agradable acidez y buen volumen y estructura.",
         "premios": "92 pts La Cav",
-        "revista": ""
+        "revista": "https://online.fliphtml5.com/votjo/03---UTW-REVISTA---SEPTIEMBRE-2018/"
       }
     ],
-    "opina": "OWM se especializa en cepas poco vistas —Petite Sirah y Petit Verdot— y Contao es su línea camaleónica: cambia de cepa según el año pero mantiene el nivel, entre 92 y 93 puntos de La Cav cosecha tras cosecha, con 15 meses de roble francés siempre bien integrados. Color profundo, fruta negra y estructura potente.",
-    "sugiere": "Bife ancho a la parrilla, cordero al horno con romero, osobuco braseado al vino tinto, costillar de vacuno a la BBQ y entrecot a la pimienta. Tinto estructurado: carnes rojas a la brasa, cocciones lentas y quesos de carácter."
+    "opina": "Carménère de Colchagua en la 2018, la última que envió el club, en la línea donde OWM embotella lotes pequeños y cambia de cepa según el año. Sus 24 meses en barricas francesas de 3º y 4º uso redondean el tanino sin tapar la fruta: arándanos, moras y un fondo de cedro. Es fresco, de taninos redondos y con carácter, de largo medio. La 2019 y la 2020 siguen en Carménère; la 2022 es Petite Sirah y la 2016, Tempranillo con Cabernet Sauvignon y 15 meses de roble francés.",
+    "sugiere": "Lomo Vetado a la Parrilla, Pastel de Choclo, Lasaña Boloñesa, Risotto de Champiñones, Tabla de Quesos y Embutidos. Su tanino redondo acompaña la carne asada sin secar la boca, y la fruta negra con su toque de cedro se entiende con salsas de tomate, hongos y quesos maduros. Servir a 15–17 °C. La revista propone la 2018 con carnes asadas, quesos maduros y pastas; para el ensamblaje 2016 indicaba pastas, risottos y tabla de quesos, servido a 18 °C."
   },
   {
     "name": "OWM Divino Petit",
@@ -8507,48 +8547,58 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2021",
         "cepa": "Petit Verdot · Petite Sirah",
         "valle": "Valle de Colchagua",
-        "grad": "14%",
-        "crianza": "17 meses en barrica de roble francés",
+        "grad": "14,5%",
+        "crianza": "25 meses en barricas francesas de 2º y 3º uso",
         "nota": "Rojo cereza. En nariz, moras, chocolate amargo, clavo de olor e higos secos. En boca es jugoso y frutal, de tanino firme.",
         "premios": "93 pts La Cav",
         "revista": ""
       },
       {
-        "anada": "",
+        "anada": "2020",
         "cepa": "Petit Verdot · Petite Sirah",
-        "valle": "Valle del Cachapoal",
-        "grad": "14%",
-        "crianza": "17 meses en barrica de roble francés",
-        "nota": "Rojo cereza medio. En nariz, fruta roja madura, suaves especias y algo de hoja de betarraga. En boca, jugosa, frutal y tersa, de rica textura.",
+        "valle": "Valle de Colchagua",
+        "grad": "14,5%",
+        "crianza": "25 meses en barricas francesas de 2º y 3º uso",
+        "nota": "Rojo guinda suave y brillante. En nariz, fruta roja y negra madura, con cereza y arándano sobre especias tostadas. En boca, jugoso, frutal y terso, compacto y persistente.",
         "premios": "93 pts La Cav",
         "revista": ""
       },
       {
-        "anada": "",
+        "anada": "2019",
         "cepa": "Petit Verdot · Petite Sirah",
-        "valle": "Valle del Cachapoal",
-        "grad": "14%",
-        "crianza": "17 meses en barrica de roble francés",
-        "nota": "Rojo guinda con ribetes púrpuras. En nariz, aromas frutales de cereza, mora y grosella, con notas a tabaco, chocolate amargo y pimentón rojo asado. En boca, acidez media y tanino equilibrado.",
+        "valle": "Valle de Colchagua",
+        "grad": "14,2%",
+        "crianza": "25 meses en barricas francesas de 2º y 3º uso",
+        "nota": "Rojo guinda opaco, con ribetes morados. En nariz, frutos rojos maduros —cereza, mora y guinda— con mentol y eucalipto. En boca, potente, de acidez media y tanino fresco y jugoso.",
         "premios": "93 pts La Cav · 93 pts Descorchados",
         "revista": ""
       },
       {
-        "anada": "",
+        "anada": "2018",
         "cepa": "Petit Verdot · Petite Sirah",
-        "valle": "Valle del Cachapoal",
-        "grad": "14%",
-        "crianza": "17 meses en barrica de roble francés",
-        "nota": "Rojo guinda con ribetes púrpuras. En nariz, aromas frutales de cereza, mora y grosella, con notas a tabaco, chocolate amargo y pimentón rojo asado. En boca, acidez media y tanino equilibrado.",
+        "valle": "Valle de Colchagua",
+        "grad": "13,8%",
+        "crianza": "24 meses en barricas francesas de 2º uso",
+        "nota": "Rojo cereza. En nariz, perfumado, con cereza, frambuesa en su jugo, tabaco y pimiento verde cocido. En boca, jugoso, lineal y de cuerpo medio.",
         "premios": "93 pts La Cav",
         "revista": ""
+      },
+      {
+        "anada": "2017",
+        "cepa": "50% Petite Sirah · 50% Petit Verdot",
+        "valle": "Valle de Colchagua",
+        "grad": "13,8%",
+        "crianza": "24 meses en barricas francesas de 1º y 2º uso (75/25)",
+        "nota": "Color rojo rubí intenso con matices violetas, profundo y brillante. En nariz, intenso, con agradables notas de frutos rojos, ciruelas y moras combinadas con caramelo, leve moca y notas florales a violeta. En boca, voluptuoso, de gran cobertura y textura firme, con una acidez agradable que le da equilibrio y presencia de taninos dulces, redondos; longitud de boca larga, elegante, con un muy buen potencial de guarda.",
+        "premios": "90 pts James Suckling",
+        "revista": "https://online.fliphtml5.com/votjo/yvbn/"
       }
     ],
-    "opina": "El vino que define a OWM: un ensamblaje de Petit Verdot y Petite Sirah, dos cepas de las que casi nadie hace un varietal en Chile, menos aún juntas. El Petit Verdot pone color y potencia; la Petite Sirah, taninos robustos. El resultado es un tinto denso y especiado, de 93 puntos La Cav en las cuatro cosechas y 93 de Descorchados en la 2019. Consistencia de vino serio.",
-    "sugiere": "Costillar de vacuno a la BBQ, berenjenas a la parmesana, queso manchego curado, ragú de cordero con pappardelle y cordero al horno con romero. Tinto estructurado: carnes rojas a la brasa, cocciones lentas y quesos de carácter."
+    "opina": "Petite Sirah y Petit Verdot de Colchagua en partes iguales, mezcla escasa en Chile; la 2017 es la última que trajo la revista del club. Sus 24 meses en barricas francesas de primer y segundo uso, que estas cepas corpulentas resisten, dejan caramelo y moca junto a ciruela, mora y violeta. Es voluptuoso, de textura firme, taninos dulces y final largo, con 13,8%. Desde la 2018 la barrica es de segundo uso o más; el grado llega a 14,2% en la 2019 y 14,5% en la 2020 y la 2021.",
+    "sugiere": "Ragú de Cordero con Pappardelle, Cordero al Horno con Romero, Osobuco Braseado al Vino Tinto, Bife Ancho a la Parrilla, Risotto de Champiñones. Su tanino firme y su cuerpo piden proteína, grasa y cocciones largas, que lo suavizan y aguantan su intensidad. Servir a 16–18 °C, en copa amplia. La revista lo propone con lasaña de cordero, risottos, quesos maduros y carnes de caza."
   },
   {
     "name": "OWM Hand-made",
@@ -8560,38 +8610,48 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
-        "cepa": "Carménère · Petite Sirah · Petit Verdot · Cabernet Sauvignon · Malbec",
+        "anada": "2021",
+        "cepa": "Carménère · Petite Sirah · Petit Verdot · Cabernet Sauvignon · Tempranillo · Malbec",
         "valle": "Valle de Colchagua",
-        "grad": "",
+        "grad": "14%",
         "crianza": "",
         "nota": "Violeta profundo. En nariz, especiada, con moras, frambuesa en su jugo, chocolate amargo y notas herbales. En boca es frutal y maduro, de cuerpo medio.",
         "premios": "92 pts La Cav",
         "revista": ""
       },
       {
-        "anada": "",
-        "cepa": "Carménère · Petite Sirah · Petit Verdot · Cabernet Sauvignon · Malbec",
-        "valle": "Valle del Cachapoal",
-        "grad": "",
-        "crianza": "",
-        "nota": "Rojo cereza oscuro con opacidad. En nariz, fruta roja madura, especias tostadas, perfumado, con un fondo de suave madera. En boca, jugosa, tersa, fresca, vertical y larga.",
+        "anada": "2018",
+        "cepa": "31% Carménère · 25% Petit Verdot · 13% Petite Sirah · 11% Tempranillo · 10% Cabernet Sauvignon · 5% Malbec · 5% Merlot",
+        "valle": "Valle de Colchagua",
+        "grad": "14%",
+        "crianza": "25 meses en barricas de 1º uso (15%), 2º uso (15%) y 3º y 4º uso (70%)",
+        "nota": "Rojo ciruela intenso. En nariz, floral, con notas de moka, clavo de olor, guinda seca y chocolate amargo. En boca, jugoso, de tanino firme, con estructura y buen largo.",
         "premios": "93 pts La Cav",
         "revista": ""
       },
       {
-        "anada": "",
-        "cepa": "Carménère · Petite Sirah · Petit Verdot · Cabernet Sauvignon · Malbec",
-        "valle": "Valle del Cachapoal",
-        "grad": "",
-        "crianza": "",
+        "anada": "2017",
+        "cepa": "33% Carménère · 21% Petite Sirah · 17% Petit Verdot · 13% Cabernet Sauvignon · 8% Tempranillo · 8% Malbec",
+        "valle": "Valle de Colchagua",
+        "grad": "13,6%",
+        "crianza": "24 meses en barricas de 1º uso (15%), 2º uso (10%) y 3º y 4º uso (75%)",
         "nota": "Rojo cereza oscuro con opacidad. En nariz, fruta roja madura, especias tostadas, perfumado, con un fondo de suave madera. En boca, jugosa, tersa, fresca, vertical y larga.",
         "premios": "92 pts La Cav",
         "revista": ""
+      },
+      {
+        "anada": "2016",
+        "cepa": "37% Carménère · 23% Cabernet Sauvignon · 14% Syrah · 12% Petite Sirah · 9% Tempranillo · 5% Petit Verdot",
+        "valle": "Valle de Colchagua",
+        "grad": "13,8%",
+        "crianza": "23 meses en barrica de roble francés",
+        "nota": "Vino de color rojo rubí intenso con notas violetas. En nariz, agradables aromas a frutos rojos frescos y especias; delicada mezcla. En boca, sensación suave y jugosa, con taninos redondos y sedosos, de estructura y volumen medio, elegante y de buen equilibrio.",
+        "premios": "91 pts James Suckling · 93 pts Vinau · 92 pts La Cav",
+        "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---ABRIL-2019---PREV/"
       }
     ],
-    "opina": "Hand-made es el ensamblaje mayor de OWM: cinco a seis cepas cofermentadas, con el Carménère al mando aportando pimentón y especia dulce, la Petite Sirah los taninos robustos y el Petit Verdot el color y la potencia. Un tinto complejo, especiado y de buen volumen, con 92-93 puntos de La Cav según la cosecha.",
-    "sugiere": "Bife ancho a la parrilla, queso manchego curado, lomo vetado a la parrilla, anticuchos y costillar de vacuno a la BBQ. Tinto estructurado: carnes rojas a la brasa, cocciones lentas y quesos de carácter."
+    "opina": "Ensamblaje de Colchagua con el Carménère al frente: en la 2016, la última que envió el club, es el 37%, con Cabernet Sauvignon, Syrah, Petite Sirah, Tempranillo y Petit Verdot. Primera etiqueta de OWM: cada cepa fermenta aparte y se mezcla tras 23 meses en barrica de roble francés, que dan taninos redondos y sedosos. Frutos rojos frescos y especias, boca suave y jugosa, estructura media, 13,8%. Cambia cada año: la 2017 y la 2018 suman Malbec y más Petit Verdot; la 2018 y la 2021 llegan a 14%.",
+    "sugiere": "Lasaña Boloñesa, Bife Ancho a la Parrilla, Plateada al Horno con Puré de Zapallo, Berenjenas a la Parmesana, Tabla de Quesos y Embutidos. De boca jugosa y taninos sedosos, acompaña la carne sin imponerse y tiene frescura para salsas de tomate y quesos. Servir a 16–18 °C. La revista lo propone con pastas, carnes rojas y quesos."
   },
   {
     "name": "OWM Pillo de Panamá",
@@ -8603,48 +8663,58 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2024",
         "cepa": "Cabernet Sauvignon · Syrah · Petit Verdot",
         "valle": "Valle de Colchagua",
-        "grad": "14%",
-        "crianza": "20 meses en estanque de acero inoxidable",
-        "nota": "Rojo guinda con ribetes púrpuras. En nariz, aromas frutales de cereza, mora y grosella, con notas a tabaco, chocolate amargo y pimentón rojo asado. En boca, jugosa, intensa y oscura, con un juego de amargo y dulce, redonda.",
+        "grad": "13,5%",
+        "crianza": "8 meses en estanque de acero inoxidable",
+        "nota": "Rojo cereza oscuro, de profundidad media. En nariz, frutos rojos en varias capas —frambuesa, cereza y frutilla silvestre— sobre un fondo de suaves especias verdes. En boca, jugoso, intenso y oscuro, con un juego de amargo y dulce, redondo.",
         "premios": "92 pts La Cav",
         "revista": ""
       },
       {
-        "anada": "",
+        "anada": "2022",
         "cepa": "Cabernet Sauvignon · Syrah · Malbec",
         "valle": "Valle de Colchagua",
         "grad": "14%",
-        "crianza": "20 meses en estanque de acero inoxidable",
-        "nota": "Rojo guinda con ribetes púrpuras. En nariz, aromas frutales de cereza, mora y grosella, con notas a tabaco, chocolate amargo y pimentón rojo asado. En boca, jugosa, tersa y frutal, de berries y cítricos, larga.",
+        "crianza": "",
+        "nota": "Rojo cereza oscuro con tonos violeta. En nariz, fruta madura y berries, con un toque floral y especias. En boca, jugoso, terso y frutal, con berries de carácter cítrico, largo.",
         "premios": "93 pts La Cav",
         "revista": ""
       },
       {
-        "anada": "",
+        "anada": "2019",
         "cepa": "Cabernet Sauvignon · Syrah · Carignan",
-        "valle": "Valle del Cachapoal",
+        "valle": "Sagrada Familia",
         "grad": "14%",
         "crianza": "20 meses en estanque de acero inoxidable",
-        "nota": "Rojo guinda con ribetes púrpuras. En nariz, aromas frutales de cereza, mora y grosella, con notas a tabaco, chocolate amargo y pimentón rojo asado. En boca, acidez media y tanino equilibrado.",
+        "nota": "Color rojo violeta intenso, con aromas a frutas rojas como cereza, algo de cacao y especias como clavo de olor y mentol. El Carignan aporta interesante acidez, equilibrada, con estructura media, predominando los frutos rojos y notas florales. De estructura balanceada, con taninos suaves y una acidez integrada.",
         "premios": "94 pts La Cav · 93 pts Descorchados",
-        "revista": ""
+        "revista": "https://online.fliphtml5.com/votjo/ekay/"
       },
       {
-        "anada": "",
-        "cepa": "Cabernet Sauvignon · Syrah · Petit Verdot",
-        "valle": "Valle del Cachapoal",
+        "anada": "2018",
+        "cepa": "60% Cabernet Sauvignon · 40% Syrah",
+        "valle": "Valle Central",
         "grad": "14%",
-        "crianza": "20 meses en estanque de acero inoxidable",
-        "nota": "Rojo guinda con ribetes púrpuras. En nariz, aromas frutales de cereza, mora y grosella, con notas a tabaco, chocolate amargo y pimentón rojo asado. En boca, acidez media y tanino equilibrado.",
-        "premios": "89 pts La Cav",
-        "revista": ""
+        "crianza": "22 meses en acero inoxidable (Cabernet Sauvignon) y 22 meses en barricas francesas de 4º uso (Syrah)",
+        "nota": "Color rojo violeta intenso. En nariz presenta aromas a frutas como cereza, cacao, vainilla, y a especias como clavo de olor y mentol; muy buena combinación de 2 variedades. El Syrah aporta interesante acidez, equilibrada, con estructura media, predominando los frutos rojos y notas dulces. De estructura balanceada, con taninos suaves y una rica acidez que lo hacen un vino con buena plasticidad para acompañar diferentes comidas.",
+        "premios": "92 pts La Cav",
+        "revista": "https://online.fliphtml5.com/votjo/yvbn/"
+      },
+      {
+        "anada": "2016",
+        "cepa": "60% Cabernet Sauvignon · 40% Syrah",
+        "valle": "Valle de Colchagua",
+        "grad": "13,5%",
+        "crianza": "Cuba de cemento, libre de madera",
+        "nota": "Vino de color rojo rubí. Aromas a frutas como cereza y ciruela y a especias como clavo de olor. Muy buena combinación de dos variedades: el Cabernet Sauvignon aporta suavidad, buenos taninos y agradables notas a especias; el Syrah le da frescura, con agradables aromas y buena acidez. En boca es aterciopelado, con taninos suaves, agradable y con buen frescor.",
+        "premios": "91 pts Descorchados · 89 pts La Cav",
+        "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---ABRIL-2019---PREV/"
       }
     ],
-    "opina": "El tinto de entrada de OWM y, curiosamente, el más premiado: la cosecha 2019 alcanzó 94 puntos de La Cav —el puntaje más alto de toda la viña— y 93 de Descorchados. Base de Cabernet y Syrah que cambia el tercer socio cada año (Petit Verdot, Malbec o Carignan), criado en acero para dejar la fruta al frente: cereza, mora y grosella con un fondo de tabaco y chocolate amargo. Por $9.500 es una de las mejores compras del catálogo.",
-    "sugiere": "Bife ancho a la parrilla, queso manchego curado, berenjenas a la parmesana, costillar de vacuno a la BBQ y anticuchos. Tinto estructurado: carnes rojas a la brasa, cocciones lentas y quesos de carácter."
+    "opina": "Cabernet Sauvignon con Syrah y algo de Carignan, de Sagrada Familia, en la 2019, la última que envió el club. El tinto más masivo de OWM y con menos madera: 20 meses en acero inoxidable, que dejan la fruta al frente. Cereza, cacao, clavo de olor y mentol; estructura media, taninos suaves y acidez integrada, con 14%. La mezcla cambia: la 2016, Cabernet y Syrah de Colchagua en cuba de cemento; la 2018, con el Syrah en barricas de 4º uso; la 2022 suma Malbec y la 2024, Petit Verdot.",
+    "sugiere": "Anticuchos a la Parrilla, Pastel de Choclo, Lomo Saltado, Choripán con Pebre, Pizza de Carne y Pepperoni. Con poca madera, taninos suaves y acidez integrada, acompaña la parrilla y los platos aliñados sin cansar el paladar. Servir a 15–17 °C. La revista lo propone con carnes asadas, quesos semimaduros y pastas, y destaca que va bien con una parrilla de carnes magras; a la 2018 le sumaba pastel de choclo y verduras salteadas al wok."
   },
   {
     "name": "Peroli Chasconas Brut Nature",
@@ -11694,15 +11764,25 @@
         "anada": "2019",
         "cepa": "Riesling · Chardonnay",
         "valle": "Osorno",
-        "grad": "",
+        "grad": "13%",
         "crianza": "",
-        "nota": "Opaco, de burbuja fina. En nariz, damasco, durazno y membrillo, con notas florales, manzanilla, acacias, cardamomo, piedra mojada y un leve toque de queroseno. En boca, de acidez media y textura untuosa. Final medio.",
+        "nota": "Amarillo opaco, de burbuja fina. En nariz, damasco, durazno y membrillo, con notas florales, manzanilla, acacias, cardamomo, piedra mojada y un leve toque de queroseno. En boca, de acidez media y textura untuosa. Final medio.",
         "premios": "95 pts La Cav · 93 pts Descorchados",
         "revista": ""
+      },
+      {
+        "anada": "2017",
+        "cepa": "Riesling · Chardonnay",
+        "valle": "Osorno",
+        "grad": "12%",
+        "crianza": "Fermentado en barricas y criado 24 meses en contacto con sus lías más finas",
+        "nota": "Amarillo plata. Burbujas pequeñas que forman corona. En nariz, dulce, con notas a miel, ciruelas amarillas y peras cocidas. En boca tiene una acidez muy intensa, lineal, y mantiene un cierto amargor verde, piel de limón.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---DICIEMBRE-2019/"
       }
     ],
-    "opina": "Un espumante brut nature — sin azúcar añadido — hecho con Riesling y Chardonnay del sur, que es donde las burbujas chilenas tienen más sentido: sin acidez natural no hay buen espumante, y Osorno la da de sobra. El aporte del Riesling se nota en ese leve toque de queroseno, la firma inconfundible de la cepa cuando empieza a evolucionar, junto a la piedra mojada y el cardamomo. La burbuja es fina y la textura, más untuosa de lo esperable. 95 puntos de La Cav.",
-    "sugiere": "Espumante de aperitivo y mesa: tempura de camarón, causa limeña, empanaditas de queso, tabla de quesos con frutillas y tartaletas de frutos rojos."
+    "opina": "Espumante brut nature de Riesling y Chardonnay del valle de Osorno, en la Patagonia chilena; el club envió la añada 2017. Fermentó en barricas y pasó 24 meses sobre sus lías, lo que da textura a su burbuja pequeña. Casi sin azúcar, su acidez es muy intensa y lineal, con miel, ciruela amarilla, pera cocida y un amargor verde de piel de limón (12 %). La 2019 sube a 13 % y va hacia damasco, membrillo y piedra mojada, con textura untuosa y 95 puntos de La Cav.",
+    "sugiere": "Ostras al Limón, Machas al Natural, Tempura de Camarón, Empanaditas de Queso Fritas, Croquetas de Jaiba. Casi sin azúcar y con una acidez muy intensa, limpia la sal del marisco crudo y la grasa de las frituras, y su burbuja fina refresca entre bocados. Servir a 6–8 °C, en copa tulipa y con la copa inclinada para no perder gas. La revista del club recomienda los vinos de Trapi para platos marinos y para compartir entre amigos."
   },
   {
     "name": "Trapi del Bueno El Aliado",
@@ -11719,13 +11799,13 @@
         "valle": "Osorno",
         "grad": "",
         "crianza": "",
-        "nota": "Opaco de intensidad media. En nariz, damascos y durazno maduro, piel de banana, manzanilla y leves notas de jengibre. En boca, de acidez media, vibrante y con nervio. Final medio.",
+        "nota": "Amarillo opaco de intensidad media. En nariz, damascos y durazno maduro, piel de banana, manzanilla y leves notas de jengibre. En boca, de acidez media, vibrante y con nervio. Final medio.",
         "premios": "94 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "Riesling en Osorno es una rareza que tiene toda la lógica: es una cepa de clima frío y el sur de Chile se lo da de sobra. Este muestra la fruta de carozo que uno espera — damasco, durazno maduro — pero con detalles menos obvios, como la manzanilla y un dejo de jengibre. Lo mejor está en la boca: acidez vibrante, con nervio, de esas que dejan la boca limpia y piden otro sorbo. 94 puntos de La Cav.",
-    "sugiere": "Blanco fresco y aromático: sushi nigiri, empanadas de mariscos, reineta al vapor con cilantro, espárragos a la parrilla y queso de cabra fresco."
+    "opina": "Riesling del valle de Osorno, en el extremo sur de Chile, una cepa de clima frío que Trapi del Bueno embotella sola en esta línea; la añada de la ficha es la 2021. De color amarillo opaco, huele a fruta de carozo madura —damasco y durazno—, piel de banana, manzanilla y un leve toque de jengibre. En boca la acidez es media pero vibrante y con nervio, y el final, medio: un blanco tenso más que voluminoso. La Cav le dio 94 puntos.",
+    "sugiere": "Reineta al Vapor con Cilantro, Ceviche Chileno de Reineta, Sushi Rolls y Nigiri de Salmón, Empanadas de Mariscos, Pad Thai de Camarones. Su acidez vibrante realza pescados y mariscos de sabor delicado, y la fruta madura con el toque de jengibre acompaña bien la cocina asiática suave. Servir a 8–10 °C, el rango de la casa para blancos jóvenes y frescos como el Riesling. La Cav lo sugiere con pescados y crustáceos."
   },
   {
     "name": "Trapi del Bueno Hand Made",
@@ -11765,10 +11845,20 @@
         "nota": "Amarillo plata. Nariz cremosa, con piña, flores blancas y un dejo especiado. En boca es amplio, vibrante, de acidez firme, sabroso y largo.",
         "premios": "93 pts La Cav · 93 pts Descorchados",
         "revista": ""
+      },
+      {
+        "anada": "2017",
+        "cepa": "100% Pinot Noir",
+        "valle": "Osorno",
+        "grad": "12%",
+        "crianza": "12 meses en barrica de roble francés",
+        "nota": "Pinot Noir profundo e intenso, lleno de frambuesas, guindas y frutillas silvestres crujientes, notas especiadas y cuerpo elegante. Este vino capta la delicada frescura y la tensión especial del clima frío del extremo sur de Chile.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---MARZO-2019/"
       }
     ],
-    "opina": "Hand Made es la línea de pequeños lotes de Trapi del Bueno y cambia de cepa según la cosecha, siempre en Osorno: Sauvignon Blanc el 2024, Pinot Noir el 2022 y Chardonnay el 2020. Las tres comparten lo que da el sur — acidez firme y aromas nítidos — pero son vinos distintos: el Sauvignon es cítrico y directo, el Pinot va por la fruta roja madura con canela y té negro, y el Chardonnay es el más amplio y cremoso. Dos de ellas llegaron a 95 puntos de La Cav. Conviene mirar la etiqueta para saber cuál es.",
-    "sugiere": "Depende de la cosecha: el Sauvignon Blanc pide ostras al limón, cebiches y ensaladas; el Chardonnay funciona con pescados en salsa, pollo y risottos; el Pinot Noir, servido algo fresco, va con salmón, hongos, aves y charcutería."
+    "opina": "Pinot Noir, Sauvignon Blanc y Chardonnay de Osorno bajo una misma etiqueta: Hand Made cambia de cepa según la botella, y el club envió el Pinot Noir 2017. Ese tinto, con 12 meses en barrica de roble francés y 12 % de alcohol, da frambuesa, guinda y frutilla silvestre crujiente, notas especiadas y cuerpo elegante. El Pinot Noir 2022 es más maduro, con canela, frutilla madura, té negro y tanino firme. El Sauvignon Blanc 2024 es jugoso y muy cítrico; el Chardonnay 2020, cremoso, amplio y de acidez firme.",
+    "sugiere": "Risotto de Champiñones, Fetuccine Alfredo, Tabla de Quesos y Embutidos, Salmón al Horno con Hierbas, Pollo Asado con Hierbas. Son platos pensados para el Pinot Noir, un tinto liviano y de fruta fresca que acompaña pastas, hongos, aves y pescados grasos sin taparlos; se sirve a 13–15 °C. El Sauvignon Blanc va a 8–10 °C con pescados y mariscos, y el Chardonnay a 10–12 °C con mariscos y crustáceos. La revista propuso el Pinot Noir 2017 con pastas y quesos."
   },
   {
     "name": "Trapi del Bueno Savage",
@@ -11784,14 +11874,14 @@
         "cepa": "Pinot Noir",
         "valle": "Osorno",
         "grad": "",
-        "crianza": "",
+        "crianza": "8 meses en tanques de acero inoxidable",
         "nota": "Cereza de media profundidad. En nariz, cerezas con toques sanguíneos, especias suaves y un fondo maduro. En boca, jugosa, tersa, compacta y con textura.",
         "premios": "92 pts La Cav · 93 pts Descorchados",
         "revista": ""
       }
     ],
-    "opina": "Pinot Noir de Osorno, uno de los extremos australes de la viticultura chilena, donde el frío y la lluvia dan una acidez y una delicadeza que no se consiguen más al norte. Este Savage responde con cereza y un toque sanguíneo — ese dejo ferroso tan propio de la cepa cuando se trabaja con poca intervención — sobre especias suaves. En boca no es liviano: tiene textura y cuerpo compacto. 93 puntos de Descorchados.",
-    "sugiere": "Tinto ligero y fresco, mejor servido algo frío: pato confitado, salmón a la plancha, atún sellado, pollo asado con hierbas y tabla de charcutería."
+    "opina": "Pinot Noir del valle de Osorno, de la línea Savage de Trapi del Bueno; la añada de la ficha es la 2021. Su crianza es de ocho meses en tanques de acero inoxidable, de modo que a la copa llega la fruta sin aporte de madera: cereza con un toque sanguíneo, especias suaves y un fondo maduro. De color cereza de media profundidad, en boca es jugoso, terso y compacto, con textura. La Cav le dio 92 puntos.",
+    "sugiere": "Pato Confitado, Atún Sellado con Costra de Sésamo, Champiñones Rellenos, Quiche Lorraine, Cazuela de Pava. Tinto liviano y criado en acero: su jugosidad y su textura tersa acompañan aves, hongos y pescados de carne firme sin dominarlos, y el toque sanguíneo de la nariz calza con el pato. Servir a 13–15 °C, el rango de la casa para Pinot Noir; bastan unos minutos de refrigerador. La Cav lo sugiere con aves y pastas."
   },
   {
     "name": "Trapi Sauvignon Blanc",
@@ -11873,18 +11963,28 @@
     "available": false,
     "anadas": [
       {
+        "anada": "2020",
+        "cepa": "100% Cabernet Franc",
+        "valle": "Maule",
+        "grad": "14%",
+        "crianza": "70% en huevos de hormigón y 30% en barricas usadas",
+        "nota": "En nariz predominan frutos rojos, con leves toques a especias; en boca es un vino ancho, goloso, divertido, con taninos firmes pero bien balanceados con una acidez equilibrada.",
+        "premios": "",
+        "revista": "https://online.fliphtml5.com/votjo/phws/"
+      },
+      {
         "anada": "2017",
         "cepa": "100% Cabernet Franc",
         "valle": "Maule",
         "grad": "13,4%",
         "crianza": "12 meses en barricas usadas",
-        "nota": "En nariz, aromas de frutas rojas como frambuesas y frutillas, con notas herbales propias de la variedad y toques especiados dulces provenientes de la guarda en barrica. En boca se sienten taninos elevados pero elegantes, con una acidez fresca que le da un excelente potencial de guarda.",
+        "nota": "En nariz destaca la fruta roja, es un vino fresco, vivo. En boca aparece la tipicidad del Maule, con sus rasgos característicos como taninos potentes y un buen equilibrio.",
         "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/imix/"
       }
     ],
-    "opina": "Cabernet Franc del Maule, de guarda. Frambuesa y frutilla con las notas herbales típicas de la cepa y un toque especiado de barrica; taninos elevados pero elegantes y una acidez fresca que promete evolución.",
-    "sugiere": "Casis y sello herbal para cordero y carnes a la brasa: cordero al horno con romero, lomo vetado a la parrilla, ragú de cordero con pappardelle, entrecot a la pimienta y queso manchego curado."
+    "opina": "Cabernet Franc 100 % del Maule, cosecha 2020, la añada en que Tringario dejó su receta tradicional: su enólogo, José Francisco González, lo llama despeinado y más alegre. Se crió 70 % en huevos de hormigón y 30 % en barricas usadas, así que domina la fruta roja, con leves toques de especias. En boca es ancho y goloso, con 14 % de alcohol, taninos firmes pero bien balanceados y acidez equilibrada. La 2017, de 13,4 % y criada en barricas usadas, es más clásica: fresca, de taninos potentes.",
+    "sugiere": "Plateada al Horno con Puré de Zapallo, Sándwich de Carne Mechada, Choripán con Pebre, Porotos con Longaniza, Espárragos a la Parrilla. Su fruta golosa y sus taninos firmes se llevan bien con carnes condimentadas y embutidos: la grasa suaviza el tanino y la acidez equilibrada limpia el paladar. Servir a 15–17 °C. La revista lo propone con longanizas ahumadas, butifarras, vegetales a la parrilla y carnes condimentadas, tipo plateada o mechada; su enólogo agrega papas al horno al romero o verduras salteadas."
   },
   {
     "name": "Tringario Alma Cabernet Sauvignon",
@@ -11901,13 +12001,13 @@
         "valle": "Valle Central",
         "grad": "13,2%",
         "crianza": "12 meses en barrica de roble francés, segundo uso",
-        "nota": "Ensamblaje de color rojo intenso, con aromas a frutos negros, especias y notas de madera integrada. En boca estructurado, con taninos maduros y final largo.",
-        "premios": "",
+        "nota": "En nariz destaca la fruta negra con suaves notas florales. En boca es redondo con taninos suaves y un largo final.",
+        "premios": "90 pts La Cav",
         "revista": "https://online.fliphtml5.com/votjo/imix/"
       }
     ],
-    "opina": "Ensamblaje del Valle Central dominado por Cabernet, con Petit Verdot y Carménère de apoyo. Rojo intenso, frutos negros, especias y madera integrada; boca estructurada, de taninos maduros y final largo.",
-    "sugiere": "Estructura y fruta negra para carnes a la brasa: bife ancho a la parrilla, lomo vetado a la parrilla, costillar de vacuno a la BBQ, entrecot a la pimienta y berenjenas a la parmesana."
+    "opina": "Cabernet Sauvignon (88 %) con Petit Verdot (9 %) y Carménère (3 %) del Valle Central, cosecha 2015, de Tringario, la viña familiar de los enólogos José González y Trinidad Fuenzalida. Pasó 12 meses en barricas de roble francés de segundo uso, elegidas para que la madera pese poco y la fruta conserve su frescor. Resulta un Cabernet más amable de lo habitual: fruta negra con suaves notas florales, boca redonda, taninos suaves y final largo, con 13,2 % de alcohol. La Cav le dio 90 puntos.",
+    "sugiere": "Entraña a la Parrilla, Chuletas de Cordero a la Menta, Pollo Asado con Hierbas, Lasaña Boloñesa, Empanadas de Pino. Por su boca redonda y sus taninos suaves no exige cortes muy grasos: acompaña carnes de cocción corta, aves asadas y masas o pastas con carne sin imponerse. Servir a 16–18 °C. La revista no le propone platos; La Cav lo sugiere con aves y cordero."
   },
   {
     "name": "Tringario Ludópata",
@@ -11924,13 +12024,13 @@
         "valle": "Colchagua",
         "grad": "14,1%",
         "crianza": "8 meses en huevos de hormigón",
-        "nota": "",
-        "premios": "",
+        "nota": "Es un vino muy jugoso, muy vivo y entretenido. Muestra su mejor cara a temperaturas bajas, de 12 a 14 °C, mostrándose con una nariz muy intensa, predominando las notas a frutas rojas e incluso a algunas flores también. En boca es ligero, fresco, con mucha cereza y algo de notas a hierbas.",
+        "premios": "90 pts La Cav",
         "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---NOVIEMBRE-2019/"
       }
     ],
-    "opina": "Marselan de Tringario (Colchagua): fruta negra, color intenso y taninos redondos. Con 8 meses en huevos de hormigón.",
-    "sugiere": "Pastel de choclo, Empanadas de pino, Costillar de cerdo a la BBQ, Queso gouda maduro, Pimentones rellenos de carne. Tinto de fruta y cuerpo medio: guisos, comida chilena de olla y quesos maduros."
+    "opina": "Marselan 100 % de Colchagua, cosecha 2017: cepa creada en Francia en 1961 al cruzar Cabernet Sauvignon y Garnacha, y que la revista presenta como el vino más icónico de Tringario. Fermenta y se guarda ocho meses en huevos de hormigón, sin madera, así que en la copa manda la fruta. La nariz es muy intensa, de frutas rojas y algunas flores; la boca, ligera, fresca y jugosa, con mucha cereza y algo de hierbas, pese a su 14,1 % de alcohol. La Cav le dio 90 puntos.",
+    "sugiere": "Anticuchos a la Parrilla, Costillar de Cerdo a la BBQ, Empanadas de Pino, Pizza de Carne y Pepperoni, Tabla de Quesos y Embutidos. Ligero, fresco y muy frutal, refresca platos sabrosos y con algo de grasa sin competir con ellos. Servir a 12–14 °C: su enólogo cuenta en la revista que el Marselan es muy sensible a la temperatura y que ahí muestra su mejor cara. La revista no le propone platos; La Cav lo sugiere con carnes rojas y de caza."
   },
   {
     "name": "Tringario Marselan",
@@ -11947,23 +12047,23 @@
         "valle": "Santa Ana, Colchagua",
         "grad": "12,8%",
         "crianza": "",
-        "nota": "Nariz muy intensa, con predominio de frutas rojas e incluso algunas flores. Un vino más fresco y elegante que el Cabernet chileno típico. El Marselan (de viñedo propio en Santa Ana) aporta color, estructura y taninos firmes pero redondos. En boca, notas a vainilla y frutos negros, acidez media y cuerpo medio; color rojo cereza oscuro.",
+        "nota": "Un vino más fresco y más elegante que el típico Cabernet Sauvignon chileno. Las uvas de Marselan son de nuestro propio viñedo en Santa Ana y el vino Marselan aporta color, estructura y taninos firmes pero redondos a la mezcla. En boca, notas a vainilla y frutos negros. Acidez media. Cuerpo medio. Color rojo cereza oscuro.",
         "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/wbqx/"
       },
       {
-        "anada": "2019",
-        "cepa": "Marselan (híbrido de Cabernet Sauvignon y Garnacha)",
+        "anada": "2017",
+        "cepa": "100% Marselan",
         "valle": "Marchigüe, Colchagua",
-        "grad": "12,8%",
-        "crianza": "",
-        "nota": "Nariz muy intensa, con predominio de frutas rojas e incluso algunas flores. En boca es ligero, fresco, muy jugoso, con mucha cereza y algo de notas herbales. Muestra su mejor cara a temperaturas bajas (12-14 °C).",
-        "premios": "",
+        "grad": "14,1%",
+        "crianza": "8 meses en huevos de hormigón",
+        "nota": "Es un vino muy jugoso, muy vivo y entretenido. Muestra su mejor cara a temperaturas bajas, de 12 a 14 °C, mostrándose con una nariz muy intensa, predominando las notas a frutas rojas e incluso a algunas flores también. En boca es ligero, fresco, con mucha cereza y algo de notas a hierbas.",
+        "premios": "90 pts La Cav",
         "revista": "https://online.fliphtml5.com/votjo/UTW-REVISTA---NOVIEMBRE-2019/"
       }
     ],
-    "opina": "El Marselan de Tringario (Colchagua), cruce de Cabernet y Garnacha. Nariz muy intensa de frutas rojas e incluso flores; más fresco y elegante que un Cabernet típico, con color, estructura y taninos firmes pero redondos.",
-    "sugiere": "Fruta y frescura para carnes a la brasa y cordero: bife ancho a la parrilla, ragú de cordero con pappardelle, anticuchos, berenjenas a la parmesana y queso manchego curado."
+    "opina": "Marselan 100 % de Marchigüe, en Colchagua, cosecha 2017: es el Ludópata de Tringario, un cruce francés de Cabernet Sauvignon y Garnacha. Fermenta y reposa ocho meses en huevos de hormigón, sin barrica que tape la fruta. Es jugoso y vivo, de nariz muy intensa a frutas rojas y flores, boca ligera y fresca con mucha cereza, y 14,1 % de alcohol (90 puntos La Cav). La pestaña 2020 es otro vino, de La Despensa: 60 % Cabernet Sauvignon y 40 % Marselan, de cuerpo medio y 12,8 %.",
+    "sugiere": "Empanadas de Pino, Pastel de Choclo, Choripán con Pebre, Pollo Asado con Hierbas, Pizza Margherita Casera. Tinto ligero y jugoso, de mucha fruta roja: va con masas, aves y cocina chilena de horno, donde su frescura aligera cada bocado. Servir a 12–14 °C, la temperatura baja en que su enólogo dice que el Marselan da lo mejor. Al Cabernet Sauvignon / Marselan de La Despensa, de más estructura, la revista lo propone con carnes rojas y blancas."
   },
   {
     "name": "Valle Secreto First Edition",
@@ -12743,18 +12843,18 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2020",
         "cepa": "Cinsault",
         "valle": "Guarilihue, Valle del Itata",
-        "grad": "14,5%",
-        "crianza": "Mezcla de flextank y barricas de 5 o más usos",
+        "grad": "",
+        "crianza": "",
         "nota": "Ciruela con ribetes rubíes. En nariz, cereza, frutilla y guinda, con notas a pimienta y un toque ahumado. En boca, acidez media, tanino frutal, jugoso y de final floral.",
         "premios": "92 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "Cinsault de Guarilihue, en pleno corazón del Itata, donde esta cepa lleva décadas plantada en secano y encontró su mejor expresión chilena. Fruta roja liviana, perfil floral y trago fácil, con ese fondo ahumado que da el granito de la zona. La crianza mezcla flextank y barricas de quinto uso o más: madera que ya no aporta sabor, solo micro-oxigenación, para no tapar la fruta. Un tinto para servir levemente fresco, a unos 14 grados.",
-    "sugiere": "Cinsault liviano y floral para comida chilena y de picoteo, servido algo fresco: empanadas de pino, humitas, pastel de choclo, charcutería, champiñones rellenos y quesos suaves."
+    "opina": "Cinsault de Guarilihue, en el valle del Itata, cosecha 2020: una de las cepas históricas del lugar con las que Juan Ignacio Acuña elabora los vinos de Zaranda, en viñedos que su familia trabaja hace tres generaciones. En la copa es de color ciruela con ribetes rubíes y fruta roja nítida, cereza, frutilla y guinda, sobre pimienta y un toque ahumado. Tiene acidez media, tanino frutal y un paso jugoso que termina floral.",
+    "sugiere": "Empanadas de Pino, Pastel de Choclo, Porotos Granados con Mazamorra, Lomo de Cerdo a las Finas Hierbas, Champiñones Rellenos. Es un tinto liviano y jugoso, de tanino frutal, que acompaña la cocina chilena de olla y de horno sin taparla; su acidez media limpia la grasa del pino y del cerdo. Servir fresco, a 13–15 °C, para que la fruta roja y el final floral se sientan nítidos."
   },
   {
     "name": "Viña Zaranda Moscatel de Alejandría",
@@ -12766,18 +12866,18 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2020",
         "cepa": "Moscatel de Alejandría",
         "valle": "Guarilihue, Valle del Itata",
         "grad": "",
         "crianza": "",
-        "nota": "Damasco intenso y brillante. En nariz, aromas frutales y especiados: mandarina, naranja y damasco, con notas a pimienta blanca y anís. En boca, acidez media bien marcada, taninos abundantes; es seco, estructurado y de fruta cítrica hacia el final.",
+        "nota": "Amarillo damasco intenso. En nariz, té helado de durazno, damasco turco, cáscara de naranja confitada y mandarina. En boca, acidez media bien marcada, taninos abundantes; es seco, estructurado y de fruta cítrica hacia el final.",
         "premios": "91 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "La Moscatel de Alejandría es la uva histórica del Itata y aquí se vinifica con maceración en pieles, no como el blanco dulce y perfumado que uno esperaría. El resultado es un naranjo seco, estructurado y de taninos abundantes, con la mandarina y el anís propios de la cepa pero sin nada de azucar. Un vino con carácter, muy lejos del Moscatel de consumo masivo.",
-    "sugiere": "Su estructura tánica pide platos con especias, grasa o fermentados: curry de verduras, cerdo con salsa de ciruelas, quesos de cabra madurados, hummus y mezze árabe, o pollo al limón con comino. Servir a 12-14 grados. Evitar los mariscos crudos: el tanino los deja metálicos."
+    "opina": "Moscatel de Alejandría de Guarilihue, en el valle del Itata, cosecha 2020; es una de las cepas históricas del terruño con las que trabaja Juan Ignacio Acuña en Zaranda. No es un moscatel dulce: es seco, de color amarillo damasco intenso, con aromas a té helado de durazno, damasco turco, cáscara de naranja confitada y mandarina. En boca tiene acidez media bien marcada y taninos abundantes, poco habituales en un blanco, que le dan estructura y un final de fruta cítrica.",
+    "sugiere": "Pastel de Jaiba, Empanadas de Mariscos, Pollo Asado con Hierbas, Cuscús con Verduras Asadas, Provoleta a la Parrilla. Sus taninos abundantes piden grasa y proteína, como el gratinado, la fritura o el queso fundido, más que mariscos crudos; la acidez bien marcada limpia el paladar entre bocados. Servir a 10–12 °C, como un blanco de cuerpo; más frío, el tanino se endurece."
   },
   {
     "name": "Viña Zaranda País",
@@ -12789,7 +12889,7 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2020",
         "cepa": "País",
         "valle": "Guarilihue, Valle del Itata",
         "grad": "",
@@ -12799,18 +12899,18 @@
         "revista": ""
       },
       {
-        "anada": "",
-        "cepa": "País",
+        "anada": "2017",
+        "cepa": "100% País",
         "valle": "Valle del Itata",
-        "grad": "",
+        "grad": "13%",
         "crianza": "",
         "nota": "Color guinda brillante. En nariz, notas a fruta roja fresca con toques de murtilla y brotes de laurel. En boca es terroso, de taninos potentes y buena estructura.",
-        "premios": "",
-        "revista": ""
+        "premios": "89 pts Tim Atkin",
+        "revista": "https://online.fliphtml5.com/votjo/04---UTW-REVISTA---OCTUBRE-2018/"
       }
     ],
-    "opina": "País de Guarilihue, la cepa que los españoles trajeron en el siglo XVI y que sobrevivió en el secano del Itata cuando el resto de Chile la abandonó por las cepas francesas. Fruta roja fresca, ligereza y una raíz campesina inconfundible: hojas secas, tabaco, cuero y ese fondo terroso que ninguna cepa de moda logra imitar. El 2020 es más perfumado y firme; el 2017 muestra taninos más potentes y más estructura.",
-    "sugiere": "Este vino pide a gritos la mesa del campo chileno: embutidos, patés de campo, prietas, terrinas de cerdo, arrollado huaso y quesos de campo. También funciona con charcutería y hongos. Servir levemente fresco, a unos 14-15 grados."
+    "opina": "País 100% del valle del Itata; la añada que envió el club es la 2017, de 13% de alcohol, hecha a mano y con extracciones suaves, según contó Juan Ignacio Acuña a la revista. En la copa es guinda brillante, con fruta roja fresca, murtilla y brotes de laurel, y una boca terrosa, de taninos potentes y buena estructura. La 2020, de Guarilihue, es más pálida y perfumada: frutilla macerada, hojas secas y tabaco, con textura rugosa, acidez media y retrogusto de cuero.",
+    "sugiere": "Tabla de Quesos y Embutidos, Porotos con Longaniza, Lentejas con Chorizo, Choripán con Pebre, Cazuela de Vacuno. Sus taninos potentes y su fondo terroso piden la grasa y la proteína de los embutidos y de los guisos de olla, que los vuelven sedosos. Servir fresco, a 10–12 °C, como indica la revista. La revista lo propone con embutidos, paté de campo, prietas y terrinas de cerdo, o con cocina tradicional del campo chileno."
   },
   {
     "name": "Viña Zaranda Semillón",
@@ -12822,18 +12922,18 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2020",
         "cepa": "Semillón",
         "valle": "Guarilihue, Valle del Itata",
         "grad": "",
         "crianza": "",
         "nota": "Dorado con ribetes ocres. En nariz, perfumado y cremoso, con piña madura, chocolate blanco y lima. En boca es jugoso, de leve amargor, acidez media, textura rugosa y muy sabroso.",
-        "premios": "92 pts La Cav",
+        "premios": "91 pts La Cav",
         "revista": ""
       }
     ],
-    "opina": "El Semillón fue la uva blanca más plantada de Chile hasta los años sesenta y hoy queda casi solo en viñedos viejos del Itata y el Maule. Este tiene el color dorado con ribetes ocres de un blanco con textura, no de uno liviano: piña madura, lima y un fondo cremoso a chocolate blanco. En boca aparece ese leve amargor y esa textura rugosa que son la firma de la cepa cuando se trabaja sin miedo.",
-    "sugiere": "Con su textura y su amargor pide platos de más peso que un blanco corriente: congrio frito, machas a la parmesana, empanadas de mariscos, pollo asado con hierbas, quesos semimaduros o espárragos a la parrilla con oliva. Servir a 10-12 grados."
+    "opina": "Semillón de Guarilihue, en el valle del Itata, cosecha 2020, de Viña Zaranda, donde Juan Ignacio Acuña elabora vinos desde 2011. Su color dorado con ribetes ocres anuncia un blanco con cuerpo, no uno liviano. La nariz es perfumada y cremosa, con piña madura, chocolate blanco y lima. En boca es jugoso y muy sabroso, de acidez media, con un leve amargor y una textura rugosa que le dan agarre en la mesa.",
+    "sugiere": "Congrio a la Mantequilla, Machas a la Parmesana, Ostiones Gratinados, Pechuga de Pollo en Salsa de Crema, Quiche Lorraine. Es un blanco con cuerpo y textura, que va con mantequilla, gratinados y aves en salsa; su acidez media limpia lo untuoso y su leve amargor acompaña el queso fundido. Servir a 10–12 °C: más frío se apagan la piña madura y la nota cremosa."
   },
   {
     "name": "Vultur Globo Carmenere",
@@ -13098,7 +13198,7 @@
     "available": false,
     "anadas": [
       {
-        "anada": "",
+        "anada": "2020",
         "cepa": "Chasselas",
         "valle": "Guarilihue, Valle del Itata",
         "grad": "",
@@ -13108,7 +13208,7 @@
         "revista": ""
       }
     ],
-    "opina": "Chasselas es una cepa blanca rarísima en Chile y sobrevive casi solo en el Itata, plantada hace generaciones. Aquí se trabaja con maceración en sus pieles: de ahí el color damasco intenso y ese tanino que no se espera en un blanco. Mandarina, naranja y anís, con una pimienta blanca que le da nervio. Más cerca de un vino naranjo que de un blanco clásico, y una de las rarezas más interesantes del catálogo.",
-    "sugiere": "Su tanino y su carácter cítrico piden comida con especias y grasa: curry suave de pollo, cerdo agridulce, tabla de quesos semimaduros, empanadas de queso o ceviche de camarón con limón de pica. Servir a 12-14 grados, no muy frío, para que se abra."
+    "opina": "Chasselas de Guarilihue, en el valle del Itata, cosecha 2020, de Viña Zaranda, el proyecto del chef y sommelier Juan Ignacio Acuña. Es un blanco de color damasco intenso y brillante, con aromas frutales y especiados: mandarina, naranja y damasco, más pimienta blanca y anís. En boca es frutal, de acidez media y algo tánico, un agarre que no se espera en un blanco y que lo hace más de mesa que de aperitivo.",
+    "sugiere": "Camarones al Ajillo, Tempura de Camarón, Croquetas de Jaiba, Empanaditas de Queso Fritas, Causa Limeña de Pollo. Su leve tanino y sus notas de pimienta blanca y anís piden algo de grasa, como la fritura, el ajillo o el queso, más que mariscos crudos, y su acidez media refresca el bocado. Servir a 10–12 °C, no más frío, para que el tanino no se endurezca y se sienta la fruta cítrica."
   }
 ]
