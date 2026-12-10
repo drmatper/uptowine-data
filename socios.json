@@ -66,11 +66,47 @@
       "available": true
     },
     {
+      "name": "Los Dos Enólogos Le Rouge des Amis Carmenere",
+      "winery": "Los Dos Enólogos",
+      "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631299/LOS_20DOS_20ENOLOGOS_20LE_20ROUGE_20DES_20AMIS_20CARMENERE.png?1796924784",
+      "url": "https://uptowine.cl/los-dos-enologos-le-rouge-des-amis-carmenere",
+      "price": 23990,
+      "compare_at": null,
+      "available": true
+    },
+    {
+      "name": "Portal Wines Gran Reserva Carmenere",
+      "winery": "Portal Wines",
+      "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631301/PORTAL_20WINES_20GRAN_20RESERVA_20CARMENERE.png?1796924872",
+      "url": "https://uptowine.cl/portal-wines-gran-reserva-carmenere",
+      "price": 9500,
+      "compare_at": null,
+      "available": true
+    },
+    {
+      "name": "Portal Wines Reserva Carmenere",
+      "winery": "Portal Wines",
+      "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631300/PORTAL_20WINES_20RESERVA_20CARMENERE.png?1796924828",
+      "url": "https://uptowine.cl/portal-wines-reserva-carmenere",
+      "price": 8500,
+      "compare_at": null,
+      "available": true
+    },
+    {
       "name": "Ranquilhue Cabernet Sauvignon",
       "winery": "Ranquilhue",
       "image": "https://images.jumpseller.com/store/up-to-wine-chile/37203413/Ranquilhue_20cabernet_20Sauvignon.png?1789837903",
       "url": "https://uptowine.cl/ranquilhue-cabernet-sauvignon",
       "price": 17990,
+      "compare_at": null,
+      "available": true
+    },
+    {
+      "name": "Ranquilhue Carmenere",
+      "winery": "Ranquilhue",
+      "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631293/RANQUILHUE_20CARMENERE.png?1796924720",
+      "url": "https://uptowine.cl/ranquilhue-carmenere",
+      "price": 18000,
       "compare_at": null,
       "available": true
     },
@@ -228,48 +264,12 @@
       "available": false
     },
     {
-      "name": "Los Dos Enólogos Le Rouge des Amis Carmenere",
-      "winery": "Los Dos Enólogos",
-      "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631299/LOS_20DOS_20ENOLOGOS_20LE_20ROUGE_20DES_20AMIS_20CARMENERE.png?1796924784",
-      "url": "https://uptowine.cl/los-dos-enologos-le-rouge-des-amis-carmenere",
-      "price": 0,
-      "compare_at": null,
-      "available": false
-    },
-    {
       "name": "Muelle Oculto Centinela",
       "winery": "Muelle Oculto",
       "image": "https://images.jumpseller.com/store/up-to-wine-chile/36406474/Muelle_20Oculto_20Centinela.png?1785112120",
       "url": "https://uptowine.cl/muelle-oculto-centinela-copiar",
       "price": 6000,
       "compare_at": 11900,
-      "available": false
-    },
-    {
-      "name": "Portal Wines Gran Reserva Carmenere",
-      "winery": "Portal Wines",
-      "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631301/PORTAL_20WINES_20GRAN_20RESERVA_20CARMENERE.png?1796924872",
-      "url": "https://uptowine.cl/portal-wines-gran-reserva-carmenere",
-      "price": 0,
-      "compare_at": null,
-      "available": false
-    },
-    {
-      "name": "Portal Wines Reserva Carmenere",
-      "winery": "Portal Wines",
-      "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631300/PORTAL_20WINES_20RESERVA_20CARMENERE.png?1796924828",
-      "url": "https://uptowine.cl/portal-wines-reserva-carmenere",
-      "price": 0,
-      "compare_at": null,
-      "available": false
-    },
-    {
-      "name": "Ranquilhue Carmenere",
-      "winery": "Ranquilhue",
-      "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631293/RANQUILHUE_20CARMENERE.png?1796924720",
-      "url": "https://uptowine.cl/ranquilhue-carmenere",
-      "price": 0,
-      "compare_at": null,
       "available": false
     },
     {
