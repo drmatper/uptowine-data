@@ -473,6 +473,31 @@ cuerpoHtml(personalizar(texto, contacto)) +
     return m;
   }
 
+  // --- Bandeja de WhatsApp: una conversación ordenada -------------------------------
+  // Lo que pasó por el teléfono (whatsapp_recibidos: el cliente, y el equipo desde el
+  // teléfono) más lo que salió por el bot (whatsapp_outbox: respuestas de la bandeja y
+  // campañas). El bot no ve sus propios envíos como "recibidos", así que no se repiten.
+  var WA_TIPOS = { imagen: '📷 Imagen', audio: '🎤 Audio', video: '🎬 Video', documento: '📄 Documento', sticker: 'Sticker' };
+  function mezclarChat(recibidos, salidos) {
+    var lista = (recibidos || []).map(function (m) {
+      var medio = WA_TIPOS[m.tipo] || '';
+      return { lado: m.propio ? 'equipo' : 'cliente', cuando: m.fecha,
+        texto: [medio, m.texto].filter(Boolean).join(' · ') || 'Mensaje',
+        nota: m.propio ? 'desde el teléfono' : '' };
+    }).concat((salidos || []).filter(function (o) { return o.estado !== 'rechazado' || o.por === 'bandeja'; }).map(function (o) {
+      var estado = o.estado === 'enviado' ? '✓ enviado' : (o.estado === 'fallido' || o.estado === 'rechazado') ? '⚠️ no salió' + (o.motivo ? ': ' + o.motivo : '') : '⏳ saliendo';
+      var quien = o.por === 'bandeja' ? String((o.datos && o.datos.usuario) || 'intranet').split('@')[0] : 'envío de la intranet';
+      return { lado: 'equipo', cuando: o.enviado || o.creado, texto: o.texto || '', nota: quien + ' · ' + estado,
+        mal: o.estado === 'fallido' || o.estado === 'rechazado' };
+    }));
+    return lista.sort(function (a, b) { return new Date(a.cuando) - new Date(b.cuando); });
+  }
+  // "+56 9 1234 5678" para mostrar; lo que no es celular chileno se muestra tal cual
+  function fonoBonito(n) {
+    n = String(n || '');
+    return /^569\d{8}$/.test(n) ? '+56 9 ' + n.slice(3, 7) + ' ' + n.slice(7) : (n ? '+' + n : 'sin número');
+  }
+
   function csvSalida(contactos) {
     var cab = 'nombre,email,celular,origen,etiquetas,compras,total,ultima_compra,baja';
     var comilla = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
@@ -492,7 +517,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // Todo lo que es plata es una fila de adm_movimientos: tipo ingreso|egreso, categoria, fecha
   // (del documento o de la venta), vence, pagado_en (null = pendiente) y origen (manual|web|club).
   var CAT_ING = ['Venta manual', 'Venta web', 'Club', 'Otro ingreso'];
-  var CAT_EGR = ['Proveedores de vino', 'Despachos', 'Sueldos y honorarios', 'Arriendo y servicios', 'Impuestos', 'Marketing', 'Otro gasto'];
+  var CAT_EGR = ['Proveedores de vino', 'Despachos', 'Sueldos y honorarios', 'Arriendo y servicios', 'Comisiones', 'Impuestos', 'Marketing', 'Otro gasto'];
 
   // Los n meses 'YYYY-MM' que terminan en `hasta`, del más antiguo al más nuevo
   function mesesHasta(hasta, n) {
@@ -538,6 +563,16 @@ cuerpoHtml(personalizar(texto, contacto)) +
   }
 
   // Lo que falta pagar o cobrar: primero lo que vence antes; `vencida` si ya pasó la fecha
+  // Compras y gastos por mes del documento (no del pago): por mes, el total de cada categoría y sus facturas.
+  function gastosPorMes(movs) {
+    var porMes = {};
+    (movs || []).forEach(function (m) {
+      if (m.tipo !== 'egreso' || !m.fecha) return;
+      var mes = String(m.fecha).slice(0, 7), c = m.categoria || 'Otro gasto', g = porMes[mes] = porMes[mes] || { mes: mes, total: 0, cat: {}, filas: [] };
+      g.total += Number(m.monto) || 0; g.cat[c] = (g.cat[c] || 0) + (Number(m.monto) || 0); g.filas.push(m);
+    });
+    return Object.keys(porMes).sort().reverse().map(function (k) { return porMes[k]; });
+  }
   function pendientesAdm(movs, hoy) {
     var r = { lista: [], porPagar: 0, porCobrar: 0, vencidoPagar: 0, vencidoCobrar: 0 };
     (movs || []).forEach(function (m) {
@@ -759,8 +794,8 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, flujoCaja: flujoCaja, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
-      plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
+      mesesHasta: mesesHasta, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
       paykuFila: paykuFila, patAgrupar: patAgrupar, textoWhatsApp: textoWhatsApp, alcanzables: alcanzables, arregloPg: arregloPg };
@@ -791,6 +826,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     adm: { tab: 'resumen', listo: false, movs: [], socios: [], eventos: [], emporio: [], club: [], clubMes: '', clubVer: 'todos', socioNuevo: null, membresias: [], cobros: [], f: { tipo: 'egreso' }, v: {} },   // administración (solo dueños)
     cotizacionDeCampana: null,                  // cotizacion que origino la campana abierta (para enlazarla al guardar)
     programar: null,       // 'YYYY-MM-DDTHH:MM' mientras se elige fecha y hora de envio
+    wa: { chats: [], jid: null, msgs: [], soloPend: false, borrador: '', enviando: false, abajo: false },   // bandeja de WhatsApp
     importar: null,
     msj: '', err: false, ocupado: false, confirmar: false, progreso: '',
   };
@@ -877,6 +913,21 @@ cuerpoHtml(personalizar(texto, contacto)) +
     '.utwi .tabla input[type=checkbox]{width:16px;height:16px;accent-color:var(--crim)}',
     '.utwi .scroll{max-height:460px;overflow:auto;border:1px solid var(--linea);border-radius:12px;background:var(--panel)}',
     '.utwi .dim{color:var(--tx2);font-size:12.5px}',
+    /* bandeja de WhatsApp */
+    '.utwi .wa{display:grid;grid-template-columns:minmax(240px,330px) 1fr;gap:12px;align-items:start}',
+    '.utwi .wa-lista{max-height:calc(100vh - 230px);min-height:320px}',
+    '.utwi .wa-chat{display:block;width:100%;padding:10px 12px;border:0;border-bottom:1px solid #f0f2f5;background:transparent;text-align:left;cursor:pointer;font:inherit;color:var(--tx)}',
+    '.utwi .wa-chat:hover{background:#fafbfc}.utwi .wa-chat.on{background:var(--crimSoft)}',
+    '.utwi .wa-chat b{display:flex;justify-content:space-between;gap:8px;font-weight:620}.utwi .wa-chat b span{font-weight:400;color:var(--tx3);font-size:11.5px;white-space:nowrap}',
+    '.utwi .wa-chat p{margin:2px 0 0;color:var(--tx2);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.utwi .wa-msgs{height:calc(100vh - 400px);min-height:300px;max-height:none;padding:12px;display:flex;flex-direction:column;gap:6px;background:#f3f0ec}',
+    '.utwi .wa-m{max-width:78%;padding:7px 10px;border-radius:12px;background:#fff;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.06)}',
+    '.utwi .wa-m.equipo{align-self:flex-end;background:#dff5e4}.utwi .wa-m.mal{background:#fdeef1}',
+    '.utwi .wa-m small{display:block;margin-top:3px;color:var(--tx3);font-size:10.5px;text-align:right}',
+    '.utwi .wa-dia{align-self:center;padding:2px 10px;border-radius:999px;background:#e6e1da;color:#5b6472;font-size:11px}',
+    '.utwi .wa-caja{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.utwi .wa-caja textarea{min-height:64px;height:64px}',
+    '.utwi .wa-volver{display:none}',
+    '@media(max-width:820px){.utwi .wa{grid-template-columns:1fr}.utwi .wa.abierto .wa-col1{display:none}.utwi .wa:not(.abierto) .wa-col2{display:none}.utwi .wa-volver{display:inline-flex}.utwi .wa-msgs{height:calc(100vh - 380px)}.utwi .wa-m{max-width:88%}}',
     '.utwi .mini{color:var(--tx3);font-size:11.5px}',
     /* mensajes */
     '.utwi .msj{margin:0 0 12px;padding:10px 13px;border-radius:10px;background:var(--okSoft);color:var(--ok);font-size:13px}',
@@ -966,7 +1017,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     sb.from('profiles').select('admin').eq('id', sesion.user.id).maybeSingle().then(function (r) {
       S.admin = !!(r.data && r.data.admin);
       pintar();
-      if (S.admin) { cargarContactos(); cargarPlantillas(); cargarSegmentos(); cargarCampanas(); cargarMetricas(); cargarCola(); cargarEtiquetas(); cargarCotizaciones(); cargarListaPrecios(); }
+      if (S.admin) { cargarContactos(); cargarPlantillas(); cargarSegmentos(); cargarCampanas(); cargarMetricas(); cargarCola(); cargarEtiquetas(); cargarCotizaciones(); cargarListaPrecios(); cargarBandeja(true); vigilarBandeja(); }
       // Administración: solo quien está en adm_duenos (lo decide la base, no este archivo)
       if (S.admin) sb.rpc('es_dueno').then(function (d) { S.dueno = d.data === true; if (S.dueno) { pintar(); cargarAdmin(); } });
     });
@@ -1644,7 +1695,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // ==========================================================================
 
   var MENU = [
-    ['resumen', 'Resumen'], ['contactos', 'Contactos'], ['etiquetas', 'Etiquetas'],
+    ['resumen', 'Resumen'], ['contactos', 'Contactos'], ['whatsapp', 'WhatsApp'], ['etiquetas', 'Etiquetas'],
     ['campanas', 'Campañas'], ['cotizador', 'Cotizador'], ['netos', 'Netos factura'], ['plantillas', 'Plantillas'], ['historial', 'Historial'],
   ];
   var COLORES = ['gris', 'vino', 'dorado', 'verde', 'azul', 'morado', 'naranjo'];
@@ -1666,6 +1717,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     var nav = MENU.concat(S.dueno ? [['admin', 'Administración']] : []).map(function (m) {
       var n = m[0] === 'contactos' ? (S.metricas ? S.metricas.total : S.contactos.length)
         : m[0] === 'campanas' ? S.campanas.length
+        : m[0] === 'whatsapp' ? (waPendientes() || '')
         : m[0] === 'etiquetas' ? S.etiquetas.length
         : m[0] === 'plantillas' ? S.plantillas.length : '';
       return '<button class="nav' + (S.vista === m[0] || (S.vista === 'campana' && m[0] === 'campanas') ? ' on' : '') + '" data-vista="' + m[0] + '">' +
@@ -1679,6 +1731,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
       : S.vista === 'campana' ? vistaEditor()
       : S.vista === 'cotizador' ? vistaCotizador()
       : S.vista === 'netos' ? vistaNetos()
+      : S.vista === 'whatsapp' ? vistaWhatsApp()
       : S.vista === 'admin' ? vistaAdmin()
       : S.vista === 'plantillas' ? vistaPlantillas()
       : vistaHistorial();
@@ -2429,7 +2482,9 @@ cuerpoHtml(personalizar(texto, contacto)) +
       sb.from('membresias').select('canal,id_externo,plan,monto,estado,alta,ultimo_pago,contacto:contactos(nombre,email,celular,rut)').in('canal', ['reveniu', 'mercadopago']).limit(1000),
       // cobros reales de las pasarelas: 25 meses, para reconocer los planes anuales
       leerTodo(function () { return sb.from('adm_cobros').select('id,canal,suscripcion,fecha,monto,detalle').eq('estado', 'ok').gte('fecha', mesesHasta(hoyLocal().slice(0, 7), 25)[0] + '-01').order('id'); }).catch(function () { return []; }),
+      leerTodo(function () { return sb.from('adm_club_vinos').select('*').order('anio').order('mes').order('orden'); }).catch(function () { return []; }),
     ]).then(function (r) {
+      S.adm.vinos = r[7];   // los 6 vinos de cada mes (planilla «Club de Amigos», pestaña VIÑAS CLUB) con su costo
       S.adm.club = r[4];   // la planilla mensual de socios: todos los meses
       if (!S.adm.clubMes || admMesesClub().indexOf(S.adm.clubMes) < 0) S.adm.clubMes = admMesesClub()[0] || '';
       S.adm.membresias = r[5].data || []; S.adm.cobros = r[6];
@@ -2463,7 +2518,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   function vistaAdmin() {
     var a = S.adm, hoy = hoyLocal();
-    var tabs = [['resumen', 'Resumen'], ['cuentas', 'Pagos y facturas'], ['flujo', 'Flujo de caja'], ['club', 'Club'], ['ventas', 'Ventas'], ['emporio', 'Emporio']];
+    var tabs = [['resumen', 'Resumen'], ['cuentas', 'Pagos y facturas'], ['gastos', 'Compras y gastos'], ['flujo', 'Flujo de caja'], ['club', 'Club'], ['ventas', 'Ventas'], ['emporio', 'Emporio']];
     return '<div class="cab"><h1>Administración</h1><span class="pill crim">Solo dueños</span><div class="sp">' +
       (a.tab === 'ventas' ? '<button class="btn sec" id="utwi-adm-web"' + (S.ocupado ? ' disabled' : '') + '>Traer ventas web</button>' : '') +
       '<button class="btn sec" id="utwi-adm-recargar">Actualizar</button></div></div>' +
@@ -2471,7 +2526,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
         return '<button class="chip' + (a.tab === t[0] ? ' on' : '') + '" data-adm-tab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div>' +
       (!a.listo ? '<p class="dim">Cargando…</p>'
-        : a.tab === 'cuentas' ? admCuentas(hoy) : a.tab === 'flujo' ? admFlujo(hoy) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : admResumen(hoy));
+        : a.tab === 'cuentas' ? admCuentas(hoy) : a.tab === 'gastos' ? admGastos() : a.tab === 'flujo' ? admFlujo(hoy) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : admResumen(hoy));
   }
 
   function admResumen(hoy) {
@@ -2539,6 +2594,34 @@ cuerpoHtml(personalizar(texto, contacto)) +
       kpi(plata(pe.porCobrar), 'por cobrar') + kpi(vencido(pe.vencidoCobrar), 'por cobrar ya vencido') + '</div>' +
       '<div class="card" style="margin-top:12px"><h3>Pendientes</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Vence</th><th>Tipo</th><th>Proveedor o cliente</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div></div>' +
       (hechas ? '<div class="card" style="margin-top:12px"><h3>Últimos pagos y cobros</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Fecha</th><th>Estado</th><th>Proveedor o cliente</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + hechas + '</tbody></table></div></div>' : '');
+  }
+
+  // Compras y gastos: resumen de los meses por categoría y, del mes elegido, cada factura con lo comprado
+  function admGastos() {
+    var a = S.adm, meses = gastosPorMes(a.movs);
+    if (!meses.length) return '<div class="card"><p class="dim">Todavía no hay compras ni gastos cargados. Se agregan en «Pagos y facturas».</p></div>';
+    var cats = CAT_EGR.filter(function (c) { return meses.some(function (g) { return g.cat[c]; }); });
+    meses.forEach(function (g) { Object.keys(g.cat).forEach(function (c) { if (cats.indexOf(c) < 0) cats.push(c); }); });
+    var g = meses.filter(function (x) { return x.mes === a.gastoMes; })[0] || meses[0], tot = {}, todo = 0;
+    var resumen = meses.map(function (x) {
+      todo += x.total;
+      return '<tr' + (x.mes === g.mes ? ' style="background:rgba(0,0,0,.04)"' : '') + '><td><button class="chip' + (x.mes === g.mes ? ' on' : '') + '" style="white-space:nowrap" data-adm-gmes="' + x.mes + '">' + mesCorto(x.mes) + '</button></td>' +
+        cats.map(function (c) { tot[c] = (tot[c] || 0) + (x.cat[c] || 0); return '<td class="num dim">' + (x.cat[c] ? plata(x.cat[c]) : '—') + '</td>'; }).join('') + '<td class="num"><b>' + plata(x.total) + '</b></td></tr>';
+    }).join('');
+    var detalle = cats.filter(function (c) { return g.cat[c]; }).sort(function (x, y) { return g.cat[y] - g.cat[x]; }).map(function (c) {
+      var filas = g.filas.filter(function (m) { return (m.categoria || 'Otro gasto') === c; }).sort(function (x, y) { return y.monto - x.monto; }).map(function (m) {
+        return '<tr><td style="white-space:nowrap">' + fechaCorta(m.fecha) + '</td><td><b>' + esc(m.contraparte || '—') + '</b>' + (m.documento ? '<div class="mini">' + esc(m.documento) + '</div>' : '') + '</td>' +
+          '<td>' + esc(m.detalle || '').replace(/\n/g, '<br>') + '</td><td class="num"><b>' + plata(m.monto) + '</b></td>' +
+          '<td>' + (m.pagado_en ? '<span class="pill gris">Pagada</span>' : '<span class="pill warn">Pendiente</span>') + '</td></tr>';
+      }).join('');
+      return '<div class="card" style="margin-top:12px"><h3>' + esc(c) + ' · ' + plata(g.cat[c]) + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:640px">' +
+        '<thead><tr><th>Fecha</th><th>Proveedor</th><th>Qué se compró</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div></div>';
+    }).join('');
+    return '<div class="card"><h3>Compras y gastos por mes</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:' + (220 + cats.length * 110) + 'px"><thead><tr><th>Mes</th>' +
+      cats.map(function (c) { return '<th class="num">' + esc(c) + '</th>'; }).join('') + '<th class="num">Total</th></tr></thead><tbody>' + resumen +
+      '<tr><td><b>Total</b></td>' + cats.map(function (c) { return '<td class="num">' + plata(tot[c] || 0) + '</td>'; }).join('') + '<td class="num"><b>' + plata(todo) + '</b></td></tr></tbody></table></div>' +
+      '<p class="ayuda">Cada factura cuenta en el mes de su fecha de emisión, con IVA. Toca un mes para ver su detalle. Los sueldos y otros gastos sin factura se agregan en «Pagos y facturas».</p></div>' +
+      '<div class="cab" style="margin-top:16px"><h2 style="margin:0">' + mesLargo(g.mes) + ' · ' + plata(g.total) + '</h2></div>' + detalle;
   }
 
   function admFlujo(hoy) {
@@ -2623,14 +2706,52 @@ cuerpoHtml(personalizar(texto, contacto)) +
       kpi(cuenta('impago') + ' · ' + cuenta('pausa') + ' · ' + cuenta('baja'), 'impagos · en pausa · bajas del mes') +
       kpi(c.monto + c.alerta + c.falta + val.sobrantes.length, 'diferencias con ' + (cerrado ? 'Reveniu, Mercado Pago y Transdata' : 'Reveniu y Mercado Pago') + ' (' + c.ok + ' validados)') + '</div>' +
       '<div class="grid g2" style="margin-top:12px"><div class="card"><h3>Por plan</h3>' + reparto(rc.planes) + '</div><div class="card"><h3>Por medio de pago</h3>' + reparto(rc.canales) + '</div></div>' +
+      admClubVinos(mes) +
       '<div class="card" style="margin-top:12px"><h3>Socios de ' + mesLargo(mes) + ' (' + visibles.length + ')</h3><div class="scroll" style="margin-top:8px;max-height:640px"><table class="tabla" style="min-width:940px"><thead><tr><th>Socio</th><th class="num">Importe</th><th>Medio de pago</th><th>Estado del mes</th><th>Nota</th>' +
       '<th>' + (cerrado ? 'Cobro del mes' : 'Cruce con la pasarela') + '</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
       '<p class="ayuda">Cada mes tiene su propia lista. El importe, el medio de pago, el estado y la nota se cambian aquí mismo y se guardan solos. Suman a las cuotas del mes los socios con importe que no estén impagos, en pausa ni de baja. ' +
       'Los planes anuales van con el cobro anual dividido en 12. «Preparar» copia esta lista al mes siguiente, sin los que se dieron de baja.' + (cerrado ? ' En un mes cerrado el cruce mira los cobros reales de ese mes en Reveniu, Mercado Pago y Transdata (los PAT, por RUT, mientras esté cargada su cartola); «Ajustar a lo cobrado» pone el importe que se cobró y deja impago a quien no tuvo cobro.' : ' En el mes en curso el cruce mira el estado de hoy de cada suscripción (por correo, celular o RUT).') + ' La transferencia no tiene cruce automático.' + '</p></div>' +
       (sobran ? '<div class="card" style="margin-top:12px"><h3>' + (cerrado ? 'Cobros de Reveniu, Mercado Pago o Transdata que la lista del mes no explica' : 'Pagan en Reveniu o Mercado Pago y la lista no lo explica') + ' (' + val.sobrantes.length + ')</h3><div class="scroll" style="margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Persona</th><th>Pasarela</th><th>Plan</th><th class="num">Monto</th><th>Último cobro</th></tr></thead><tbody>' + sobran + '</tbody></table></div></div>' : '');
   }
+  // Vinos del club de cada mes: costo por botella = neto + IVA 19% + ILA 20,5% (neto × 1,395)
+  function admClubVinos(mesClub) {
+    var a = S.adm, vinos = a.vinos || [], clave = function (v) { return v.anio + '-' + String(v.mes).padStart(2, '0'); };
+    if (!vinos.length) return '';
+    var meses = []; vinos.forEach(function (v) { if (meses.indexOf(clave(v)) < 0) meses.push(clave(v)); }); meses.reverse();
+    var mes = meses.indexOf(a.vinoMes) >= 0 ? a.vinoMes : meses.indexOf(mesClub) >= 0 ? mesClub : meses[0];
+    var lista = vinos.filter(function (v) { return clave(v) === mes; }), tot = 0, falta = 0;
+    var filas = lista.map(function (v) {
+      var total = v.costo_neto == null ? null : Math.round(v.costo_neto * 1.395);
+      if (total == null) falta++; else tot += total * (v.botellas || 0);
+      var inp = function (k, w, rotulo, num) {
+        return '<input' + (num ? ' class="nt-num" inputmode="numeric"' : '') + ' style="width:' + w + 'px;padding:6px 8px" data-cv="' + k + '" data-id="' + v.id + '" id="utwi-cv-' + k + '-' + v.id + '" value="' + esc(v[k] == null ? '' : v[k]) + '" placeholder="' + (num ? '—' : rotulo) + '" aria-label="' + rotulo + '">';
+      };
+      return '<tr><td>' + inp('vina', 130, 'Viña') + '<div style="margin-top:4px">' + inp('etiqueta', 190, 'Vino') + '</div></td><td>' + inp('categoria', 110, 'Línea') + '</td>' +
+        '<td class="num">' + inp('botellas', 64, 'Botellas', 1) + '</td><td class="num">' + inp('costo_neto', 84, 'Costo neto', 1) + '</td><td class="num"><b>' + (total == null ? '—' : plata(total)) + '</b></td>' +
+        '<td>' + inp('fuente', 190, 'De dónde sale el costo') + '</td></tr>';
+    }).join('');
+    return '<div class="card" style="margin-top:12px"><div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap"><h3 style="margin:0">Vinos del club</h3>' +
+      '<select id="utwi-cv-mes" style="width:auto;margin-left:auto" aria-label="Mes de los vinos">' + meses.map(function (m) { return '<option value="' + m + '"' + (m === mes ? ' selected' : '') + '>' + mesLargo(m) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:760px"><thead><tr><th>Viña y vino</th><th>Línea</th><th class="num">Botellas</th><th class="num">Neto por botella</th><th class="num">Con IVA + ILA</th><th>De dónde sale el costo</th></tr></thead><tbody>' + filas +
+      '<tr><td colspan="4"><b>Costo de las botellas del mes</b>' + (falta ? ' <span class="mini">(faltan ' + falta + ' costos)</span>' : '') + '</td><td class="num"><b>' + plata(tot) + '</b></td><td></td></tr></tbody></table></div>' +
+      '<p class="ayuda">Costo con impuestos = neto × 1,395 (IVA 19% + ILA 20,5%). Botellas: las de la planilla o, si no están, las compradas en la factura. Todo se puede corregir aquí mismo (viña, vino, línea, botellas, neto y de dónde sale el costo) y se guarda solo.</p></div>';
+  }
   function conectarClub() {
     var a = S.adm;
+    if ($('utwi-cv-mes')) $('utwi-cv-mes').onchange = function () { a.vinoMes = this.value; pintar(); };
+    cada('[data-cv]', function (el) {
+      el.onchange = function () {
+        var v = (a.vinos || []).filter(function (x) { return String(x.id) === el.getAttribute('data-id'); })[0], k = el.getAttribute('data-cv'), cambio = {};
+        if (!v) return;
+        var num = k === 'botellas' || k === 'costo_neto';
+        cambio[k] = el.value.trim() === '' ? null : num ? soloNumero(el.value) : el.value.trim();
+        if (k === 'costo_neto' && cambio[k] != null && !v.fuente) cambio.fuente = 'Ingresado a mano';
+        sb.from('adm_club_vinos').update(cambio).eq('id', v.id).then(function (r) {
+          if (r.error) return aviso('No se pudo guardar: ' + r.error.message, 'err');
+          Object.assign(v, cambio); S.msj = ''; pintar();
+        });
+      };
+    });
     if (!$('utwi-cs-mes')) return;
     var fila = function (id) { return a.club.filter(function (p) { return String(p.id) === String(id); })[0]; };
     var recalcular = function () {   // el club entra al flujo desde la planilla: se rehace al cambiar algo
@@ -2763,29 +2884,29 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   // El Emporio aparte: sus ventas no son de Up to Wine; a Up to Wine le entra el costo de los vinos.
   function admEmporio(hoy) {
-    var porMes = {}, tot = { bot: 0, vv: 0, cv: 0, vd: 0 };
+    var porMes = {}, tot = { bot: 0, vv: 0, cv: 0, vd: 0, su: 0 };
     S.adm.emporio.forEach(function (e) { porMes[e.mes] = e; });
     var n = function (e, k) { return e ? Number(e[k]) || 0 : 0; };
     var act = porMes[hoy.slice(0, 7)];
     var filas = mesesHasta(hoy.slice(0, 7), 12).reverse().map(function (m) {
       var e = porMes[m];
-      if (!e) return '<tr><td style="white-space:nowrap">' + mesCorto(m) + '</td><td colspan="6" class="mini">sin datos</td></tr>';
-      tot.bot += n(e, 'botellas'); tot.vv += n(e, 'ventas_vinos'); tot.cv += n(e, 'costo_vinos'); tot.vd += n(e, 'ventas_delicias');
+      if (!e) return '<tr><td style="white-space:nowrap">' + mesCorto(m) + '</td><td colspan="7" class="mini">sin datos</td></tr>';
+      tot.bot += n(e, 'botellas'); tot.vv += n(e, 'ventas_vinos'); tot.cv += n(e, 'costo_vinos'); tot.vd += n(e, 'ventas_delicias'); tot.su += n(e, 'sueldos') + n(e, 'imposiciones');
       return '<tr><td style="white-space:nowrap">' + mesCorto(m) + '</td><td class="num dim">' + n(e, 'botellas') + '</td><td class="num">' + plata(n(e, 'ventas_vinos')) + '</td>' +
         '<td class="num"><b>' + plata(n(e, 'costo_vinos')) + '</b></td><td class="num dim">' + plata(n(e, 'ventas_vinos') - n(e, 'costo_vinos')) + '</td>' +
-        '<td class="num dim">' + plata(n(e, 'ventas_delicias')) + '</td><td class="num">' + plata(n(e, 'ventas_vinos') + n(e, 'ventas_delicias')) + '</td></tr>';
+        '<td class="num dim">' + plata(n(e, 'ventas_delicias')) + '</td><td class="num">' + plata(n(e, 'ventas_vinos') + n(e, 'ventas_delicias')) + '</td><td class="num">' + (n(e, 'sueldos') + n(e, 'imposiciones') ? plata(n(e, 'sueldos') + n(e, 'imposiciones')) : '—') + '</td></tr>';
     }).join('');
     return '<div class="grid g4">' +
       kpi(plata(n(act, 'costo_vinos')), 'entra a Up to Wine en ' + MESES[Number(hoy.slice(5, 7)) - 1] + ' (costo de los vinos vendidos)') +
       kpi(plata(n(act, 'ventas_vinos')), 'ventas de vinos del Emporio en el mes') +
       kpi(plata(n(act, 'ventas_delicias')), 'ventas de delicias en el mes') +
       kpi(act && act.actualizado ? fechaCorta(String(act.actualizado).slice(0, 10)) : '—', 'última lectura de la planilla') + '</div>' +
-      '<div class="card" style="margin-top:12px"><h3>Emporio · 12 meses</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:760px"><thead><tr><th>Mes</th><th class="num">Unidades</th><th class="num">Ventas vinos</th>' +
-      '<th class="num">Costo vinos → Up to Wine</th><th class="num">Margen vinos</th><th class="num">Ventas delicias</th><th class="num">Total Emporio</th></tr></thead><tbody>' + filas +
+      '<div class="card" style="margin-top:12px"><h3>Emporio · 12 meses</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:880px"><thead><tr><th>Mes</th><th class="num">Unidades</th><th class="num">Ventas vinos</th>' +
+      '<th class="num">Costo vinos → Up to Wine</th><th class="num">Margen vinos</th><th class="num">Ventas delicias</th><th class="num">Total Emporio</th><th class="num">Sueldos e imposiciones del Emporio</th></tr></thead><tbody>' + filas +
       '<tr><td><b>Total</b></td><td class="num">' + tot.bot + '</td><td class="num"><b>' + plata(tot.vv) + '</b></td><td class="num"><b>' + plata(tot.cv) + '</b></td><td class="num">' + plata(tot.vv - tot.cv) + '</td>' +
-      '<td class="num">' + plata(tot.vd) + '</td><td class="num"><b>' + plata(tot.vv + tot.vd) + '</b></td></tr></tbody></table></div>' +
+      '<td class="num">' + plata(tot.vd) + '</td><td class="num"><b>' + plata(tot.vv + tot.vd) + '</b></td><td class="num">' + plata(tot.su) + '</td></tr></tbody></table></div>' +
       '<p class="ayuda">El Emporio es un negocio aparte. A Up to Wine le entra solo el <b>costo de los vinos</b> vendidos ahí: es la columna «Emporio» del flujo de caja. Las ventas del Emporio y las delicias no se suman a las ventas de Up to Wine. ' +
-      'Los datos salen de la planilla «Emporio 2026» (columnas COSTOS y VENTAS de cada mes); un vino sin costo anotado en la planilla suma $0 al costo.</p></div>';
+      'Los datos salen de la planilla «Emporio 2026» (columnas COSTOS y VENTAS de cada mes); un vino sin costo anotado en la planilla suma $0 al costo. <b>Sueldos e imposiciones del Emporio</b> es la parte del sueldo y de las imposiciones que paga el Emporio: no es gasto de Up to Wine y no entra a su flujo de caja.</p></div>';
   }
 
   function admInsertar(fila, despues) {
@@ -2809,6 +2930,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     var a = S.adm, hoy = hoyLocal();
     var mov = function (id) { return a.movs.filter(function (m) { return String(m.id) === String(id); })[0]; };
     cada('[data-adm-tab]', function (b) { b.onclick = function () { a.tab = b.getAttribute('data-adm-tab'); S.msj = ''; pintar(); }; });
+    cada('[data-adm-gmes]', function (b) { b.onclick = function () { a.gastoMes = b.getAttribute('data-adm-gmes'); pintar(); }; });
     if ($('utwi-adm-recargar')) $('utwi-adm-recargar').onclick = function () { cargarAdmin().then(function () { aviso('Datos actualizados.'); }); };
     // los campos escriben directo en el estado; solo repinta lo que cambia el formulario (tipo, casillas)
     ['f', 'v'].forEach(function (g) {
@@ -2999,6 +3121,146 @@ cuerpoHtml(personalizar(texto, contacto)) +
     aviso('Cotización lista' + (d.cliente ? ' para ' + d.cliente : '') + ': elige el destinatario y el canal (correo o WhatsApp) y envíala. El PDF ya va adjunto.');
   }
 
+  // ---------- Bandeja de WhatsApp ----------
+  // Las conversaciones 1 a 1 del número del negocio. Las copia el puente del VPS; aquí se
+  // leen, se responden (wa_responder deja el mensaje en la cola del bot) y se marcan atendidas.
+  function waPendientes() { return S.wa.chats.filter(function (c) { return c.pendiente_desde; }).length; }
+  function waNombre(c) { return (c.contactos && c.contactos.nombre) || c.nombre || fonoBonito(c.numero); }
+  function waChat() { return S.wa.chats.filter(function (c) { return c.jid === S.wa.jid; })[0] || null; }
+  function waHora(iso) {
+    var d = new Date(iso), hoy = new Date();
+    var hm = d.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+    return d.toDateString() === hoy.toDateString() ? hm : d.toLocaleDateString('es-CL', { day: '2-digit', month: 'short' });
+  }
+  function waHace(iso) {
+    var min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    return min < 60 ? min + ' min' : min < 1440 ? Math.round(min / 60) + ' h' : Math.round(min / 1440) + ' d';
+  }
+  // silencioso = viene del reloj: solo se repinta si algo cambió y si se está mirando la bandeja
+  function cargarBandeja(silencioso) {
+    return sb.from('whatsapp_chats').select('*, contactos(nombre)').order('ultimo', { ascending: false }).limit(300).then(function (r) {
+      if (r.error) { if (!silencioso) aviso('No se pudo leer la bandeja: ' + r.error.message, 'err'); return; }
+      var antes = JSON.stringify(S.wa.chats);
+      S.wa.chats = r.data || [];
+      if (!silencioso || (S.vista === 'whatsapp' && antes !== JSON.stringify(S.wa.chats))) pintar();
+      else {   // en otra vista no se repinta (se perdería lo que se está escribiendo): solo el numerito del menú
+        var b = host.querySelector('[data-vista="whatsapp"]');
+        if (b) b.innerHTML = 'WhatsApp' + (waPendientes() ? '<span class="n">' + waPendientes() + '</span>' : '');
+      }
+    });
+  }
+  function cargarChat(silencioso) {
+    var c = waChat();
+    if (!c) return Promise.resolve();
+    var jid = c.jid;
+    return Promise.all([
+      sb.from('whatsapp_recibidos').select('id,tipo,texto,propio,fecha').eq('jid', jid).order('fecha', { ascending: false }).limit(200),
+      c.numero ? sb.from('whatsapp_outbox').select('id,texto,estado,creado,enviado,por,datos,motivo').eq('numero', c.numero).order('creado', { ascending: false }).limit(100)
+               : Promise.resolve({ data: [] }),
+    ]).then(function (rs) {
+      if (S.wa.jid !== jid) return;   // ya se abrió otra conversación
+      var msgs = mezclarChat(rs[0].data, rs[1].data);
+      var cambio = JSON.stringify(msgs) !== JSON.stringify(S.wa.msgs);
+      if (cambio) { S.wa.abajo = true; S.wa.msgs = msgs; }
+      if ((cambio || !silencioso) && S.vista === 'whatsapp') pintar();
+    });
+  }
+  function abrirChat(jid) {
+    S.wa.jid = jid; S.wa.msgs = []; S.wa.borrador = ''; S.wa.abajo = true; S.msj = '';
+    pintar(); cargarChat();
+  }
+  function responderChat() {
+    var c = waChat(), t = (S.wa.borrador || '').trim();
+    if (!c || !t || S.wa.enviando) return;
+    S.wa.enviando = true; pintar();
+    sb.rpc('wa_responder', { p_jid: c.jid, p_texto: t }).then(function (r) {
+      S.wa.enviando = false;
+      if (r.error) return aviso('No se pudo enviar: ' + r.error.message, 'err');
+      S.wa.borrador = ''; S.msj = '';
+      cargarBandeja(true); cargarChat();
+    });
+  }
+  function atenderChat() {
+    var c = waChat(); if (!c) return;
+    sb.rpc('wa_atender', { p_jid: c.jid }).then(function (r) {
+      if (r.error) return aviso(r.error.message, 'err');
+      cargarBandeja();
+    });
+  }
+  // cada 30 s: la lista siempre (para el numerito del menú) y la conversación abierta si se está mirando
+  var relojBandeja = null;
+  function vigilarBandeja() {
+    if (relojBandeja) return;
+    relojBandeja = setInterval(function () {
+      if (!S.sesion || !S.admin || document.hidden) return;
+      cargarBandeja(true);
+      if (S.vista === 'whatsapp' && S.wa.jid) cargarChat(true);
+    }, 30000);
+  }
+
+  function vistaWhatsApp() {
+    var pend = waPendientes(), c = waChat();
+    var chats = S.wa.chats.filter(function (x) { return !S.wa.soloPend || x.pendiente_desde; });
+    var lista = chats.map(function (x) {
+      return '<button class="wa-chat' + (x.jid === S.wa.jid ? ' on' : '') + '" data-wa-chat="' + esc(x.jid) + '">' +
+        '<b>' + esc(waNombre(x)) + '<span>' + (x.ultimo ? waHora(x.ultimo) : '') + '</span></b>' +
+        '<p>' + (x.pendiente_desde ? '<span class="pill crim">sin responder · ' + waHace(x.pendiente_desde) + '</span> ' : (x.ultimo_propio ? '✓ ' : '')) +
+        esc(x.ultimo_texto || '') + '</p></button>';
+    }).join('') || '<p class="dim" style="padding:16px">' + (S.wa.soloPend ? 'Nada pendiente: todo respondido. 🎉' : 'Todavía no hay conversaciones.') + '</p>';
+
+    var conv;
+    if (!c) {
+      conv = '<div class="card dim" style="padding:28px;text-align:center">Elige una conversación de la lista para leerla y responder.</div>';
+    } else {
+      var puede = /^569\d{8}$/.test(c.numero || ''), dia = '';
+      var burbujas = S.wa.msgs.map(function (m) {
+        var d = new Date(m.cuando), esteDia = d.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+        var sep = esteDia !== dia ? '<div class="wa-dia">' + esc(esteDia) + '</div>' : '';
+        dia = esteDia;
+        return sep + '<div class="wa-m ' + m.lado + (m.mal ? ' mal' : '') + '">' + esc(m.texto) +
+          '<small>' + esc(d.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) + (m.nota ? ' · ' + m.nota : '')) + '</small></div>';
+      }).join('') || '<p class="dim" style="text-align:center">Cargando…</p>';
+      conv = '<div class="card">' +
+        '<div class="cab" style="margin-bottom:10px"><button class="btn sec mini wa-volver" id="utwi-wa-volver">← Chats</button>' +
+        '<div><h3>' + esc(waNombre(c)) + '</h3><span class="dim">' + esc(fonoBonito(c.numero)) + '</span></div>' +
+        '<div class="sp">' +
+        (c.pendiente_desde ? '<span class="pill crim" style="align-self:center">sin responder · ' + waHace(c.pendiente_desde) + '</span>' +
+            '<button class="btn sec mini" id="utwi-wa-atender" title="Ya se resolvió o no necesita respuesta">Marcar atendido</button>'
+          : (c.atendido_por ? '<span class="dim" style="align-self:center">Atendió ' + esc(String(c.atendido_por).split('@')[0]) + ' · ' + waHora(c.atendido_en) + '</span>' : '')) +
+        (c.contacto_id ? '<button class="btn sec mini" data-ficha="' + c.contacto_id + '">Ficha</button>' : '') +
+        '</div></div>' +
+        '<div class="scroll wa-msgs" id="utwi-wa-msgs">' + burbujas + '</div>' +
+        (puede
+          ? '<div class="wa-caja"><textarea id="utwi-wa-texto" placeholder="Escribe la respuesta… (Ctrl + Enter para enviar)"' + (S.wa.enviando ? ' disabled' : '') + '>' + esc(S.wa.borrador) + '</textarea>' +
+            '<button class="btn" id="utwi-wa-enviar"' + (S.wa.enviando ? ' disabled' : '') + '>' + (S.wa.enviando ? 'Enviando…' : 'Enviar') + '</button></div>' +
+            '<p class="mini" style="margin:6px 0 0">Sale por el WhatsApp del negocio en unos segundos. Las fotos y audios se ven en el teléfono.</p>'
+          : '<p class="msj err" style="margin:10px 0 0">Este chat no tiene un celular chileno reconocido: respóndelo desde el teléfono.</p>') +
+        '</div>';
+    }
+
+    return '<div class="cab"><h1>WhatsApp</h1><div class="sp">' +
+      '<button class="chip' + (!S.wa.soloPend ? ' on' : '') + '" data-wa-filtro="todos">Todos</button>' +
+      '<button class="chip' + (S.wa.soloPend ? ' on' : '') + '" data-wa-filtro="pend">Sin responder' + (pend ? ' · ' + pend : '') + '</button>' +
+      '<button class="btn sec mini" id="utwi-wa-recargar">Actualizar</button></div></div>' +
+      '<div class="wa' + (c ? ' abierto' : '') + '"><div class="wa-col1"><div class="scroll wa-lista">' + lista + '</div></div>' +
+      '<div class="wa-col2">' + conv + '</div></div>';
+  }
+  function conectarBandeja() {
+    cada('[data-wa-chat]', function (b) { b.onclick = function () { abrirChat(b.getAttribute('data-wa-chat')); }; });
+    cada('[data-wa-filtro]', function (b) { b.onclick = function () { S.wa.soloPend = b.getAttribute('data-wa-filtro') === 'pend'; pintar(); }; });
+    if ($('utwi-wa-recargar')) $('utwi-wa-recargar').onclick = function () { cargarBandeja(); cargarChat(true); };
+    if ($('utwi-wa-volver')) $('utwi-wa-volver').onclick = function () { S.wa.jid = null; S.wa.msgs = []; pintar(); };
+    if ($('utwi-wa-atender')) $('utwi-wa-atender').onclick = atenderChat;
+    if ($('utwi-wa-enviar')) $('utwi-wa-enviar').onclick = responderChat;
+    var t = $('utwi-wa-texto');
+    if (t) {
+      t.oninput = function () { S.wa.borrador = t.value; };
+      t.onkeydown = function (ev) { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); S.wa.borrador = t.value; responderChat(); } };
+    }
+    var caja = $('utwi-wa-msgs');
+    if (caja && S.wa.abajo) { caja.scrollTop = caja.scrollHeight; S.wa.abajo = false; }
+  }
+
   function vistaPlantillas() {
     var filas = S.plantillas.map(function (p) {
       return '<tr><td><b>' + esc(p.nombre) + '</b><div class="mini">' + (p.html ? '🎨 Diseño HTML' : esc((p.cuerpo || '').slice(0, 70).replace(/\n/g, ' ')) + '…') + '</div></td>' +
@@ -3107,12 +3369,13 @@ cuerpoHtml(personalizar(texto, contacto)) +
     conectarCotizaciones();
     conectarNetos();
     conectarAdmin();
+    conectarBandeja();
     if ($('utwi-salir')) $('utwi-salir').onclick = function () { S.sel = {}; S.msj = ''; sb.auth.signOut(); };
 
     cada('[data-vista]', function (b) {
       b.onclick = function () {
         S.vista = b.getAttribute('data-vista'); S.confirmar = false;
-        if (S.vista === 'historial') cargarHistorial(); else pintar();
+        if (S.vista === 'historial') cargarHistorial(); else if (S.vista === 'whatsapp') { pintar(); cargarBandeja(true); cargarChat(true); } else pintar();
       };
     });
     cada('[data-nueva]', function (b) { b.onclick = function () { nuevaCampana(); }; });
