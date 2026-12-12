@@ -525,7 +525,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   function fechaCorta(f) { return f ? f.slice(8, 10) + '-' + f.slice(5, 7) + '-' + f.slice(0, 4) : '—'; }
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, grupoGasto: grupoGasto, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -1449,7 +1449,9 @@ cuerpoHtml(personalizar(texto, contacto)) +
       host.innerHTML = '<div class="utwi"><div class="panel">' + (S.duenoVisto ? '<h1>Solo dueños</h1><p class="dim" style="margin:10px 0 16px">Esta página es solo para los dueños de Up to Wine.</p><a class="btn sec" href="/intranet">Ir a la intranet</a>' : '<p class="dim">Cargando la administración…</p>') + '</div></div>';
       return;
     }
-    var nav = SOLO_ADM ? '<a class="nav" style="text-decoration:none" href="/intranet">← Volver a la intranet</a>' : MENU.map(function (m) {
+    var nav = SOLO_ADM ? ADM_MENU.map(function (t) {
+      return '<button class="nav' + (S.adm.tab === t[0] ? ' on' : '') + '" data-adm-tab="' + t[0] + '">' + t[1] + '</button>';
+    }).join('') + '<a class="nav" style="text-decoration:none;margin-top:12px" href="/intranet">← Volver a la intranet</a>' : MENU.map(function (m) {
       var n = m[0] === 'contactos' ? (S.metricas ? S.metricas.total : S.contactos.length)
         : m[0] === 'campanas' ? S.campanas.length
         : m[0] === 'whatsapp' ? (waPendientes() || '')
