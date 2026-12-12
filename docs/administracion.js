@@ -558,6 +558,18 @@ cuerpoHtml(personalizar(texto, contacto)) +
   }
 
   // Flujo de caja: cuenta solo lo PAGADO, en el mes en que se pagó (base caja), por categoría.
+  // Balance mensual (12-12): ingresos y gastos según la fecha de la venta o del documento, se hayan pagado o no.
+  // Es el resultado del mes; el flujo de caja (abajo) es cuándo entró o salió la plata.
+  function balanceMensual(movs, hasta, n) {
+    var idx = {}, ac = 0;
+    var out = mesesHasta(hasta, n).map(function (m) { return (idx[m] = { mes: m, ingreso: 0, gasto: 0, resultado: 0, acumulado: 0 }); });
+    (movs || []).forEach(function (m) {
+      var f = idx[String(m.fecha || '').slice(0, 7)], v = Number(m.monto) || 0; if (!f || esDevolucion(m)) return;
+      if (m.tipo === 'egreso') f.gasto += v; else f.ingreso += v;
+    });
+    out.forEach(function (f) { f.resultado = f.ingreso - f.gasto; ac += f.resultado; f.acumulado = ac; });
+    return out;
+  }
   function flujoCaja(movs, hasta, n) {
     var idx = {}, ac = 0;
     var out = mesesHasta(hasta, n).map(function (m) { return (idx[m] = { mes: m, ingreso: 0, egreso: 0, neto: 0, acumulado: 0, ing: {}, egr: {} }); });
@@ -894,7 +906,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // ==/ADM==
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -2637,7 +2649,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
         return '<button class="chip' + (gt === t[0] ? ' on' : '') + '" data-adm-gtab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div>' : '') +
       (!a.listo ? '<p class="dim">Cargando…</p>'
-        : a.tab === 'gastos' ? (gt === 'resumen' ? admGastosResumen() : admGastos(gt) + admCuentas(hoy, gt)) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : admResumen(hoy) + admFlujo(hoy));
+        : a.tab === 'gastos' ? (gt === 'resumen' ? admGastosResumen() : admGastos(gt) + admCuentas(hoy, gt)) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : admResumen(hoy) + admBalance(hoy) + admFlujo(hoy));
   }
   var ADM_MENU = [['resumen', 'Resumen'], ['gastos', 'Gastos mensuales'], ['club', 'Club de amigos'], ['emporio', 'Emporio'], ['ventas', 'Ventas']];
 
@@ -2755,6 +2767,16 @@ cuerpoHtml(personalizar(texto, contacto)) +
       '<p class="ayuda">Cada factura cuenta en el mes de su fecha de emisión, con IVA. Toca un mes para abrir su detalle arriba.</p></div>';
   }
 
+  function admBalance(hoy) {
+    var b = balanceMensual(S.adm.movs, hoy.slice(0, 7), 12), t = { ingreso: 0, gasto: 0 };
+    var filas = b.map(function (f) {
+      t.ingreso += f.ingreso; t.gasto += f.gasto;
+      return '<tr><td>' + mesCorto(f.mes) + '</td><td class="num">' + plata(f.ingreso) + '</td><td class="num">' + plata(f.gasto) + '</td><td class="num"><b>' + platas(f.resultado) + '</b></td><td class="num">' + platas(f.acumulado) + '</td></tr>';
+    }).join('');
+    return '<div class="card" style="margin-bottom:12px"><h3>Balance mensual · ingresos vs gastos · últimos 12 meses</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Mes</th><th class="num">Ingresos</th><th class="num">Gastos</th><th class="num">Resultado</th><th class="num">Acumulado</th></tr></thead><tbody>' + filas +
+      '<tr><td><b>Total</b></td><td class="num"><b>' + plata(t.ingreso) + '</b></td><td class="num"><b>' + plata(t.gasto) + '</b></td><td class="num"><b>' + platas(t.ingreso - t.gasto) + '</b></td><td></td></tr></tbody></table></div>' +
+      '<p class="ayuda">Cada ingreso y cada gasto cuenta en el mes de su venta o de su documento, <b>esté pagado o no</b> (por eso no calza con el flujo de caja de abajo). Ingresos: club, ventas web, ventas manuales y Emporio. Gastos: todo lo de Gastos mensuales, incluido lo estimado y lo que se debe. Las devoluciones a Matías no cuentan: el gasto ya está en su mes.</p></div>';
+  }
   function admFlujo(hoy) {
     var fl = flujoCaja(S.adm.movs, hoy.slice(0, 7), 12), tot = { ingreso: 0, egreso: 0, neto: 0 }, egr = {};
     var COLS_ING = ['Venta web', 'Club', 'Venta manual', 'Emporio'], sumas = [0, 0, 0, 0, 0];
