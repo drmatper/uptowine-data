@@ -630,13 +630,19 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // ponytail: precios fijos en el código; si cambian seguido, pasarlos a una tabla editable
   var BOTELLAS_PLAN = { 'gran reserva': 1, 'premium': 1, 'duo': 2, 'duo premium': 2, 'descubridor': 3, 'aficionado': 3, 'conocedor': 3, 'enofilo': 4, 'sommelier': 6 };
   var CAJA = { 1: 810, 2: 1166, 3: 1232, 4: 810 + 1232, 6: 1232 * 2 };   // 4 = caja de 1 + caja de 3; 6 = dos cajas de 3
+  // Costo final de una botella: «+ imp» = neto + IVA + ILA (× 1,395); «solo IVA» = × 1,19; «negro» = el precio ya es el final
+  var IMPUESTOS_VINO = [['iva_ila', '+ IVA + ILA'], ['iva', '+ solo IVA'], ['negro', 'En negro (final)']];
+  function costoVino(v) {
+    if (v.costo_neto == null || v.costo_neto === '') return null;
+    return Math.round(Number(v.costo_neto) * (v.impuestos === 'iva' ? 1.19 : v.impuestos === 'negro' ? 1 : 1.395));
+  }
   // Qué vinos recibió cada plan en el mes (del reparto del cuadro «Distribución mensual») y cuánto cuesta una suscripción
   function planesDelMes(vinos) {
     var r = {}, orden = Object.keys(BOTELLAS_PLAN);
     (vinos || []).forEach(function (v) {
       Object.keys(v.reparto || {}).forEach(function (plan) {
         var g = r[plan] = r[plan] || { plan: plan, vinos: [], costo: 0, sinCosto: 0 };
-        var c = v.costo_neto == null ? null : Math.round(v.costo_neto * 1.395);
+        var c = costoVino(v);
         g.vinos.push({ nombre: [v.vina, v.etiqueta].filter(Boolean).join(' · '), botellas: v.reparto[plan], costo: c });
         if (c == null) g.sinCosto++; else g.costo += c;
       });
@@ -852,7 +858,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -2779,14 +2785,14 @@ cuerpoHtml(personalizar(texto, contacto)) +
     var mes = meses.indexOf(a.vinoMes) >= 0 ? a.vinoMes : meses.indexOf(mesClub) >= 0 ? mesClub : meses[0];
     var lista = vinos.filter(function (v) { return clave(v) === mes; }), tot = 0, falta = 0;
     var filas = lista.map(function (v) {
-      var total = v.costo_neto == null ? null : Math.round(v.costo_neto * 1.395);
+      var total = costoVino(v);
       if (total == null) falta++; else tot += total * (v.botellas || 0);
       var reparto = Object.keys(v.reparto || {}).map(function (k) { return k + ' ' + v.reparto[k]; }).join(' · ');
       var inp = function (k, w, rotulo, num) {
         return '<input' + (num ? ' class="nt-num" inputmode="numeric"' : '') + ' style="width:' + w + 'px;padding:6px 8px" data-cv="' + k + '" data-id="' + v.id + '" id="utwi-cv-' + k + '-' + v.id + '" value="' + esc(v[k] == null ? '' : v[k]) + '" placeholder="' + (num ? '—' : rotulo) + '" aria-label="' + rotulo + '">';
       };
       return '<tr><td>' + inp('vina', 130, 'Viña') + '<div style="margin-top:4px">' + inp('etiqueta', 190, 'Vino') + '</div>' + (reparto ? '<div class="mini" style="margin-top:4px;max-width:330px">Enviadas por plan: ' + esc(reparto) + '</div>' : '') + '</td><td>' + inp('categoria', 110, 'Línea') + '</td>' +
-        '<td class="num">' + inp('botellas', 64, 'Botellas enviadas', 1) + '</td><td class="num">' + inp('compradas', 64, 'Botellas compradas', 1) + '</td><td class="num">' + inp('costo_neto', 84, 'Costo neto', 1) + '</td><td class="num"><b>' + (total == null ? '—' : plata(total)) + '</b></td>' +
+        '<td class="num">' + inp('botellas', 64, 'Botellas enviadas', 1) + '</td><td class="num">' + inp('compradas', 64, 'Botellas compradas', 1) + '</td><td class="num">' + inp('costo_neto', 84, 'Precio de compra', 1) + '<div style="margin-top:4px"><select style="width:auto;padding:4px 6px;font-size:12px" data-cv="impuestos" data-id="' + v.id + '" id="utwi-cv-impuestos-' + v.id + '" aria-label="Impuestos">' + IMPUESTOS_VINO.map(function (o) { return '<option value="' + o[0] + '"' + ((v.impuestos || 'iva_ila') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></td><td class="num"><b>' + (total == null ? '—' : plata(total)) + '</b></td>' +
         '<td>' + inp('fuente', 190, 'De dónde sale el costo') + '</td></tr>';
     }).join('');
     var cj = cajasClub(admPlanilla(mesClub));
@@ -2809,7 +2815,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
         }).join('') + '</tbody></table></details>' : '') +
       '<p class="ayuda">Blue Express: lo que costó el envío de cada socio según el detalle que Blue manda con su factura (neto + IVA). La empresa del resto sale de la columna Despacho de la planilla de cada socio. Arturo Pérez: $1.000 si la dirección dice «emporio» y $4.000 el resto. Endelivery: su factura del mes completa (es solo del club), y la tarifa es esa factura dividida por sus envíos; si el mes no tiene factura queda sin tarifa. Sur Llaima queda sin tarifa hasta definirla; un socio de Blue sin envío en el detalle también.</p></div>';
     var pl = planesDelMes(lista);
-    var porPlan = !pl.length ? '' : '<div class="card" style="margin-top:12px"><h3>Qué recibió cada plan · ' + mesLargo(mes) + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:720px"><thead><tr><th>Plan</th><th>Vinos que recibió</th><th class="num">Vinos (con IVA + ILA)</th><th class="num">Caja</th><th class="num">Costo por suscripción</th></tr></thead><tbody>' +
+    var porPlan = !pl.length ? '' : '<div class="card" style="margin-top:12px"><h3>Qué recibió cada plan · ' + mesLargo(mes) + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:720px"><thead><tr><th>Plan</th><th>Vinos que recibió</th><th class="num">Vinos (costo final)</th><th class="num">Caja</th><th class="num">Costo por suscripción</th></tr></thead><tbody>' +
       pl.map(function (g) {
         return '<tr><td><b>' + esc(g.plan) + '</b></td><td>' + g.vinos.map(function (x) { return esc(x.nombre) + ' <span class="mini">(' + x.botellas + ' bot. · ' + (x.costo == null ? 'sin costo' : plata(x.costo)) + ')</span>'; }).join('<br>') + '</td>' +
           '<td class="num">' + plata(g.costo) + (g.sinCosto ? '<div class="mini">faltan ' + g.sinCosto + '</div>' : '') + '</td><td class="num">' + plata(g.caja) + '</td><td class="num"><b>' + plata(g.costo + g.caja) + '</b></td></tr>';
@@ -2817,9 +2823,9 @@ cuerpoHtml(personalizar(texto, contacto)) +
       '<p class="ayuda">Sale del cuadro «Distribución mensual» de la pestaña del mes: el número entre paréntesis es el total de botellas de ese vino que se mandaron a ese plan. Costo por suscripción = una botella de cada vino del plan + su caja (sin despacho).</p></div>';
     return cajas + despachos + porPlan + '<div class="card" style="margin-top:12px"><div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap"><h3 style="margin:0">Vinos del club</h3>' +
       '<select id="utwi-cv-mes" style="width:auto;margin-left:auto" aria-label="Mes de los vinos">' + meses.map(function (m) { return '<option value="' + m + '"' + (m === mes ? ' selected' : '') + '>' + mesLargo(m) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:840px"><thead><tr><th>Viña y vino</th><th>Línea</th><th class="num">Enviadas</th><th class="num">Compradas</th><th class="num">Neto por botella</th><th class="num">Con IVA + ILA</th><th>De dónde sale el costo</th></tr></thead><tbody>' + filas +
+      '<div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:840px"><thead><tr><th>Viña y vino</th><th>Línea</th><th class="num">Enviadas</th><th class="num">Compradas</th><th class="num">Precio de compra</th><th class="num">Costo final</th><th>De dónde sale el costo</th></tr></thead><tbody>' + filas +
       '<tr><td colspan="5"><b>Costo de las botellas enviadas en el mes</b>' + (falta ? ' <span class="mini">(faltan ' + falta + ' costos)</span>' : '') + '</td><td class="num"><b>' + plata(tot) + '</b></td><td></td></tr></tbody></table></div>' +
-      '<p class="ayuda">Costo con impuestos = neto × 1,395 (IVA 19% + ILA 20,5%). Enviadas: el cuadro «Distribución mensual» de la pestaña del mes en la planilla de socios (cuántas fueron a cada plan); compradas: la fila de abajo de ese cuadro o la factura. Diciembre todavía no tiene cuadro: ahí van las compradas. Todo se puede corregir aquí mismo (viña, vino, línea, botellas, neto y de dónde sale el costo) y se guarda solo.</p></div>';
+      '<p class="ayuda">Costo final: «+ IVA + ILA» = precio × 1,395; «+ solo IVA» = × 1,19; «En negro» = el precio ya es el final. Enviadas: el cuadro «Distribución mensual» de la pestaña del mes en la planilla de socios (cuántas fueron a cada plan); compradas: la fila de abajo de ese cuadro o la factura. Diciembre todavía no tiene cuadro: ahí van las compradas. Todo se puede corregir aquí mismo (viña, vino, línea, botellas, neto y de dónde sale el costo) y se guarda solo.</p></div>';
   }
   function conectarClub() {
     var a = S.adm;
