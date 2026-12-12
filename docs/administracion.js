@@ -2607,15 +2607,15 @@ cuerpoHtml(personalizar(texto, contacto)) +
   function vistaAdmin() {
     var a = S.adm, hoy = hoyLocal();
     var titulo = (ADM_MENU.filter(function (t) { return t[0] === a.tab; })[0] || ADM_MENU[0])[1];
-    var gt = a.gtab || 'compras';
+    var gt = a.gtab || 'resumen';
     return '<div class="cab"><h1>' + titulo + '</h1><span class="pill crim">Solo dueños</span><div class="sp">' +
       (a.tab === 'ventas' ? '<button class="btn sec" id="utwi-adm-web"' + (S.ocupado ? ' disabled' : '') + '>Traer ventas web</button>' : '') +
       '<button class="btn sec" id="utwi-adm-recargar">Actualizar</button></div></div>' +
-      (a.tab === 'gastos' ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">' + GRUPOS_GASTO.map(function (t) {
+      (a.tab === 'gastos' ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">' + [['resumen', 'Resumen']].concat(GRUPOS_GASTO).map(function (t) {
         return '<button class="chip' + (gt === t[0] ? ' on' : '') + '" data-adm-gtab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div>' : '') +
       (!a.listo ? '<p class="dim">Cargando…</p>'
-        : a.tab === 'gastos' ? admGastos(gt) + admCuentas(hoy, gt) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : admResumen(hoy) + admFlujo(hoy));
+        : a.tab === 'gastos' ? (gt === 'resumen' ? admGastosResumen() : admGastos(gt) + admCuentas(hoy, gt)) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : admResumen(hoy) + admFlujo(hoy));
   }
   var ADM_MENU = [['resumen', 'Resumen'], ['gastos', 'Gastos mensuales'], ['club', 'Club de amigos'], ['emporio', 'Emporio'], ['ventas', 'Ventas']];
 
@@ -2657,6 +2657,24 @@ cuerpoHtml(personalizar(texto, contacto)) +
       (f.pagada ? '<span style="width:170px">' + admInput('f', 'pagado_en', f.pagado_en || hoy, 'type="date" aria-label="Fecha de pago"') + '</span>' : '') +
       '<button class="btn" id="utwi-adm-guardar" style="margin-left:auto"' + (S.ocupado ? ' disabled' : '') + '>Guardar</button></div></details>';
 
+  }
+
+  // Gastos mensuales · Resumen: el total de cada mes en compras, sueldos y operacionales
+  function admGastosResumen() {
+    var meses = gastosPorMes(S.adm.movs), tot = { compras: 0, sueldos: 0, operacionales: 0, total: 0 };
+    if (!meses.length) return '<div class="card"><p class="dim">Todavía no hay gastos cargados.</p></div>';
+    var filas = meses.map(function (x) {
+      var g = { compras: 0, sueldos: 0, operacionales: 0 };
+      x.filas.forEach(function (m) { g[grupoGasto(m.categoria)] += Number(m.monto) || 0; });
+      GRUPOS_GASTO.forEach(function (t) { tot[t[0]] += g[t[0]]; }); tot.total += x.total;
+      return '<tr><td>' + mesLargo(x.mes) + '</td>' + GRUPOS_GASTO.map(function (t) {
+        return '<td class="num">' + (g[t[0]] ? '<button class="chip" style="white-space:nowrap" data-adm-gtab="' + t[0] + '" data-adm-gmes="' + x.mes + '">' + plata(g[t[0]]) + '</button>' : '<span class="dim">—</span>') + '</td>';
+      }).join('') + '<td class="num"><b>' + plata(x.total) + '</b></td></tr>';
+    }).join('');
+    return '<div class="card"><h3>Totales mensuales</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:640px"><thead><tr><th>Mes</th>' +
+      GRUPOS_GASTO.map(function (t) { return '<th class="num">' + t[1] + '</th>'; }).join('') + '<th class="num">Total</th></tr></thead><tbody>' + filas +
+      '<tr><td><b>Total</b></td>' + GRUPOS_GASTO.map(function (t) { return '<td class="num"><b>' + plata(tot[t[0]]) + '</b></td>'; }).join('') + '<td class="num"><b>' + plata(tot.total) + '</b></td></tr></tbody></table></div>' +
+      '<p class="ayuda">Cada gasto cuenta en el mes de su documento, con IVA. Toca un monto para ver su detalle.</p></div>';
   }
 
   // Compras y gastos: resumen de los meses por categoría y, del mes elegido, cada factura con lo comprado
@@ -3028,8 +3046,8 @@ cuerpoHtml(personalizar(texto, contacto)) +
     var mov = function (id) { return a.movs.filter(function (m) { return String(m.id) === String(id); })[0]; };
     cada('[data-adm-tab]', function (b) { b.onclick = function () { a.tab = b.getAttribute('data-adm-tab'); S.msj = ''; pintar(); }; });
     cada('[data-adm-form]', function (d) { d.ontoggle = function () { a.fAbierto = d.open; }; });
-    cada('[data-adm-gtab]', function (b) { b.onclick = function () { a.gtab = b.getAttribute('data-adm-gtab'); a.f = { tipo: 'egreso' }; a.gastoMes = null; pintar(); }; });
-    cada('[data-adm-gmes]', function (b) { b.onclick = function () { a.gastoMes = b.getAttribute('data-adm-gmes'); pintar(); }; });
+    cada('[data-adm-gtab]', function (b) { b.onclick = function () { a.gtab = b.getAttribute('data-adm-gtab'); a.f = { tipo: 'egreso' }; a.gastoMes = b.getAttribute('data-adm-gmes'); pintar(); }; });
+    cada('[data-adm-gmes]:not([data-adm-gtab])', function (b) { b.onclick = function () { a.gastoMes = b.getAttribute('data-adm-gmes'); pintar(); }; });
     if ($('utwi-adm-recargar')) $('utwi-adm-recargar').onclick = function () { cargarAdmin().then(function () { aviso('Datos actualizados.'); }); };
     // los campos escriben directo en el estado; solo repinta lo que cambia el formulario (tipo, casillas)
     ['f', 'v'].forEach(function (g) {
