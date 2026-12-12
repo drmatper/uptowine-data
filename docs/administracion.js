@@ -698,11 +698,15 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // Arturo Pérez $1.000 si la dirección dice «emporio» y $4.000 el resto. Endelivery es solo del club: su factura
   // del mes completa, repartida entre sus envíos (facturaEndelivery = null si no hay factura). Las demás, sin tarifa.
   function despachosClub(planilla, facturaEndelivery) {
-    var r = { empresas: {}, envios: 0, total: 0, sinTarifa: 0 };
+    var r = { empresas: {}, envios: 0, total: 0, sinTarifa: 0, armado: 0, armadoN: 0 };
     (planilla || []).forEach(function (p) {
       if (['pausa', 'baja'].indexOf(p.estado || '') >= 0) return;
       var nombre = String(p.despacho || '').trim() || 'Sin despacho anotado', k = nombre.toLowerCase(), costo = null, tramo = nombre;
-      if (p.costo_despacho != null) {   // costo real del envío de ese socio (detalle de la factura de Blue Express, con IVA)
+      // armado de la caja que cobra Sur Llaima ($500) a las que despacha otra empresa (planillas de Daniel Zepeda, 12-12)
+      if (Number(p.costo_armado) > 0) { r.armado += Number(p.costo_armado); r.armadoN++; r.total += Number(p.costo_armado); }
+      if (p.costo_despacho != null && /sur\s*llaima/.test(k) && !/blue/i.test(p.despacho_detalle || '')) {   // tarifa de Sur Llaima de ese socio, de su planilla
+        costo = Number(p.costo_despacho); tramo = (/lalog/i.test(p.despacho_detalle || '') ? 'Lalogística (Eduardo)' : 'Sur Llaima') + ' · según planilla';
+      } else if (p.costo_despacho != null) {   // costo real del envío de ese socio (detalle de la factura de Blue Express, con IVA)
         costo = Number(p.costo_despacho); tramo = 'Blue Express · según detalle';
         r.detalle = r.detalle || []; r.detalle.push({ nombre: p.nombre, comuna: p.comuna, costo: costo, anotado: nombre });
       } else if (/^arturo/.test(k)) { var emp = /empor/i.test(p.direccion || ''); costo = emp ? 1000 : 4000; tramo = 'Arturo Pérez · ' + (emp ? 'Emporio' : 'a domicilio'); }
@@ -2869,14 +2873,15 @@ cuerpoHtml(personalizar(texto, contacto)) +
     var dp = despachosClub(admPlanilla(mesClub), endel.length ? endel.reduce(function (t, m) { return t + Number(m.monto); }, 0) : null);
     var despachos = '<div class="card" style="margin-top:12px"><h3>Despachos de ' + mesLargo(mesClub) + ' · ' + plata(dp.total) + (dp.sinTarifa ? ' <span class="mini">(+ ' + dp.sinTarifa + ' envíos sin tarifa)</span>' : '') + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:480px"><thead><tr><th>Empresa</th><th class="num">Envíos</th><th class="num">Tarifa</th><th class="num">Costo</th></tr></thead><tbody>' +
       dp.empresas.map(function (g) {
-        var real = /según detalle/.test(g.empresa);
+        var real = /según (detalle|planilla)/.test(g.empresa);
         return '<tr><td>' + esc(g.empresa) + '</td><td class="num">' + g.envios + '</td><td class="num dim">' + (real ? 'cada envío' : g.tarifa == null ? 'sin tarifa' : plata(g.tarifa)) + '</td><td class="num"><b>' + (real || g.tarifa != null ? plata(g.costo) : '—') + '</b></td></tr>';
-      }).join('') + '<tr><td><b>Total</b></td><td class="num"><b>' + dp.envios + '</b></td><td></td><td class="num"><b>' + plata(dp.total) + '</b></td></tr></tbody></table></div>' +
+      }).join('') + (dp.armadoN ? '<tr><td>Armado de cajas en bodega <div class="mini">las que despacha otra empresa</div></td><td class="num">' + dp.armadoN + '</td><td class="num dim">' + plata(Math.round(dp.armado / dp.armadoN)) + '</td><td class="num"><b>' + plata(dp.armado) + '</b></td></tr>' : '') +
+      '<tr><td><b>Total</b></td><td class="num"><b>' + dp.envios + '</b></td><td></td><td class="num"><b>' + plata(dp.total) + '</b></td></tr></tbody></table></div>' +
       (dp.detalle ? '<details style="margin-top:8px"><summary class="mini" style="cursor:pointer">Envíos de Blue Express de cada socio (' + dp.detalle.length + ')</summary><table class="tabla" style="margin-top:6px;min-width:420px"><tbody>' +
         dp.detalle.slice().sort(function (x, y) { return y.costo - x.costo; }).map(function (d) {
           return '<tr><td>' + esc(d.nombre || '') + '<div class="mini">' + esc([d.comuna, /blue/i.test(d.anotado) ? '' : 'en la planilla dice ' + d.anotado].filter(Boolean).join(' · ')) + '</div></td><td class="num"><b>' + plata(d.costo) + '</b></td></tr>';
         }).join('') + '</tbody></table></details>' : '') +
-      '<p class="ayuda">Blue Express: lo que costó el envío de cada socio según el detalle que Blue manda con su factura (neto + IVA). La empresa del resto sale de la columna Despacho de la planilla de cada socio. Arturo Pérez: $1.000 si la dirección dice «emporio» y $4.000 el resto. Endelivery: su factura del mes completa (es solo del club), y la tarifa es esa factura dividida por sus envíos; si el mes no tiene factura queda sin tarifa. Sur Llaima queda sin tarifa hasta definirla; un socio de Blue sin envío en el detalle también.</p></div>';
+      '<p class="ayuda">Blue Express: lo que costó el envío de cada socio según el detalle que Blue manda con su factura (neto + IVA). La empresa del resto sale de la columna Despacho de la planilla de cada socio. Arturo Pérez: $1.000 si la dirección dice «emporio» y $4.000 el resto. Endelivery: su factura del mes completa (es solo del club), y la tarifa es esa factura dividida por sus envíos; si el mes no tiene factura queda sin tarifa. Santiago: hasta abril lo despachó Sur Llaima (planilla de Daniel Zepeda: $3.000 en general, $3.500 San Miguel, $4.000 La Cisterna) y desde mayo Lalogística de Eduardo ($3.500); los dos cobran $500 de armado por cada caja que despacha otra empresa, y el costo fijo mensual de bodega y operación ($230.000) va en Gastos operacionales. Sin planilla de Sur Llaima, sus envíos quedan sin tarifa; un socio de Blue sin envío en el detalle también.</p></div>';
     var pl = planesDelMes(lista);
     var porPlan = !pl.length ? '' : '<div class="card" style="margin-top:12px"><h3>Qué recibió cada plan · ' + mesLargo(mes) + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:720px"><thead><tr><th>Plan</th><th>Vinos que recibió</th><th class="num">Vinos (costo final)</th><th class="num">Caja</th><th class="num">Costo por suscripción</th></tr></thead><tbody>' +
       pl.map(function (g) {

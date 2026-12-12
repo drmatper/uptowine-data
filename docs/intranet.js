@@ -28,7 +28,7 @@
   // ya no trae Administración, aquí se cambia por administracion.js (el archivo completo)
   if (SOLO_ADM && typeof cargarAdmin === 'undefined') {
     var adm = document.createElement('script');
-    adm.src = (AQUI && AQUI.src ? AQUI.src : 'https://app.uptowine.cl/intranet.js').replace(/intranet\.js(\?.*)?$/, 'administracion.js?v=1797109733');   // deploy-intranet.sh pone la hora de publicación: el navegador no se queda con una versión vieja
+    adm.src = (AQUI && AQUI.src ? AQUI.src : 'https://app.uptowine.cl/intranet.js').replace(/intranet\.js(\?.*)?$/, 'administracion.js?v=1797112851');   // deploy-intranet.sh pone la hora de publicación: el navegador no se queda con una versión vieja
     (AQUI && AQUI.parentNode ? AQUI.parentNode : document.body).appendChild(adm);   // junto al original: ahí se monta la vista
     return;
   }
