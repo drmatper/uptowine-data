@@ -28,7 +28,7 @@
   // ya no trae Administración, aquí se cambia por administracion.js (el archivo completo)
   if (SOLO_ADM && typeof cargarAdmin === 'undefined') {
     var adm = document.createElement('script');
-    adm.src = (AQUI && AQUI.src ? AQUI.src : 'https://app.uptowine.cl/intranet.js').replace(/intranet\.js(\?.*)?$/, 'administracion.js');
+    adm.src = (AQUI && AQUI.src ? AQUI.src : 'https://app.uptowine.cl/intranet.js').replace(/intranet\.js(\?.*)?$/, 'administracion.js?v=__VERSION__');   // deploy-intranet.sh pone la hora de publicación: el navegador no se queda con una versión vieja
     (AQUI && AQUI.parentNode ? AQUI.parentNode : document.body).appendChild(adm);   // junto al original: ahí se monta la vista
     return;
   }
@@ -2615,7 +2615,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
         return '<button class="chip' + (gt === t[0] ? ' on' : '') + '" data-adm-gtab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div>' : '') +
       (!a.listo ? '<p class="dim">Cargando…</p>'
-        : a.tab === 'gastos' ? admCuentas(hoy, gt) + admGastos(gt) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : admResumen(hoy) + admFlujo(hoy));
+        : a.tab === 'gastos' ? admGastos(gt) + admCuentas(hoy, gt) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : admResumen(hoy) + admFlujo(hoy));
   }
   var ADM_MENU = [['resumen', 'Resumen'], ['gastos', 'Gastos mensuales'], ['club', 'Club de amigos'], ['emporio', 'Emporio'], ['ventas', 'Ventas']];
 
@@ -2684,7 +2684,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // Compras y gastos: resumen de los meses por categoría y, del mes elegido, cada factura con lo comprado
   function admGastos(grupo) {
     var a = S.adm, meses = gastosPorMes(a.movs.filter(function (m) { return grupoGasto(m.categoria) === grupo; }));
-    if (!meses.length) return '<div class="card" style="margin-top:12px"><p class="dim">Todavía no hay gastos cargados aquí. Se agregan con el formulario de arriba.</p></div>';
+    if (!meses.length) return '<div class="card" style="margin-bottom:12px"><p class="dim">Todavía no hay gastos cargados aquí. Se agregan con el formulario de abajo.</p></div>';
     var cats = CAT_EGR.filter(function (c) { return meses.some(function (g) { return g.cat[c]; }); });
     meses.forEach(function (g) { Object.keys(g.cat).forEach(function (c) { if (cats.indexOf(c) < 0) cats.push(c); }); });
     var g = meses.filter(function (x) { return x.mes === a.gastoMes; })[0] || meses[0], tot = {}, todo = 0;
@@ -2706,11 +2706,11 @@ cuerpoHtml(personalizar(texto, contacto)) +
       return '<details class="card" style="margin-top:12px"' + (x.mes === g.mes ? ' open' : '') + '><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:12px"><b>' + mesLargo(x.mes) + '</b><b>' + plata(x.total) + '</b></summary>' +
         '<div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:700px"><thead><tr><th>Fecha</th><th>Proveedor</th><th colspan="2">Detalle</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div></details>';
     }).join('');
-    return '<div class="card" style="margin-top:12px"><h3>' + GRUPOS_GASTO.filter(function (t) { return t[0] === grupo; })[0][1] + ' por mes</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:' + (220 + cats.length * 110) + 'px"><thead><tr><th>Mes</th>' +
+    return '<div class="cab"><h2 style="margin:0">Detalle por mes</h2></div>' + detalle +
+      '<div class="card" style="margin:12px 0"><h3>' + GRUPOS_GASTO.filter(function (t) { return t[0] === grupo; })[0][1] + ' por mes</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:' + (220 + cats.length * 110) + 'px"><thead><tr><th>Mes</th>' +
       cats.map(function (c) { return '<th class="num">' + esc(c) + '</th>'; }).join('') + '<th class="num">Total</th></tr></thead><tbody>' + resumen +
       '<tr><td><b>Total</b></td>' + cats.map(function (c) { return '<td class="num">' + plata(tot[c] || 0) + '</td>'; }).join('') + '<td class="num"><b>' + plata(todo) + '</b></td></tr></tbody></table></div>' +
-      '<p class="ayuda">Cada factura cuenta en el mes de su fecha de emisión, con IVA. Abajo, el detalle de cada mes: toca un mes para abrirlo.</p></div>' +
-      '<div class="cab" style="margin-top:16px"><h2 style="margin:0">Detalle por mes</h2></div>' + detalle;
+      '<p class="ayuda">Cada factura cuenta en el mes de su fecha de emisión, con IVA. Toca un mes para abrir su detalle arriba.</p></div>';
   }
 
   function admFlujo(hoy) {
