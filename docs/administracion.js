@@ -530,9 +530,9 @@ cuerpoHtml(personalizar(texto, contacto)) +
   var CAT_ING = ['Venta manual', 'Venta web', 'Club', 'Otro ingreso'];
   var CAT_EGR = ['Proveedores de vino', 'Despachos', 'Sueldos y honorarios', 'Arriendo y servicios', 'Comisiones', 'Cuenta del banco', 'Bodega', 'Impuestos', 'Marketing', 'Otro gasto'];
   // Gastos mensuales en tres grupos (orden del dueño, 12-12): sueldos, compras con factura y operacionales
-  // (comisiones, banco, logística = despachos, bodega). Lo que no calza va a compras.
+  // (comisiones, banco, logística = despachos, bodega, impuestos). Lo que no calza va a compras.
   var GRUPOS_GASTO = [['compras', 'Compras y facturas'], ['sueldos', 'Sueldos'], ['operacionales', 'Gastos operacionales']];
-  var CAT_GRUPO = { 'Sueldos y honorarios': 'sueldos', 'Comisiones': 'operacionales', 'Cuenta del banco': 'operacionales', 'Despachos': 'operacionales', 'Bodega': 'operacionales', 'Arriendo y servicios': 'operacionales' };
+  var CAT_GRUPO = { 'Sueldos y honorarios': 'sueldos', 'Comisiones': 'operacionales', 'Cuenta del banco': 'operacionales', 'Despachos': 'operacionales', 'Bodega': 'operacionales', 'Arriendo y servicios': 'operacionales', 'Impuestos': 'operacionales' };
   function grupoGasto(categoria) { return CAT_GRUPO[categoria || 'Otro gasto'] || 'compras'; }
 
   // Los n meses 'YYYY-MM' que terminan en `hasta`, del más antiguo al más nuevo
@@ -2693,20 +2693,24 @@ cuerpoHtml(personalizar(texto, contacto)) +
       return '<tr' + (x.mes === g.mes ? ' style="background:rgba(0,0,0,.04)"' : '') + '><td><button class="chip' + (x.mes === g.mes ? ' on' : '') + '" style="white-space:nowrap" data-adm-gmes="' + x.mes + '">' + mesCorto(x.mes) + '</button></td>' +
         cats.map(function (c) { tot[c] = (tot[c] || 0) + (x.cat[c] || 0); return '<td class="num dim">' + (x.cat[c] ? plata(x.cat[c]) : '—') + '</td>'; }).join('') + '<td class="num"><b>' + plata(x.total) + '</b></td></tr>';
     }).join('');
-    var detalle = cats.filter(function (c) { return g.cat[c]; }).sort(function (x, y) { return g.cat[y] - g.cat[x]; }).map(function (c) {
-      var filas = g.filas.filter(function (m) { return (m.categoria || 'Otro gasto') === c; }).sort(function (x, y) { return y.monto - x.monto; }).map(function (m) {
-        return '<tr><td style="white-space:nowrap">' + fechaCorta(m.fecha) + '</td><td><b>' + esc(m.contraparte || '—') + '</b>' + (m.documento ? '<div class="mini">' + esc(m.documento) + '</div>' : '') + '</td>' +
-          '<td>' + esc(m.detalle || '').replace(/\n/g, '<br>') + '</td><td class="num"><b>' + plata(m.monto) + '</b></td>' +
-          '<td>' + (m.pagado_en ? '<span class="pill gris">Pagada</span>' : '<span class="pill warn">Pendiente</span>') + '</td></tr>';
+    // cada mes con todos sus gastos, separados por categoría; abierto el mes elegido
+    var detalle = meses.map(function (x) {
+      var filas = cats.filter(function (c) { return x.cat[c]; }).sort(function (c1, c2) { return x.cat[c2] - x.cat[c1]; }).map(function (c) {
+        return '<tr><td colspan="4" style="background:rgba(0,0,0,.04)"><b>' + esc(c) + '</b></td><td class="num" style="background:rgba(0,0,0,.04)"><b>' + plata(x.cat[c]) + '</b></td><td style="background:rgba(0,0,0,.04)"></td></tr>' +
+          x.filas.filter(function (m) { return (m.categoria || 'Otro gasto') === c; }).sort(function (m1, m2) { return m2.monto - m1.monto; }).map(function (m) {
+            return '<tr><td style="white-space:nowrap">' + fechaCorta(m.fecha) + '</td><td><b>' + esc(m.contraparte || '—') + '</b>' + (m.documento ? '<div class="mini">' + esc(m.documento) + '</div>' : '') + '</td>' +
+              '<td colspan="2">' + esc(m.detalle || '').replace(/\n/g, '<br>') + '</td><td class="num">' + plata(m.monto) + '</td>' +
+              '<td>' + (m.pagado_en ? '<span class="pill gris">Pagada</span>' : '<span class="pill warn">Pendiente</span>') + '</td></tr>';
+          }).join('');
       }).join('');
-      return '<div class="card" style="margin-top:12px"><h3>' + esc(c) + ' · ' + plata(g.cat[c]) + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:640px">' +
-        '<thead><tr><th>Fecha</th><th>Proveedor</th><th>Qué se compró</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div></div>';
+      return '<details class="card" style="margin-top:12px"' + (x.mes === g.mes ? ' open' : '') + '><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:12px"><b>' + mesLargo(x.mes) + '</b><b>' + plata(x.total) + '</b></summary>' +
+        '<div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:700px"><thead><tr><th>Fecha</th><th>Proveedor</th><th colspan="2">Detalle</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div></details>';
     }).join('');
     return '<div class="card" style="margin-top:12px"><h3>' + GRUPOS_GASTO.filter(function (t) { return t[0] === grupo; })[0][1] + ' por mes</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:' + (220 + cats.length * 110) + 'px"><thead><tr><th>Mes</th>' +
       cats.map(function (c) { return '<th class="num">' + esc(c) + '</th>'; }).join('') + '<th class="num">Total</th></tr></thead><tbody>' + resumen +
       '<tr><td><b>Total</b></td>' + cats.map(function (c) { return '<td class="num">' + plata(tot[c] || 0) + '</td>'; }).join('') + '<td class="num"><b>' + plata(todo) + '</b></td></tr></tbody></table></div>' +
-      '<p class="ayuda">Cada factura cuenta en el mes de su fecha de emisión, con IVA. Toca un mes para ver su detalle.</p></div>' +
-      '<div class="cab" style="margin-top:16px"><h2 style="margin:0">' + mesLargo(g.mes) + ' · ' + plata(g.total) + '</h2></div>' + detalle;
+      '<p class="ayuda">Cada factura cuenta en el mes de su fecha de emisión, con IVA. Abajo, el detalle de cada mes: toca un mes para abrirlo.</p></div>' +
+      '<div class="cab" style="margin-top:16px"><h2 style="margin:0">Detalle por mes</h2></div>' + detalle;
   }
 
   function admFlujo(hoy) {
