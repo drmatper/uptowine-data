@@ -2640,11 +2640,10 @@ cuerpoHtml(personalizar(texto, contacto)) +
   }
 
   function admCuentas(hoy, grupo) {
-    var a = S.adm, f = a.f, delGrupo = function (m) { return m.tipo !== 'egreso' ? grupo === 'compras' : grupoGasto(m.categoria) === grupo; };
-    var pe = pendientesAdm(a.movs.filter(delGrupo), hoy);
+    var a = S.adm, f = a.f;
     var pagar = f.tipo !== 'ingreso', cats = CAT_EGR.filter(function (c) { return grupoGasto(c) === grupo; });
-    var vencido = function (n) { return n ? '<span class="neg">' + plata(n) + '</span>' : plata(0); };
-    var form = '<div class="card"><h3>' + (grupo === 'sueldos' ? 'Nuevo sueldo u honorario' : grupo === 'operacionales' ? 'Nuevo gasto operacional' : 'Nueva factura o pago') + '</h3><div class="grid g4" style="margin-top:10px">' +
+    // plegado al final: lo primero es el detalle por mes (12-12); los pagos se marcan ahí mismo
+    return '<details class="card" style="margin-top:12px" data-adm-form' + (a.fAbierto ? ' open' : '') + '><summary style="cursor:pointer"><b>+ ' + (grupo === 'sueldos' ? 'Agregar sueldo u honorario' : grupo === 'operacionales' ? 'Agregar gasto operacional' : 'Agregar factura o pago') + '</b></summary><div class="grid g4" style="margin-top:10px">' +
       (grupo === 'compras' ? admCampo('Tipo', admSelect('f', 'tipo', f.tipo, [['egreso', 'Por pagar (proveedor o gasto)'], ['ingreso', 'Por cobrar (cliente)']])) : '') +
       admCampo(pagar ? 'Proveedor' : 'Cliente', admInput('f', 'contraparte', f.contraparte, 'placeholder="' + (pagar ? 'Viña, transporte, arriendo…' : 'Nombre o empresa') + '"')) +
       admCampo('N° de factura o boleta', admInput('f', 'documento', f.documento)) +
@@ -2656,29 +2655,8 @@ cuerpoHtml(personalizar(texto, contacto)) +
       '</div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px">' +
       '<label style="display:flex;gap:7px;align-items:center"><input type="checkbox" style="width:16px;height:16px" data-adm-f="pagada" id="utwi-adm-f-pagada"' + (f.pagada ? ' checked' : '') + '> Ya está ' + (pagar ? 'pagada' : 'cobrada') + '</label>' +
       (f.pagada ? '<span style="width:170px">' + admInput('f', 'pagado_en', f.pagado_en || hoy, 'type="date" aria-label="Fecha de pago"') + '</span>' : '') +
-      '<button class="btn" id="utwi-adm-guardar" style="margin-left:auto"' + (S.ocupado ? ' disabled' : '') + '>Guardar</button></div></div>';
+      '<button class="btn" id="utwi-adm-guardar" style="margin-left:auto"' + (S.ocupado ? ' disabled' : '') + '>Guardar</button></div></details>';
 
-    var filas = pe.lista.map(function (m) {
-      return '<tr><td style="white-space:nowrap">' + (m.vence ? fechaCorta(m.vence) : '<span class="mini">sin fecha</span>') + (m.vencida ? '<br><span class="pill crim">Vencida</span>' : '') + '</td>' +
-        '<td><span class="pill ' + (m.tipo === 'egreso' ? 'warn' : 'ok') + '">' + (m.tipo === 'egreso' ? 'Por pagar' : 'Por cobrar') + '</span></td>' +
-        '<td>' + admQuien(m) + '</td><td class="num"><b>' + plata(m.monto) + '</b></td>' +
-        '<td style="text-align:right;white-space:nowrap"><button class="btn mini" data-adm-pagar="' + m.id + '">' + (m.tipo === 'egreso' ? 'Pagada' : 'Cobrada') + '</button> ' +
-        '<button class="btn sec mini" data-adm-borrar="' + m.id + '" aria-label="Borrar">×</button></td></tr>';
-    }).join('') || '<tr><td colspan="5" class="dim" style="padding:16px">No hay facturas pendientes.</td></tr>';
-
-    var hechas = a.movs.filter(function (m) { return m.pagado_en && m.origen === 'manual' && m.categoria !== 'Venta manual' && delGrupo(m); })
-      .sort(function (x, y) { return x.pagado_en < y.pagado_en ? 1 : x.pagado_en > y.pagado_en ? -1 : y.id - x.id; }).slice(0, 25).map(function (m) {
-        return '<tr><td style="white-space:nowrap">' + fechaCorta(m.pagado_en) + '</td><td><span class="pill gris">' + (m.tipo === 'egreso' ? 'Pagada' : 'Cobrada') + '</span></td>' +
-          '<td>' + admQuien(m) + '</td><td class="num">' + plata(m.monto) + '</td>' +
-          '<td style="text-align:right;white-space:nowrap"><button class="btn sec mini" data-adm-deshacer="' + m.id + '">Deshacer</button> ' +
-          '<button class="btn sec mini" data-adm-borrar="' + m.id + '" aria-label="Borrar">×</button></td></tr>';
-      }).join('');
-
-    return form + '<div class="grid g4" style="margin-top:12px">' +
-      kpi(plata(pe.porPagar), 'por pagar') + kpi(vencido(pe.vencidoPagar), 'por pagar ya vencido') +
-      (grupo === 'compras' ? kpi(plata(pe.porCobrar), 'por cobrar') + kpi(vencido(pe.vencidoCobrar), 'por cobrar ya vencido') : '') + '</div>' +
-      '<div class="card" style="margin-top:12px"><h3>Pendientes</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Vence</th><th>Tipo</th><th>Proveedor o cliente</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div></div>' +
-      (hechas ? '<div class="card" style="margin-top:12px"><h3>Últimos pagos' + (grupo === 'compras' ? ' y cobros' : '') + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Fecha</th><th>Estado</th><th>Proveedor o cliente</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + hechas + '</tbody></table></div></div>' : '');
   }
 
   // Compras y gastos: resumen de los meses por categoría y, del mes elegido, cada factura con lo comprado
@@ -2700,11 +2678,14 @@ cuerpoHtml(personalizar(texto, contacto)) +
           x.filas.filter(function (m) { return (m.categoria || 'Otro gasto') === c; }).sort(function (m1, m2) { return m2.monto - m1.monto; }).map(function (m) {
             return '<tr><td style="white-space:nowrap">' + fechaCorta(m.fecha) + '</td><td><b>' + esc(m.contraparte || '—') + '</b>' + (m.documento ? '<div class="mini">' + esc(m.documento) + '</div>' : '') + '</td>' +
               '<td colspan="2">' + esc(m.detalle || '').replace(/\n/g, '<br>') + '</td><td class="num">' + plata(m.monto) + '</td>' +
-              '<td>' + (m.pagado_en ? '<span class="pill gris">Pagada</span>' : '<span class="pill warn">Pendiente</span>') + '</td></tr>';
+              '<td style="text-align:right;white-space:nowrap">' + (m.pagado_en
+                ? '<span class="pill gris">Pagada ' + fechaCorta(m.pagado_en).slice(0, 5) + '</span> <button class="btn sec mini" data-adm-deshacer="' + m.id + '">Deshacer</button>'
+                : '<span class="pill ' + (m.vence && m.vence < hoyLocal() ? 'crim' : 'warn') + '">Pendiente' + (m.vence ? ' · vence ' + fechaCorta(m.vence).slice(0, 5) : '') + '</span> <button class="btn mini" data-adm-pagar="' + m.id + '">Pagada</button>') +
+              ' <button class="btn sec mini" data-adm-borrar="' + m.id + '" aria-label="Borrar">×</button></td></tr>';
           }).join('');
       }).join('');
       return '<details class="card" style="margin-top:12px"' + (x.mes === g.mes ? ' open' : '') + '><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:12px"><b>' + mesLargo(x.mes) + '</b><b>' + plata(x.total) + '</b></summary>' +
-        '<div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:700px"><thead><tr><th>Fecha</th><th>Proveedor</th><th colspan="2">Detalle</th><th class="num">Monto</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div></details>';
+        '<div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:860px"><thead><tr><th>Fecha</th><th>Proveedor</th><th colspan="2">Detalle</th><th class="num">Monto</th><th style="text-align:right">Pago</th></tr></thead><tbody>' + filas + '</tbody></table></div></details>';
     }).join('');
     return '<div class="cab"><h2 style="margin:0">Detalle por mes</h2></div>' + detalle +
       '<div class="card" style="margin:12px 0"><h3>' + GRUPOS_GASTO.filter(function (t) { return t[0] === grupo; })[0][1] + ' por mes</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:' + (220 + cats.length * 110) + 'px"><thead><tr><th>Mes</th>' +
@@ -3046,6 +3027,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     var a = S.adm, hoy = hoyLocal();
     var mov = function (id) { return a.movs.filter(function (m) { return String(m.id) === String(id); })[0]; };
     cada('[data-adm-tab]', function (b) { b.onclick = function () { a.tab = b.getAttribute('data-adm-tab'); S.msj = ''; pintar(); }; });
+    cada('[data-adm-form]', function (d) { d.ontoggle = function () { a.fAbierto = d.open; }; });
     cada('[data-adm-gtab]', function (b) { b.onclick = function () { a.gtab = b.getAttribute('data-adm-gtab'); a.f = { tipo: 'egreso' }; a.gastoMes = null; pintar(); }; });
     cada('[data-adm-gmes]', function (b) { b.onclick = function () { a.gastoMes = b.getAttribute('data-adm-gmes'); pintar(); }; });
     if ($('utwi-adm-recargar')) $('utwi-adm-recargar').onclick = function () { cargarAdmin().then(function () { aviso('Datos actualizados.'); }); };
