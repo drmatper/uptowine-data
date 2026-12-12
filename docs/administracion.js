@@ -528,12 +528,27 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // Todo lo que es plata es una fila de adm_movimientos: tipo ingreso|egreso, categoria, fecha
   // (del documento o de la venta), vence, pagado_en (null = pendiente) y origen (manual|web|club).
   var CAT_ING = ['Venta manual', 'Venta web', 'Club', 'Otro ingreso'];
-  var CAT_EGR = ['Proveedores de vino', 'Despachos', 'Sueldos y honorarios', 'Arriendo y servicios', 'Comisiones', 'Cuenta del banco', 'Bodega', 'Impuestos', 'Marketing', 'Otro gasto'];
+  var CAT_EGR = ['Proveedores de vino', 'Despachos', 'Sueldos y honorarios', 'Arriendo y servicios', 'Comisiones', 'Cuenta del banco', 'Bodega', 'Suscripciones y software', 'Impuestos', 'Marketing', 'Otro gasto'];
   // Gastos mensuales en tres grupos (orden del dueño, 12-12): sueldos, compras con factura y operacionales
   // (comisiones, banco, logística = despachos, bodega, impuestos). Lo que no calza va a compras.
   var GRUPOS_GASTO = [['compras', 'Compras y facturas'], ['sueldos', 'Sueldos'], ['operacionales', 'Gastos operacionales']];
-  var CAT_GRUPO = { 'Sueldos y honorarios': 'sueldos', 'Comisiones': 'operacionales', 'Cuenta del banco': 'operacionales', 'Despachos': 'operacionales', 'Bodega': 'operacionales', 'Arriendo y servicios': 'operacionales', 'Impuestos': 'operacionales' };
+  var CAT_GRUPO = { 'Sueldos y honorarios': 'sueldos', 'Comisiones': 'operacionales', 'Cuenta del banco': 'operacionales', 'Despachos': 'operacionales', 'Bodega': 'operacionales', 'Arriendo y servicios': 'operacionales', 'Impuestos': 'operacionales', 'Suscripciones y software': 'operacionales' };
   function grupoGasto(categoria) { return CAT_GRUPO[categoria || 'Otro gasto'] || 'compras'; }
+  // Gastos que Matías pagó con su tarjeta personal y lo que la empresa ya le devolvió (12-12).
+  // La devolución es un egreso aparte que NO es gasto ni sale otra vez en el flujo: el gasto ya está contado.
+  var MEDIO_DUENO = 'Tarjeta personal Matías', CAT_DEVOLUCION = 'Devolución a Matías';
+  function esDevolucion(m) { return m.categoria === CAT_DEVOLUCION; }
+  function deudaDueno(movs) {
+    var r = { pagado: 0, devuelto: 0, saldo: 0, anios: {} };   // por año: el teléfono viene desde 2018
+    (movs || []).forEach(function (m) {
+      var v = Number(m.monto) || 0, anio = String(m.pagado_en || m.fecha || '').slice(0, 4), k = esDevolucion(m) ? 'devuelto' : m.medio === MEDIO_DUENO && m.tipo === 'egreso' ? 'pagado' : null;
+      if (!k) return;
+      r[k] += v; r.anios[anio] = r.anios[anio] || { anio: anio, pagado: 0, devuelto: 0 }; r.anios[anio][k] += v;
+    });
+    r.saldo = r.pagado - r.devuelto;
+    r.anios = Object.keys(r.anios).sort().reverse().map(function (k) { return r.anios[k]; });
+    return r;
+  }
 
   // Los n meses 'YYYY-MM' que terminan en `hasta`, del más antiguo al más nuevo
   function mesesHasta(hasta, n) {
@@ -547,7 +562,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     var idx = {}, ac = 0;
     var out = mesesHasta(hasta, n).map(function (m) { return (idx[m] = { mes: m, ingreso: 0, egreso: 0, neto: 0, acumulado: 0, ing: {}, egr: {} }); });
     (movs || []).forEach(function (m) {
-      var f = idx[String(m.pagado_en || '').slice(0, 7)], v = Number(m.monto) || 0; if (!f) return;
+      var f = idx[String(m.pagado_en || '').slice(0, 7)], v = Number(m.monto) || 0; if (!f || esDevolucion(m)) return;
       var lado = m.tipo === 'egreso' ? 'egr' : 'ing', cat = m.categoria || (lado === 'egr' ? 'Otro gasto' : 'Otro ingreso');
       f[lado][cat] = (f[lado][cat] || 0) + v;
       if (lado === 'egr') f.egreso += v; else f.ingreso += v;
@@ -583,7 +598,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   function gastosPorMes(movs) {
     var porMes = {};
     (movs || []).forEach(function (m) {
-      if (m.tipo !== 'egreso' || !m.fecha) return;
+      if (m.tipo !== 'egreso' || !m.fecha || esDevolucion(m)) return;
       var mes = String(m.fecha).slice(0, 7), c = m.categoria || 'Otro gasto', g = porMes[mes] = porMes[mes] || { mes: mes, total: 0, cat: {}, filas: [] };
       g.total += Number(m.monto) || 0; g.cat[c] = (g.cat[c] || 0) + (Number(m.monto) || 0); g.filas.push(m);
     });
@@ -875,7 +890,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // ==/ADM==
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, grupoGasto: grupoGasto, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -2571,7 +2586,10 @@ cuerpoHtml(personalizar(texto, contacto)) +
       // cobros reales de las pasarelas: 25 meses, para reconocer los planes anuales
       leerTodo(function () { return sb.from('adm_cobros').select('id,canal,suscripcion,fecha,monto,detalle').eq('estado', 'ok').gte('fecha', mesesHasta(hoyLocal().slice(0, 7), 25)[0] + '-01').order('id'); }).catch(function () { return []; }),
       leerTodo(function () { return sb.from('adm_club_vinos').select('*').order('anio').order('mes').order('orden'); }).catch(function () { return []; }),
+      // lo pagado con la tarjeta de Matías y sus devoluciones, de todos los años (el teléfono viene desde 2018)
+      leerTodo(function () { return sb.from('adm_movimientos').select('id,tipo,categoria,medio,monto,fecha,pagado_en,detalle').or('medio.eq."' + MEDIO_DUENO + '",categoria.eq."' + CAT_DEVOLUCION + '"').order('id'); }).catch(function () { return []; }),
     ]).then(function (r) {
+      S.adm.deuda = r[8];
       S.adm.vinos = r[7];   // los 6 vinos de cada mes (planilla «Club de Amigos», pestaña VIÑAS CLUB) con su costo
       S.adm.club = r[4];   // la planilla mensual de socios: todos los meses
       if (!S.adm.clubMes || admMesesClub().indexOf(S.adm.clubMes) < 0) S.adm.clubMes = admMesesClub()[0] || '';
@@ -2655,13 +2673,16 @@ cuerpoHtml(personalizar(texto, contacto)) +
       '</div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px">' +
       '<label style="display:flex;gap:7px;align-items:center"><input type="checkbox" style="width:16px;height:16px" data-adm-f="pagada" id="utwi-adm-f-pagada"' + (f.pagada ? ' checked' : '') + '> Ya está ' + (pagar ? 'pagada' : 'cobrada') + '</label>' +
       (f.pagada ? '<span style="width:170px">' + admInput('f', 'pagado_en', f.pagado_en || hoy, 'type="date" aria-label="Fecha de pago"') + '</span>' : '') +
+      (pagar ? '<label style="display:flex;gap:7px;align-items:center"><input type="checkbox" style="width:16px;height:16px" data-adm-f="personal" id="utwi-adm-f-personal"' + (f.personal ? ' checked' : '') + '> Lo pagó Matías con su tarjeta personal</label>' : '') +
       '<button class="btn" id="utwi-adm-guardar" style="margin-left:auto"' + (S.ocupado ? ' disabled' : '') + '>Guardar</button></div></details>';
 
   }
 
   // Gastos mensuales · Resumen: el total de cada mes en compras, sueldos y operacionales
   function admGastosResumen() {
-    var meses = gastosPorMes(S.adm.movs), tot = { compras: 0, sueldos: 0, operacionales: 0, total: 0 };
+    var meses = gastosPorMes(S.adm.movs), tot = { compras: 0, sueldos: 0, operacionales: 0, total: 0, pagado: 0 }, pagado = {};
+    // lo que salió de la caja ese mes (= egresos del flujo de caja), para comparar con el total por fecha de factura
+    S.adm.movs.forEach(function (m) { if (m.tipo === 'egreso' && m.pagado_en && !esDevolucion(m)) { var k = String(m.pagado_en).slice(0, 7); pagado[k] = (pagado[k] || 0) + (Number(m.monto) || 0); } });
     if (!meses.length) return '<div class="card"><p class="dim">Todavía no hay gastos cargados.</p></div>';
     var filas = meses.map(function (x) {
       var g = { compras: 0, sueldos: 0, operacionales: 0 };
@@ -2669,12 +2690,30 @@ cuerpoHtml(personalizar(texto, contacto)) +
       GRUPOS_GASTO.forEach(function (t) { tot[t[0]] += g[t[0]]; }); tot.total += x.total;
       return '<tr><td>' + mesLargo(x.mes) + '</td>' + GRUPOS_GASTO.map(function (t) {
         return '<td class="num">' + (g[t[0]] ? '<button class="chip" style="white-space:nowrap" data-adm-gtab="' + t[0] + '" data-adm-gmes="' + x.mes + '">' + plata(g[t[0]]) + '</button>' : '<span class="dim">—</span>') + '</td>';
-      }).join('') + '<td class="num"><b>' + plata(x.total) + '</b></td></tr>';
+      }).join('') + '<td class="num"><b>' + plata(x.total) + '</b></td><td class="num dim">' + plata(pagado[x.mes] || 0) + '</td></tr>';
     }).join('');
-    return '<div class="card"><h3>Totales mensuales</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:640px"><thead><tr><th>Mes</th>' +
-      GRUPOS_GASTO.map(function (t) { return '<th class="num">' + t[1] + '</th>'; }).join('') + '<th class="num">Total</th></tr></thead><tbody>' + filas +
-      '<tr><td><b>Total</b></td>' + GRUPOS_GASTO.map(function (t) { return '<td class="num"><b>' + plata(tot[t[0]]) + '</b></td>'; }).join('') + '<td class="num"><b>' + plata(tot.total) + '</b></td></tr></tbody></table></div>' +
-      '<p class="ayuda">Cada gasto cuenta en el mes de su documento, con IVA. Toca un monto para ver su detalle.</p></div>';
+    meses.forEach(function (x) { tot.pagado += pagado[x.mes] || 0; });
+    return '<div class="card"><h3>Totales mensuales</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:780px"><thead><tr><th>Mes</th>' +
+      GRUPOS_GASTO.map(function (t) { return '<th class="num">' + t[1] + '</th>'; }).join('') + '<th class="num">Total</th><th class="num">Pagado en el mes</th></tr></thead><tbody>' + filas +
+      '<tr><td><b>Total</b></td>' + GRUPOS_GASTO.map(function (t) { return '<td class="num"><b>' + plata(tot[t[0]]) + '</b></td>'; }).join('') + '<td class="num"><b>' + plata(tot.total) + '</b></td><td class="num"><b>' + plata(tot.pagado) + '</b></td></tr></tbody></table></div>' +
+      '<p class="ayuda">Cada gasto cuenta en el mes de su documento, con IVA. Toca un monto para ver su detalle. <b>Pagado en el mes</b> es lo que salió de la caja ese mes (igual a los egresos del flujo de caja): difiere del total porque muchas facturas se pagan el mes siguiente y otras siguen pendientes.</p></div>' + admDeudaDueno();
+  }
+  function admDeudaDueno() {
+    var a = S.adm, d = deudaDueno(a.deuda || []), hoy = hoyLocal();
+    var devs = (a.deuda || []).filter(esDevolucion).sort(function (x, y) { return x.fecha < y.fecha ? 1 : -1; }).map(function (m) {
+      return '<div class="dato"><span>' + fechaCorta(m.fecha) + (m.detalle ? ' <span class="mini">· ' + esc(m.detalle) + '</span>' : '') + '</span><span><b>' + plata(m.monto) + '</b> <button class="btn sec mini" data-adm-borrar="' + m.id + '" aria-label="Borrar">×</button></span></div>';
+    }).join('');
+    return '<div class="card" style="margin-top:12px"><h3>Lo que la empresa le debe a Matías</h3>' +
+      '<div class="grid g3" style="margin-top:10px">' + kpi(plata(d.pagado), 'pagado con su tarjeta personal') + kpi(plata(d.devuelto), 'ya devuelto') + kpi(d.saldo > 0 ? '<span class="neg">' + plata(d.saldo) + '</span>' : platas(d.saldo), d.saldo < 0 ? 'devuelto de más' : 'saldo por devolver') + '</div>' +
+      (d.anios.length ? '<div class="scroll" style="max-height:none;margin-top:10px"><table class="tabla" style="min-width:420px"><thead><tr><th>Año</th><th class="num">Pagó Matías</th><th class="num">Devuelto</th></tr></thead><tbody>' +
+        d.anios.map(function (x) { return '<tr><td>' + x.anio + '</td><td class="num">' + (x.pagado ? plata(x.pagado) : '—') + '</td><td class="num">' + (x.devuelto ? plata(x.devuelto) : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
+      '<div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:12px">' +
+      admCampo('Devolución a Matías ($)', admInput('dv', 'monto', (a.dv || {}).monto, 'inputmode="numeric" placeholder="0"')) +
+      admCampo('Fecha', admInput('dv', 'fecha', (a.dv || {}).fecha || hoy, 'type="date"')) +
+      admCampo('Detalle', admInput('dv', 'detalle', (a.dv || {}).detalle, 'placeholder="Transferencia, opcional"')) +
+      '<button class="btn" id="utwi-adm-devolver"' + (S.ocupado ? ' disabled' : '') + '>Registrar devolución</button></div>' +
+      (devs ? '<h3 style="margin-top:14px">Devoluciones registradas</h3>' + devs : '') +
+      '<p class="ayuda">Suma, de todos los años, los gastos marcados «Lo pagó Matías con su tarjeta personal» (teléfono desde 2018, Jumpseller, Manychat, Canva…). Cuando la empresa le transfiera, regístralo aquí: baja el saldo, pero no cuenta como gasto nuevo ni sale otra vez en el flujo de caja.</p></div>';
   }
 
   // Compras y gastos: resumen de los meses por categoría y, del mes elegido, cada factura con lo comprado
@@ -3050,7 +3089,8 @@ cuerpoHtml(personalizar(texto, contacto)) +
     cada('[data-adm-gmes]:not([data-adm-gtab])', function (b) { b.onclick = function () { a.gastoMes = b.getAttribute('data-adm-gmes'); pintar(); }; });
     if ($('utwi-adm-recargar')) $('utwi-adm-recargar').onclick = function () { cargarAdmin().then(function () { aviso('Datos actualizados.'); }); };
     // los campos escriben directo en el estado; solo repinta lo que cambia el formulario (tipo, casillas)
-    ['f', 'v'].forEach(function (g) {
+    ['f', 'v', 'dv'].forEach(function (g) {
+      a[g] = a[g] || {};
       cada('[data-adm-' + g + ']', function (i) {
         var k = i.getAttribute('data-adm-' + g), repinta = i.type === 'checkbox' || k === 'tipo';
         i[repinta || i.tagName === 'SELECT' ? 'onchange' : 'oninput'] = function () {
@@ -3060,11 +3100,17 @@ cuerpoHtml(personalizar(texto, contacto)) +
         };
       });
     });
+    if ($('utwi-adm-devolver')) $('utwi-adm-devolver').onclick = function () {
+      var d = a.dv, monto = soloNumero(d.monto);
+      if (!monto) return aviso('Falta el monto de la devolución.', 'err');
+      admInsertar({ tipo: 'egreso', categoria: CAT_DEVOLUCION, origen: 'manual', contraparte: 'Matías', detalle: (d.detalle || '').trim() || null,
+        monto: monto, fecha: d.fecha || hoy, pagado_en: d.fecha || hoy, medio: 'Transferencia' }, function () { a.dv = {}; });
+    };
     if ($('utwi-adm-guardar')) $('utwi-adm-guardar').onclick = function () {
       var f = a.f, egreso = f.tipo !== 'ingreso';
       admInsertar({ tipo: egreso ? 'egreso' : 'ingreso', categoria: f.categoria || (egreso ? CAT_EGR.filter(function (c) { return grupoGasto(c) === (a.gtab || 'compras'); })[0] : CAT_ING[0]), origen: 'manual',
         contraparte: (f.contraparte || '').trim() || null, documento: (f.documento || '').trim() || null, detalle: (f.detalle || '').trim() || null,
-        monto: soloNumero(f.monto), fecha: f.fecha || hoy, vence: f.vence || null, pagado_en: f.pagada ? (f.pagado_en || hoy) : null },
+        monto: soloNumero(f.monto), fecha: f.fecha || hoy, vence: f.vence || null, pagado_en: f.pagada || f.personal ? (f.pagado_en || f.fecha || hoy) : null, medio: egreso && f.personal ? MEDIO_DUENO : null },
         function () { a.f = { tipo: f.tipo }; });
     };
     if ($('utwi-adm-venta')) $('utwi-adm-venta').onclick = function () {
