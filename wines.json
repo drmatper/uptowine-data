@@ -166,9 +166,9 @@
     "winery": "Alchemy",
     "image": "https://images.jumpseller.com/store/up-to-wine-chile/29562558/Angelina_20Chardonnay.png?1784477254",
     "url": "https://uptowine.cl/alchemy-angelina-chardonnay",
-    "price": 12792,
-    "compare_at": 15990,
-    "available": false,
+    "price": 15990,
+    "compare_at": null,
+    "available": true,
     "anadas": [
       {
         "anada": "2022",
@@ -754,18 +754,18 @@
     "available": true,
     "anadas": [
       {
-        "anada": "2018",
+        "anada": "2019",
         "cepa": "Carménère, Petit Verdot, Petite Sirah",
         "valle": "Colchagua",
-        "grad": "14,5%",
-        "crianza": "30 meses en barricas de primer y segundo uso; fermentación espontánea en bins, embotellado sin filtrar",
+        "grad": "14%",
+        "crianza": "30 meses en barricas de roble francés de primer y segundo uso; fermentación espontánea en bins, embotellado sin filtrar",
         "nota": "Rojo rubí intenso. Notas especiadas del Carménère con pimentón maduro, cassis y regaliz. Estructurado, muy elegante, de taninos robustos y gran volumen. Complejo y de largo final.",
         "premios": "",
         "revista": "https://online.fliphtml5.com/votjo/rmqt/"
       }
     ],
-    "opina": "Ensamblaje de Colchagua con el Carménère como columna vertebral, al que el Petit Verdot y la Petite Sirah suman acidez y taninos firmes. Es de Bla Wines, cuatro amigos que compran la uva a productores seleccionados y acompañan el manejo del campo. Se desgrana a mano, fermenta de forma espontánea en bins, tiene crianza larga en barrica y se embotella sin filtrar. Rojo rubí intenso, con pimentón maduro, cassis y regaliz; estructurado, de taninos robustos, gran volumen y 14,5 % de alcohol. La revista le ve gran proyección de guarda.",
-    "sugiere": "Bife Ancho a la Parrilla, Cordero al Horno con Romero, Entrecot a la Pimienta, Osobuco Braseado al Vino Tinto, Anticuchos a la Parrilla. Sus taninos robustos y su gran volumen piden carnes con grasa y proteína, a la brasa o en cocción larga, que los vuelven sedosos. Servir a 16–18 °C, en la parte baja por sus 14,5 % de alcohol, y decantarlo, porque no está filtrado. La revista lo propone con carnes asadas de cordero, cerdo y vacuno, filete mignon y quesos maduros.",
+    "opina": "Ensamblaje de Colchagua, cosecha 2019, con el Carménère como columna vertebral, al que el Petit Verdot y la Petite Sirah suman acidez y taninos firmes. Es de Bla Wines, cuatro amigos que compran la uva a productores seleccionados y acompañan el manejo del campo. Se desgrana a mano, fermenta de forma espontánea en bins, pasa 30 meses en barrica y se embotella sin filtrar. Rojo rubí intenso, con pimentón maduro, cassis y regaliz; estructurado, de taninos robustos, gran volumen y 14 % de alcohol. La revista le ve gran proyección de guarda.",
+    "sugiere": "Bife Ancho a la Parrilla, Cordero al Horno con Romero, Entrecot a la Pimienta, Osobuco Braseado al Vino Tinto, Anticuchos a la Parrilla. Sus taninos robustos y su gran volumen piden carnes con grasa y proteína, a la brasa o en cocción larga, que los vuelven sedosos. Servir a 16–18 °C y decantarlo, porque no está filtrado. La revista lo propone con carnes asadas de cordero, cerdo y vacuno, filete mignon y quesos maduros.",
     "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/85690782"
   },
   {
@@ -874,6 +874,16 @@
     "available": true,
     "anadas": [
       {
+        "anada": "2023",
+        "cepa": "Carménère",
+        "valle": "Cachapoal",
+        "grad": "14%",
+        "crianza": "",
+        "nota": "",
+        "premios": "",
+        "revista": ""
+      },
+      {
         "anada": "2022",
         "cepa": "100% Carménère",
         "valle": "Cachapoal",
@@ -884,7 +894,7 @@
         "revista": "https://online.fliphtml5.com/votjo/isll/"
       }
     ],
-    "opina": "Carménère 100 % del Valle de Cachapoal, el más intenso de los dos que elabora Bla Wines. Sus 18 meses en roble francés de primer y segundo uso se notan: sobre la mora y la guinda madura aparecen vainilla, clavo, pimienta negra y cacao, con capas de toffee y café suave. Es amplio y envolvente, de textura cremosa, con taninos suaves pero presentes, acidez equilibrada y 14 % de alcohol; termina persistente, con un tostado sutil. Frente al Gran Reserva de la casa, tiene más madera y más vigor.",
+    "opina": "Carménère 100 % del Valle de Cachapoal, el más intenso de los dos que elabora Bla Wines. Sus 18 meses en roble francés de primer y segundo uso se notan: sobre la mora y la guinda madura aparecen vainilla, clavo, pimienta negra y cacao, con capas de toffee y café suave. Es amplio y envolvente, de textura cremosa, con taninos suaves pero presentes, acidez equilibrada y 14 % de alcohol; termina persistente, con un tostado sutil. Frente al Gran Reserva de la casa, tiene más madera y más vigor. La cosecha 2023, la que hoy está a la venta, viene también de Cachapoal y declara el mismo 14 % de alcohol.",
     "sugiere": "Lomo Vetado a la Parrilla, Costillar de Cerdo a la BBQ, Ragú de Cordero con Pappardelle, Fetuccine Alfredo, Empanadas de Pino. Su concentración y sus notas tostadas piden platos de sabor intenso, su textura cremosa va bien con salsas untuosas y sus taninos agradecen la grasa de la carne. Servir a 15–17 °C. La revista lo propone con costillar de cerdo al horno con reducción de vino tinto, lomo vetado a la parrilla, pastas con salsas cremosas o ragú especiado y quesos maduros.",
     "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/78662270"
   },
@@ -2250,6 +2260,30 @@
     ],
     "opina": "Syrah 100 % del valle de Casablanca, de la bodega familiar Casa Romero; la añada vigente es la 2022. Sus 12 meses en barricas de roble francés acompañan una nariz especiada, de nuez moscada, pimienta negra, fruta negra madura y un toque floral. En boca tiene estructura, taninos aterciopelados y la acidez propia del valle, con 14 %. La 2014, de Maipo Costa y con 14,5 %, completó hasta 24 meses en barrica; la 2018 suma Oro en Catad'Or y, como la 2022, 92 puntos de La Cav.",
     "sugiere": "Bife Ancho a la Parrilla, Cordero al Horno con Romero, Costillar de Cerdo a la BBQ, Anticuchos a la Parrilla, Lomo Saltado. Su estructura y sus taninos aterciopelados piden la grasa y la proteína de la carne, y sus notas de pimienta negra y nuez moscada acompañan adobos, brasas y salsas agridulces. Servir a 16–18 °C. La revista lo propone con cortes de carnes rojas, comida asiática agridulce, cordero magallánico y costillar de cerdo picante."
+  },
+  {
+    "name": "Casa Romero Yapai Signature Chardonnay Extra Brut",
+    "winery": "Casa Romero",
+    "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235702547/plantillas/img/casa-romero-yapai-signature-chardonnay.png?1797101305",
+    "url": "https://uptowine.cl/casa-romero-yapai-signature-chardonnay-extra-brut",
+    "price": 15990,
+    "compare_at": null,
+    "available": true,
+    "anadas": [
+      {
+        "anada": "2023",
+        "cepa": "100% Chardonnay",
+        "valle": "Casablanca",
+        "grad": "13%",
+        "crianza": "",
+        "nota": "Dorado claro, con burbuja pequeña y persistente. Aromas suaves a tostado, especias y flores, con piña madura, plátano, bizcocho y levaduras. En boca tiene cuerpo medio, acidez crocante, marcada frescura y un fondo mineral.",
+        "premios": "",
+        "revista": ""
+      }
+    ],
+    "opina": "Un espumante Extra Brut de Viña Casa Romero, hecho solo con Chardonnay de Casablanca, el valle frío junto al mar que da blancos con mucha acidez. Se elabora por método Charmat, que guarda la fruta fresca: piña madura y plátano, junto a notas de bizcocho y levadura, un toque tostado y floral, y un final mineral. Es seco, de burbuja fina y muy fresco, para abrir sin complicarse.",
+    "sugiere": "Ostras al Limón, Ceviche Chileno de Reineta, Machas a la Parmesana, Empanaditas de Queso Fritas, Tablas de Quesos Frescos. Su acidez y su burbuja limpian la sal del mar y la fritura. Servir bien frío, a 6 °C, en copa tulipa: ideal para el brindis de Navidad y Año Nuevo.",
+    "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/85848697"
   },
   {
     "name": "Casalattes Kathu Family Collection Cabernet Sauvignon (2009)",
@@ -4402,7 +4436,7 @@
     "url": "https://uptowine.cl/faraday-espumante-sparkling-extra-brut",
     "price": 18990,
     "compare_at": null,
-    "available": false,
+    "available": true,
     "anadas": [
       {
         "anada": "2019",
@@ -8265,7 +8299,7 @@
     "url": "https://uptowine.cl/muelle-oculto-gran-reserva-syrah",
     "price": 9900,
     "compare_at": null,
-    "available": false,
+    "available": true,
     "anadas": [
       {
         "anada": "2022",
@@ -8289,7 +8323,7 @@
     "url": "https://uptowine.cl/muelle-oculto-lagunillas",
     "price": 11900,
     "compare_at": null,
-    "available": true,
+    "available": false,
     "anadas": [
       {
         "anada": "2022",
@@ -8313,7 +8347,7 @@
     "url": "https://uptowine.cl/santona-cabernet-sauvignon-blend",
     "price": 13900,
     "compare_at": null,
-    "available": false,
+    "available": true,
     "anadas": [
       {
         "anada": "2020",
