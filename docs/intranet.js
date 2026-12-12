@@ -622,7 +622,8 @@ cuerpoHtml(personalizar(texto, contacto)) +
   }
   // La planilla es mensual (adm_club_socios, una lista por mes) y se edita en la intranet.
   // estado: '' sin revisar · al_dia · impago · baja (dio de baja ese mes) · nuevo · pausa
-  var ESTADOS_SOCIO = [['', 'Sin revisar'], ['al_dia', 'Al día'], ['nuevo', 'Nuevo este mes'], ['impago', 'Impago'], ['pausa', 'En pausa'], ['baja', 'Dio de baja este mes']];
+  var ESTADOS_SOCIO = [['', 'Sin revisar'], ['al_dia', 'Al día'], ['nuevo', 'Nuevo este mes'], ['impago', 'Impago'], ['pausa', 'En pausa'], ['baja', 'Dio de baja este mes'], ['renuncia', 'Renunció (último mes)']];
+  // 'renuncia': su último mes en el club; ese mes sigue sumando (pagó y recibió vinos) y «Preparar» no lo copia al siguiente
   var MODOS_PAGO = ['REVENIU', 'PAT', 'TRANSFE', 'MERCADO', 'PAYKU', 'SIN PAGO'];   // PAT = Transdata
   // Suma a las cuotas del mes: tiene importe y no está impago, en pausa ni de baja
   // Cajas del club: botellas por plan y costo de la caja que lleva cada suscripción (precios del dueño, 11-12-2026)
@@ -664,10 +665,14 @@ cuerpoHtml(personalizar(texto, contacto)) +
     (planilla || []).forEach(function (p) {
       if (['pausa', 'baja'].indexOf(p.estado || '') >= 0) return;
       var nombre = String(p.despacho || '').trim() || 'Sin despacho anotado', k = nombre.toLowerCase(), costo = null, tramo = nombre;
-      if (/^arturo/.test(k)) { var emp = /empor/i.test(p.direccion || ''); costo = emp ? 1000 : 4000; tramo = 'Arturo Pérez · ' + (emp ? 'Emporio' : 'a domicilio'); }
+      if (p.costo_despacho != null) {   // costo real del envío de ese socio (detalle de la factura de Blue Express, con IVA)
+        costo = Number(p.costo_despacho); tramo = 'Blue Express · según detalle';
+        r.detalle = r.detalle || []; r.detalle.push({ nombre: p.nombre, comuna: p.comuna, costo: costo, anotado: nombre });
+      } else if (/^arturo/.test(k)) { var emp = /empor/i.test(p.direccion || ''); costo = emp ? 1000 : 4000; tramo = 'Arturo Pérez · ' + (emp ? 'Emporio' : 'a domicilio'); }
       var g = r.empresas[tramo] = r.empresas[tramo] || { empresa: tramo, envios: 0, tarifa: costo, costo: 0 };
       g.envios++; r.envios++;
-      if (/^endelivery/.test(k)) { g.factura = true; return; }
+      if (costo != null && p.costo_despacho != null) g.tarifa = null;   // cada envío con su costo: no hay tarifa única
+      if (p.costo_despacho == null && /^endelivery/.test(k)) { g.factura = true; return; }
       if (costo == null) r.sinTarifa++; else { g.costo += costo; r.total += costo; }
     });
     Object.keys(r.empresas).forEach(function (k) {
@@ -699,7 +704,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // La lista del mes que viene parte de la de este mes: siguen todos menos los que se dieron de baja,
   // con el estado y la nota en blanco (son del mes).
   function copiaMes(planilla, mes) {
-    return (planilla || []).filter(function (p) { return p.estado !== 'baja'; }).map(function (p) {
+    return (planilla || []).filter(function (p) { return p.estado !== 'baja' && p.estado !== 'renuncia'; }).map(function (p) {
       return { mes: mes, nombre: p.nombre, email: p.email || null, celular: p.celular || null, rut: p.rut || null, comuna: p.comuna || null,
         plan: p.plan || null, importe: Number(p.importe) || 0, modo_pago: p.modo_pago || null, despacho: p.despacho || null, cobro_junto: p.cobro_junto || null };
     });
@@ -2756,14 +2761,14 @@ cuerpoHtml(personalizar(texto, contacto)) +
       '<button class="btn sec" id="utwi-cs-preparar"' + (S.ocupado ? ' disabled' : '') + '>Preparar ' + mesLargo(sig) + '</button></div></div>' + alta +
       '<div class="grid g4" style="margin-top:12px">' +
       kpi(rc.al_dia, 'socios que pagan en ' + mesLargo(mes) + ' (de ' + planilla.length + ' en la lista)') + kpi(plata(rc.cuota), 'cuotas del mes') +
-      kpi(cuenta('impago') + ' · ' + cuenta('pausa') + ' · ' + cuenta('baja'), 'impagos · en pausa · bajas del mes') +
+      kpi(cuenta('impago') + ' · ' + cuenta('pausa') + ' · ' + (cuenta('baja') + cuenta('renuncia')), 'impagos · en pausa · bajas del mes') +
       kpi(c.monto + c.alerta + c.falta + val.sobrantes.length, 'diferencias con ' + (cerrado ? 'Reveniu, Mercado Pago y Transdata' : 'Reveniu y Mercado Pago') + ' (' + c.ok + ' validados)') + '</div>' +
       '<div class="grid g2" style="margin-top:12px"><div class="card"><h3>Por plan</h3>' + reparto(rc.planes) + '</div><div class="card"><h3>Por medio de pago</h3>' + reparto(rc.canales) + '</div></div>' +
       admClubVinos(mes) +
       '<div class="card" style="margin-top:12px"><h3>Socios de ' + mesLargo(mes) + ' (' + visibles.length + ')</h3><div class="scroll" style="margin-top:8px;max-height:640px"><table class="tabla" style="min-width:940px"><thead><tr><th>Socio</th><th class="num">Importe</th><th>Medio de pago</th><th>Estado del mes</th><th>Nota</th>' +
       '<th>' + (cerrado ? 'Cobro del mes' : 'Cruce con la pasarela') + '</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
       '<p class="ayuda">Cada mes tiene su propia lista. El importe, el medio de pago, el estado y la nota se cambian aquí mismo y se guardan solos. Suman a las cuotas del mes los socios con importe que no estén impagos, en pausa ni de baja. ' +
-      'Los planes anuales van con el cobro anual dividido en 12. «Preparar» copia esta lista al mes siguiente, sin los que se dieron de baja.' + (cerrado ? ' En un mes cerrado el cruce mira los cobros reales de ese mes en Reveniu, Mercado Pago y Transdata (los PAT, por RUT, mientras esté cargada su cartola); «Ajustar a lo cobrado» pone el importe que se cobró y deja impago a quien no tuvo cobro.' : ' En el mes en curso el cruce mira el estado de hoy de cada suscripción (por correo, celular o RUT).') + ' La transferencia no tiene cruce automático.' + '</p></div>' +
+      'Los planes anuales van con el cobro anual dividido en 12. «Preparar» copia esta lista al mes siguiente, sin los que se dieron de baja ni los que renunciaron. «Renunció (último mes)» marca el último mes de quien se va: ese mes sigue sumando.' + (cerrado ? ' En un mes cerrado el cruce mira los cobros reales de ese mes en Reveniu, Mercado Pago y Transdata (los PAT, por RUT, mientras esté cargada su cartola); «Ajustar a lo cobrado» pone el importe que se cobró y deja impago a quien no tuvo cobro.' : ' En el mes en curso el cruce mira el estado de hoy de cada suscripción (por correo, celular o RUT).') + ' La transferencia no tiene cruce automático.' + '</p></div>' +
       (sobran ? '<div class="card" style="margin-top:12px"><h3>' + (cerrado ? 'Cobros de Reveniu, Mercado Pago o Transdata que la lista del mes no explica' : 'Pagan en Reveniu o Mercado Pago y la lista no lo explica') + ' (' + val.sobrantes.length + ')</h3><div class="scroll" style="margin-top:8px"><table class="tabla" style="min-width:560px"><thead><tr><th>Persona</th><th>Pasarela</th><th>Plan</th><th class="num">Monto</th><th>Último cobro</th></tr></thead><tbody>' + sobran + '</tbody></table></div></div>' : '');
   }
   // Vinos del club de cada mes: costo por botella = neto + IVA 19% + ILA 20,5% (neto × 1,395)
@@ -2795,9 +2800,14 @@ cuerpoHtml(personalizar(texto, contacto)) +
     var dp = despachosClub(admPlanilla(mesClub), endel.length ? endel.reduce(function (t, m) { return t + Number(m.monto); }, 0) : null);
     var despachos = '<div class="card" style="margin-top:12px"><h3>Despachos de ' + mesLargo(mesClub) + ' · ' + plata(dp.total) + (dp.sinTarifa ? ' <span class="mini">(+ ' + dp.sinTarifa + ' envíos sin tarifa)</span>' : '') + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:480px"><thead><tr><th>Empresa</th><th class="num">Envíos</th><th class="num">Tarifa</th><th class="num">Costo</th></tr></thead><tbody>' +
       dp.empresas.map(function (g) {
-        return '<tr><td>' + esc(g.empresa) + '</td><td class="num">' + g.envios + '</td><td class="num dim">' + (g.tarifa == null ? 'sin tarifa' : plata(g.tarifa)) + '</td><td class="num"><b>' + (g.tarifa == null ? '—' : plata(g.costo)) + '</b></td></tr>';
+        var real = /según detalle/.test(g.empresa);
+        return '<tr><td>' + esc(g.empresa) + '</td><td class="num">' + g.envios + '</td><td class="num dim">' + (real ? 'cada envío' : g.tarifa == null ? 'sin tarifa' : plata(g.tarifa)) + '</td><td class="num"><b>' + (real || g.tarifa != null ? plata(g.costo) : '—') + '</b></td></tr>';
       }).join('') + '<tr><td><b>Total</b></td><td class="num"><b>' + dp.envios + '</b></td><td></td><td class="num"><b>' + plata(dp.total) + '</b></td></tr></tbody></table></div>' +
-      '<p class="ayuda">La empresa sale de la columna Despacho de la planilla de cada socio. Arturo Pérez: $1.000 si la dirección dice «emporio» y $4.000 el resto. Endelivery: su factura del mes completa (es solo del club), y la tarifa es esa factura dividida por sus envíos; si el mes no tiene factura queda sin tarifa. Sur Llaima y Blue Express quedan sin tarifa hasta definirla.</p></div>';
+      (dp.detalle ? '<details style="margin-top:8px"><summary class="mini" style="cursor:pointer">Envíos de Blue Express de cada socio (' + dp.detalle.length + ')</summary><table class="tabla" style="margin-top:6px;min-width:420px"><tbody>' +
+        dp.detalle.slice().sort(function (x, y) { return y.costo - x.costo; }).map(function (d) {
+          return '<tr><td>' + esc(d.nombre || '') + '<div class="mini">' + esc([d.comuna, /blue/i.test(d.anotado) ? '' : 'en la planilla dice ' + d.anotado].filter(Boolean).join(' · ')) + '</div></td><td class="num"><b>' + plata(d.costo) + '</b></td></tr>';
+        }).join('') + '</tbody></table></details>' : '') +
+      '<p class="ayuda">Blue Express: lo que costó el envío de cada socio según el detalle que Blue manda con su factura (neto + IVA). La empresa del resto sale de la columna Despacho de la planilla de cada socio. Arturo Pérez: $1.000 si la dirección dice «emporio» y $4.000 el resto. Endelivery: su factura del mes completa (es solo del club), y la tarifa es esa factura dividida por sus envíos; si el mes no tiene factura queda sin tarifa. Sur Llaima queda sin tarifa hasta definirla; un socio de Blue sin envío en el detalle también.</p></div>';
     var pl = planesDelMes(lista);
     var porPlan = !pl.length ? '' : '<div class="card" style="margin-top:12px"><h3>Qué recibió cada plan · ' + mesLargo(mes) + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:720px"><thead><tr><th>Plan</th><th>Vinos que recibió</th><th class="num">Vinos (con IVA + ILA)</th><th class="num">Caja</th><th class="num">Costo por suscripción</th></tr></thead><tbody>' +
       pl.map(function (g) {
