@@ -694,6 +694,24 @@ cuerpoHtml(personalizar(texto, contacto)) +
     return Object.keys(r).map(function (k) { var g = r[k], b = BOTELLAS_PLAN[orden[llave(k)]]; g.caja = b ? CAJA[b] : 0; return g; })
       .sort(function (x, y) { return llave(x.plan) - llave(y.plan); });
   }
+  // Resultado de cada socio en el mes (12-12): lo que pagó menos sus vinos (una botella de cada vino de su plan),
+  // su caja, su envío y el armado si corresponde. Los costos que faltan (vino sin costo, envío sin tarifa) se marcan.
+  function resultadoSocios(planilla, vinos, facturaEndelivery) {
+    var norm = function (x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); };
+    var planes = {}; planesDelMes(vinos).forEach(function (g) { planes[norm(g.plan)] = g; });
+    var dp = despachosClub(planilla, facturaEndelivery), t = { pagado: 0, vinos: 0, caja: 0, envio: 0, armado: 0, costo: 0, resultado: 0, faltan: 0 };
+    var filas = dp.porSocio.map(function (f) {
+      var p = f.socio, k = norm(p.plan), b = BOTELLAS_PLAN[k], g = planes[k];
+      var x = { nombre: p.nombre, plan: p.plan, despacho: p.despacho, pagado: pagaSocio(p) ? Number(p.importe) : 0, estado: p.estado || '',
+        vinos: g ? g.costo : null, caja: b ? CAJA[b] : null, envio: f.envio, armado: f.armado };
+      x.falta = [g ? (g.sinCosto ? 'vinos sin costo' : '') : 'plan sin vinos', b ? '' : 'plan sin caja', x.envio == null ? 'envío sin tarifa' : ''].filter(Boolean);
+      x.costo = (x.vinos || 0) + (x.caja || 0) + (x.envio || 0) + x.armado; x.resultado = x.pagado - x.costo;
+      ['pagado', 'vinos', 'caja', 'envio', 'armado', 'costo', 'resultado'].forEach(function (c) { t[c] += x[c] || 0; });
+      if (x.falta.length) t.faltan++;
+      return x;
+    });
+    return { filas: filas.sort(function (a, b) { return a.resultado - b.resultado; }), total: t };
+  }
   function cajasClub(planilla) {   // todos los de la lista del mes que reciben vinos (no de baja ni en pausa)
     var r = { planes: {}, socios: 0, botellas: 0, total: 0, sinPlan: [] };
     (planilla || []).forEach(function (p) {
@@ -710,7 +728,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // Arturo Pérez $1.000 si la dirección dice «emporio» y $4.000 el resto. Endelivery es solo del club: su factura
   // del mes completa, repartida entre sus envíos (facturaEndelivery = null si no hay factura). Las demás, sin tarifa.
   function despachosClub(planilla, facturaEndelivery) {
-    var r = { empresas: {}, envios: 0, total: 0, sinTarifa: 0, armado: 0, armadoN: 0 };
+    var r = { empresas: {}, envios: 0, total: 0, sinTarifa: 0, armado: 0, armadoN: 0, porSocio: [] };
     (planilla || []).forEach(function (p) {
       if (['pausa', 'baja'].indexOf(p.estado || '') >= 0) return;
       var nombre = String(p.despacho || '').trim() || 'Sin despacho anotado', k = nombre.toLowerCase(), costo = null, tramo = nombre;
@@ -724,6 +742,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
       } else if (/^arturo/.test(k)) { var emp = /empor/i.test(p.direccion || ''); costo = emp ? 1000 : 4000; tramo = 'Arturo Pérez · ' + (emp ? 'Emporio' : 'a domicilio'); }
       var g = r.empresas[tramo] = r.empresas[tramo] || { empresa: tramo, envios: 0, tarifa: costo, costo: 0 };
       g.envios++; r.envios++;
+      var fila = { socio: p, envio: costo, armado: Number(p.costo_armado) || 0, grupo: g }; r.porSocio.push(fila);
       if (costo != null && p.costo_despacho != null) g.tarifa = null;   // cada envío con su costo: no hay tarifa única
       if (p.costo_despacho == null && /^endelivery/.test(k)) { g.factura = true; return; }
       if (costo == null) r.sinTarifa++; else { g.costo += costo; r.total += costo; }
@@ -733,6 +752,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
       if (facturaEndelivery == null) { r.sinTarifa += g.envios; return; }
       g.costo = facturaEndelivery; g.tarifa = Math.round(facturaEndelivery / g.envios); r.total += facturaEndelivery;
     });
+    r.porSocio.forEach(function (f) { if (f.envio == null && f.grupo.factura && facturaEndelivery != null) f.envio = f.grupo.tarifa; delete f.grupo; });
     r.empresas = Object.keys(r.empresas).map(function (k) { return r.empresas[k]; }).sort(function (x, y) { return y.envios - x.envios; });
     return r;
   }
@@ -906,7 +926,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // ==/ADM==
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -2904,6 +2924,19 @@ cuerpoHtml(personalizar(texto, contacto)) +
           return '<tr><td>' + esc(d.nombre || '') + '<div class="mini">' + esc([d.comuna, /blue/i.test(d.anotado) ? '' : 'en la planilla dice ' + d.anotado].filter(Boolean).join(' · ')) + '</div></td><td class="num"><b>' + plata(d.costo) + '</b></td></tr>';
         }).join('') + '</tbody></table></details>' : '') +
       '<p class="ayuda">Blue Express: lo que costó el envío de cada socio según el detalle que Blue manda con su factura (neto + IVA). La empresa del resto sale de la columna Despacho de la planilla de cada socio. Arturo Pérez: $1.000 si la dirección dice «emporio» y $4.000 el resto. Endelivery: su factura del mes completa (es solo del club), y la tarifa es esa factura dividida por sus envíos; si el mes no tiene factura queda sin tarifa. Santiago: hasta abril lo despachó Sur Llaima (planilla de Daniel Zepeda: $3.000 en general, $3.500 San Miguel, $4.000 La Cisterna) y desde mayo Lalogística de Eduardo ($3.500); los dos cobran $500 de armado por cada caja que despacha otra empresa, y el costo fijo mensual de bodega y operación ($230.000) va en Gastos operacionales. Sin planilla de Sur Llaima, sus envíos quedan sin tarifa; un socio de Blue sin envío en el detalle también.</p></div>';
+    var rs = resultadoSocios(admPlanilla(mesClub), vinos.filter(function (v) { return clave(v) === mesClub; }), endel.length ? endel.reduce(function (t, m) { return t + Number(m.monto); }, 0) : null), T = rs.total;
+    var porSocio = !rs.filas.length ? '' : '<div class="card" style="margin-top:12px"><h3>Resultado por socio · ' + mesLargo(mesClub) + '</h3>' +
+      '<div class="grid g4" style="margin-top:10px">' + kpi(plata(T.pagado), 'pagaron los socios') + kpi(plata(T.costo), 'costo total (vinos, cajas, envíos y armado)') +
+      kpi(platas(T.resultado), 'resultado del mes') + kpi(T.pagado ? Math.round(T.resultado / T.pagado * 100) + '%' : '—', 'margen') + '</div>' +
+      '<div class="scroll" style="max-height:520px;margin-top:10px"><table class="tabla" style="min-width:980px"><thead><tr><th>Socio</th><th>Plan</th><th class="num">Pagó</th><th class="num">Vinos</th><th class="num">Caja</th><th class="num">Envío</th><th class="num">Armado</th><th class="num">Costo</th><th class="num">Resultado</th></tr></thead><tbody>' +
+      rs.filas.map(function (x) {
+        var c = function (v) { return '<td class="num">' + (v == null ? '<span class="mini">—</span>' : plata(v)) + '</td>'; };
+        return '<tr><td><b>' + esc(x.nombre || '') + '</b><div class="mini">' + esc([x.despacho, x.estado && x.estado !== 'al_dia' ? x.estado : '', x.falta.join(', ')].filter(Boolean).join(' · ')) + '</div></td><td>' + esc(x.plan || '—') + '</td>' +
+          c(x.pagado) + c(x.vinos) + c(x.caja) + c(x.envio) + c(x.armado || 0) + c(x.costo) + '<td class="num"><b>' + platas(x.resultado) + '</b></td></tr>';
+      }).join('') +
+      '<tr><td colspan="2"><b>Total (' + rs.filas.length + ' socios)</b></td><td class="num"><b>' + plata(T.pagado) + '</b></td><td class="num">' + plata(T.vinos) + '</td><td class="num">' + plata(T.caja) + '</td><td class="num">' + plata(T.envio) + '</td><td class="num">' + plata(T.armado) + '</td><td class="num"><b>' + plata(T.costo) + '</b></td><td class="num"><b>' + platas(T.resultado) + '</b></td></tr></tbody></table></div>' +
+      '<p class="ayuda">Pagó: el importe de la planilla del mes (0 si quedó impago). Vinos: una botella de cada vino que recibió su plan, a costo final. Caja: según las botellas del plan. Envío: el de esa persona (Blue según el detalle de la factura, Santiago según la planilla de logística, Arturo Pérez $4.000 o $1.000 al Emporio, Endelivery su factura del mes repartida). Armado: $500 si su caja la despacha otra empresa. Ordenado del peor al mejor resultado.' +
+      (T.faltan ? ' <b>' + T.faltan + ' socios tienen algún costo pendiente</b> (se indica bajo el nombre): su resultado se verá mejor de lo real hasta completarlo.' : '') + ' No incluye la bodega ni los otros gastos fijos.</p></div>';
     var pl = planesDelMes(lista);
     var porPlan = !pl.length ? '' : '<div class="card" style="margin-top:12px"><h3>Qué recibió cada plan · ' + mesLargo(mes) + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:720px"><thead><tr><th>Plan</th><th>Vinos que recibió</th><th class="num">Vinos (costo final)</th><th class="num">Caja</th><th class="num">Costo por suscripción</th></tr></thead><tbody>' +
       pl.map(function (g) {
@@ -2911,7 +2944,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
           '<td class="num">' + plata(g.costo) + (g.sinCosto ? '<div class="mini">faltan ' + g.sinCosto + '</div>' : '') + '</td><td class="num">' + plata(g.caja) + '</td><td class="num"><b>' + plata(g.costo + g.caja) + '</b></td></tr>';
       }).join('') + '</tbody></table></div>' +
       '<p class="ayuda">Sale del cuadro «Distribución mensual» de la pestaña del mes: el número entre paréntesis es el total de botellas de ese vino que se mandaron a ese plan. Costo por suscripción = una botella de cada vino del plan + su caja (sin despacho).</p></div>';
-    return cajas + despachos + porPlan + '<div class="card" style="margin-top:12px"><div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap"><h3 style="margin:0">Vinos del club</h3>' +
+    return porSocio + cajas + despachos + porPlan + '<div class="card" style="margin-top:12px"><div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap"><h3 style="margin:0">Vinos del club</h3>' +
       '<select id="utwi-cv-mes" style="width:auto;margin-left:auto" aria-label="Mes de los vinos">' + meses.map(function (m) { return '<option value="' + m + '"' + (m === mes ? ' selected' : '') + '>' + mesLargo(m) + '</option>'; }).join('') + '</select></div>' +
       '<div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:840px"><thead><tr><th>Viña y vino</th><th>Línea</th><th class="num">Enviadas</th><th class="num">Compradas</th><th class="num">Precio de compra</th><th class="num">Costo final</th><th>De dónde sale el costo</th></tr></thead><tbody>' + filas +
       '<tr><td colspan="5"><b>Costo de las botellas enviadas en el mes</b>' + (falta ? ' <span class="mini">(faltan ' + falta + ' costos)</span>' : '') + '</td><td class="num"><b>' + plata(tot) + '</b></td><td></td></tr></tbody></table></div>' +
