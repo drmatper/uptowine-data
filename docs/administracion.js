@@ -712,6 +712,22 @@ cuerpoHtml(personalizar(texto, contacto)) +
     });
     return { filas: filas.sort(function (a, b) { return a.resultado - b.resultado; }), total: t };
   }
+  // Precios de compra (13-12): las líneas de las facturas de vino agrupadas por vino de la planilla «Pedidos 2026»;
+  // lo que no está en la planilla se agrupa por proveedor + descripción de la factura. Más nueva primero.
+  function preciosPorVino(lineas) {
+    var g = {};
+    lineas.forEach(function (l) {
+      var k = l.vino ? 'v|' + l.vino : 'f|' + (l.proveedor || '') + '|' + String(l.descripcion || '').toUpperCase().replace(/\s+/g, ' ').trim();
+      var x = g[k] = g[k] || { nombre: l.vino || l.descripcion, vina: l.vino ? l.vina : l.proveedor, enPlanilla: !!l.vino, compras: [], botellas: 0 };
+      x.compras.push(l); x.botellas += Number(l.cantidad) || 0;
+    });
+    return Object.keys(g).map(function (k) {
+      var x = g[k], netos = x.compras.map(function (l) { return Number(l.neto_u); });
+      x.compras.sort(function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0; });
+      x.ultima = x.compras[0]; if (!x.enPlanilla) x.nombre = x.ultima.descripcion; x.min = Math.min.apply(null, netos); x.max = Math.max.apply(null, netos);
+      return x;
+    }).sort(function (a, b) { return a.enPlanilla !== b.enPlanilla ? (a.enPlanilla ? -1 : 1) : String(a.nombre).localeCompare(String(b.nombre), 'es'); });
+  }
   function cajasClub(planilla) {   // todos los de la lista del mes que reciben vinos (no de baja ni en pausa)
     var r = { planes: {}, socios: 0, botellas: 0, total: 0, sinPlan: [] };
     (planilla || []).forEach(function (p) {
@@ -926,7 +942,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // ==/ADM==
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, preciosPorVino: preciosPorVino, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -2624,7 +2640,9 @@ cuerpoHtml(personalizar(texto, contacto)) +
       leerTodo(function () { return sb.from('adm_club_vinos').select('*').order('anio').order('mes').order('orden'); }).catch(function () { return []; }),
       // lo pagado con la tarjeta de Matías y sus devoluciones, de todos los años (el teléfono viene desde 2018)
       leerTodo(function () { return sb.from('adm_movimientos').select('id,tipo,categoria,medio,monto,fecha,pagado_en,detalle').or('medio.eq."' + MEDIO_DUENO + '",categoria.eq."' + CAT_DEVOLUCION + '"').order('id'); }).catch(function () { return []; }),
+      leerTodo(function () { return sb.from('adm_precios_compra').select('*').order('id'); }).catch(function () { return []; }),
     ]).then(function (r) {
+      S.adm.precios = r[9];
       S.adm.deuda = r[8];
       S.adm.vinos = r[7];   // los 6 vinos de cada mes (planilla «Club de Amigos», pestaña VIÑAS CLUB) con su costo
       S.adm.club = r[4];   // la planilla mensual de socios: todos los meses
@@ -2669,9 +2687,9 @@ cuerpoHtml(personalizar(texto, contacto)) +
         return '<button class="chip' + (gt === t[0] ? ' on' : '') + '" data-adm-gtab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div>' : '') +
       (!a.listo ? '<p class="dim">Cargando…</p>'
-        : a.tab === 'gastos' ? (gt === 'resumen' ? admGastosResumen() : admGastos(gt) + admCuentas(hoy, gt)) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : admResumen(hoy) + admBalance(hoy) + admFlujo(hoy));
+        : a.tab === 'gastos' ? (gt === 'resumen' ? admGastosResumen() : admGastos(gt) + admCuentas(hoy, gt)) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : a.tab === 'precios' ? admPrecios() : admResumen(hoy) + admBalance(hoy) + admFlujo(hoy));
   }
-  var ADM_MENU = [['resumen', 'Resumen'], ['gastos', 'Gastos mensuales'], ['club', 'Club de amigos'], ['emporio', 'Emporio'], ['ventas', 'Ventas']];
+  var ADM_MENU = [['resumen', 'Resumen'], ['gastos', 'Gastos mensuales'], ['club', 'Club de amigos'], ['emporio', 'Emporio'], ['precios', 'Precios de compra'], ['ventas', 'Ventas']];
 
   function admResumen(hoy) {
     var a = S.adm, mes = hoy.slice(0, 7);
@@ -3123,6 +3141,33 @@ cuerpoHtml(personalizar(texto, contacto)) +
       'Los datos salen de la planilla «Emporio 2026» (columnas COSTOS y VENTAS de cada mes); un vino sin costo anotado en la planilla suma $0 al costo. <b>Sueldos e imposiciones del Emporio</b> es la parte del sueldo y de las imposiciones que paga el Emporio: no es gasto de Up to Wine y no entra a su flujo de caja.</p></div>';
   }
 
+  function admPrecios() {
+    var gs = preciosPorVino(S.adm.precios || []);
+    if (!gs.length) return '<div class="card"><p class="dim">Todavía no hay precios cargados.</p></div>';
+    var docs = {}; (S.adm.precios || []).forEach(function (l) { docs[l.documento] = l.fecha; });
+    var ult = Object.keys(docs).map(function (k) { return docs[k]; }).sort().pop();
+    var fila = function (x, n) {
+      var u = x.ultima, rango = x.min === x.max ? '' : '<div class="mini">entre ' + plata(x.min) + ' y ' + plata(x.max) + '</div>';
+      var hist = x.compras.map(function (l) {
+        return '<tr><td style="white-space:nowrap">' + fechaCorta(l.fecha) + '</td><td>' + esc(l.proveedor || '') + '<div class="mini">Factura ' + esc(l.folio || '') + '</div></td><td>' + esc(l.descripcion || '') + '</td>' +
+          '<td class="num">' + (Number(l.cantidad) || '') + '</td><td class="num">' + plata(Number(l.neto_u)) + (Number(l.dcto) ? '<div class="mini">−' + Number(l.dcto) + '%</div>' : '') + '</td>' +
+          '<td class="num">' + plata(Number(l.bruto_u)) + (Number(l.ila) ? '' : '<div class="mini">sin ILA</div>') + '</td></tr>';
+      }).join('');
+      var q = esc((x.nombre + ' ' + (x.vina || '') + ' ' + x.compras.map(function (l) { return l.descripcion + ' ' + l.proveedor; }).join(' ')).toLowerCase());
+      return '<tr data-precio="' + q + '"><td><button data-precio-ver="' + n + '" aria-expanded="false" style="all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px"><b>' + esc(x.nombre) + '</b></button> <span class="mini">' + esc(x.vina || '') + (x.enPlanilla ? '' : ' · no está en la planilla') + '</span></td>' +
+        '<td style="white-space:nowrap">' + fechaCorta(u.fecha) + '</td><td class="num"><b>' + plata(Number(u.neto_u)) + '</b>' + rango + '</td><td class="num"><b>' + plata(Number(u.bruto_u)) + '</b></td><td class="num">' + x.compras.length + '</td><td class="num">' + x.botellas + '</td></tr>' +
+        '<tr data-precio="' + q + '" data-precio-hist="' + n + '" hidden><td colspan="6" style="background:var(--suave,#faf7f5)"><table class="tabla"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Como dice la factura</th><th class="num">Botellas</th><th class="num">Neto</th><th class="num">Bruto</th></tr></thead><tbody>' + hist + '</tbody></table></td></tr>';
+    };
+    var enPl = gs.filter(function (x) { return x.enPlanilla; });
+    return '<div class="grid g4">' + kpi(enPl.length, 'vinos de la planilla con precio de compra') + kpi(gs.length - enPl.length, 'otros productos comprados (fuera de la planilla)') +
+      kpi(Object.keys(docs).length, 'facturas leídas') + kpi(fechaCorta(ult), 'última factura') + '</div>' +
+      '<div class="card" style="margin-top:12px"><input id="utwi-precios-busca" placeholder="Buscar vino, viña o proveedor…" aria-label="Buscar vino, viña o proveedor" style="max-width:420px">' +
+      '<div class="scroll" style="max-height:none;margin-top:10px"><table class="tabla" style="min-width:860px"><thead><tr><th>Vino (toca para ver cada compra)</th><th>Última compra</th><th class="num">Neto por botella</th><th class="num">Bruto (+ ILA + IVA)</th><th class="num">Compras</th><th class="num">Botellas</th></tr></thead><tbody>' +
+      gs.map(fila).join('') + '</tbody></table></div>' +
+      '<p class="ayuda">Sale de las facturas de compra recibidas en el SII. <b>Neto</b>: el valor de la línea dividido por las botellas, ya con el descuento de la línea y el de la factura. <b>Bruto</b>: neto + IVA 19% + el ILA que trae la línea (20,5% en los vinos), o sea neto × 1,395; si la factura no cobró ILA dice «sin ILA» y el bruto es neto × 1,19. ' +
+      'Primero van los vinos de la planilla «Pedidos 2026»; después lo que se compró y ya no está en la planilla, con el nombre como viene en la factura.</p></div>';
+  }
+
   function admInsertar(fila, despues) {
     if (!(fila.monto > 0)) return aviso('Falta el monto.', 'err');
     S.ocupado = true; pintar();
@@ -3147,6 +3192,16 @@ cuerpoHtml(personalizar(texto, contacto)) +
     cada('[data-adm-form]', function (d) { d.ontoggle = function () { a.fAbierto = d.open; }; });
     cada('[data-adm-gtab]', function (b) { b.onclick = function () { a.gtab = b.getAttribute('data-adm-gtab'); a.f = { tipo: 'egreso' }; a.gastoMes = b.getAttribute('data-adm-gmes'); pintar(); }; });
     cada('[data-adm-gmes]:not([data-adm-gtab])', function (b) { b.onclick = function () { a.gastoMes = b.getAttribute('data-adm-gmes'); pintar(); }; });
+    if ($('utwi-precios-busca')) $('utwi-precios-busca').oninput = function () {
+      var q = this.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      cada('[data-precio]', function (tr) { tr.style.display = !q || tr.getAttribute('data-precio').normalize('NFD').replace(/[\u0300-\u036f]/g, '').indexOf(q) >= 0 ? '' : 'none'; });
+    };
+    cada('[data-precio-ver]', function (b) {
+      b.onclick = function () {
+        var h = document.querySelector('[data-precio-hist="' + b.getAttribute('data-precio-ver') + '"]');
+        h.hidden = !h.hidden; b.setAttribute('aria-expanded', String(!h.hidden));
+      };
+    });
     if ($('utwi-adm-recargar')) $('utwi-adm-recargar').onclick = function () { cargarAdmin().then(function () { aviso('Datos actualizados.'); }); };
     // los campos escriben directo en el estado; solo repinta lo que cambia el formulario (tipo, casillas)
     ['f', 'v', 'dv'].forEach(function (g) {
