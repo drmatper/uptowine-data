@@ -3200,7 +3200,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     var fila = function (x) {
       var precio = x.precio == null ? '<span class="pill warn">sin precio</span>'
         : plata(x.precio) + (!x.enWeb ? '<div class="mini">de la planilla</div>' : x.precioPlanilla && x.precioPlanilla !== x.precio ? '<div class="mini">planilla ' + plata(x.precioPlanilla) + '</div>' : '');
-      var nota = x.fuente ? '<div class="mini">' + esc(x.fuente) + (x.costoNeto != null && x.costoNeto !== x.costo ? ' · neto ' + plata(x.costoNeto) : '') + '</div>' : '';
+      var nota = x.fuente ? '<div class="mini" style="white-space:normal;max-width:150px;margin-left:auto">' + esc(x.fuente) + (x.costoNeto != null && x.costoNeto !== x.costo ? ' · neto ' + plata(x.costoNeto) : '') + '</div>' : '';
       var hay = x.existencia > 0;
       return '<tr data-stock="' + esc((x.vino + ' ' + (x.vina || '')).toLowerCase()) + '"><td><b>' + esc(x.vino) + '</b> <span class="mini">' + esc([x.vina, x.anada].filter(Boolean).join(' · ')) + '</span></td>' +
         '<td class="num">' + (hay ? x.existencia : '<span class="neg">' + x.existencia + '</span>') + '</td>' +
