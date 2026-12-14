@@ -3211,7 +3211,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
     var tabla = function (tipo, titulo, unidad) {
       var g = s[tipo], fs = s.filas.filter(function (x) { return x.tipo === tipo; });
       if (!fs.length) return '';
-      return '<div class="card" style="margin-top:12px"><h3>' + titulo + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:880px"><thead><tr><th>' + (tipo === 'vino' ? 'Vino' : 'Producto') + '</th><th class="num">Existencia</th>' +
+      return '<div class="card" style="margin-top:12px"><h3>' + titulo + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:880px"><thead><tr><th style="width:34%">' + (tipo === 'vino' ? 'Vino' : 'Producto') + '</th><th class="num" style="width:9%">Existencia</th>' +
         '<th class="num">Costo por unidad</th><th class="num">Costo total</th><th class="num">Precio de venta</th><th class="num">Venta potencial</th><th class="num">Margen</th></tr></thead><tbody>' + fs.map(fila).join('') +
         '<tr style="font-weight:700"><td>Total ' + titulo.toLowerCase() + '</td><td class="num">' + g.unidades + ' ' + unidad + '</td><td class="num"></td><td class="num">' + plata(g.costo) + '</td><td class="num"></td><td class="num">' + plata(g.venta) + '</td><td class="num">' + platas(g.margen) + '</td></tr>' +
         '</tbody></table></div>' + (g.sinCosto ? '<p class="ayuda"><span class="pill warn">Faltan costos</span> ' + g.sinCosto + ' producto' + (g.sinCosto > 1 ? 's' : '') + ' (' + g.sinCostoU + ' ' + unidad + ') no tienen costo: el costo total y el margen de arriba no los incluyen. Anótalo en su casilla y se guarda solo.</p>' : '') + '</div>';
