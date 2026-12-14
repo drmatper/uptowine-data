@@ -28,7 +28,7 @@
   // ya no trae Administración, aquí se cambia por administracion.js (el archivo completo)
   if (SOLO_ADM && typeof cargarAdmin === 'undefined') {
     var adm = document.createElement('script');
-    adm.src = (AQUI && AQUI.src ? AQUI.src : 'https://app.uptowine.cl/intranet.js').replace(/intranet\.js(\?.*)?$/, 'administracion.js?v=1797215643');   // deploy-intranet.sh pone la hora de publicación: el navegador no se queda con una versión vieja
+    adm.src = (AQUI && AQUI.src ? AQUI.src : 'https://app.uptowine.cl/intranet.js').replace(/intranet\.js(\?.*)?$/, 'administracion.js?v=1797292289');   // deploy-intranet.sh pone la hora de publicación: el navegador no se queda con una versión vieja
     (AQUI && AQUI.parentNode ? AQUI.parentNode : document.body).appendChild(adm);   // junto al original: ahí se monta la vista
     return;
   }
@@ -525,7 +525,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   function fechaCorta(f) { return f ? f.slice(8, 10) + '-' + f.slice(5, 7) + '-' + f.slice(0, 4) : '—'; }
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, preciosPorVino: preciosPorVino, stockValorizado: stockValorizado, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, preciosPorVino: preciosPorVino, stockValorizado: stockValorizado, stockCopia: stockCopia, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,

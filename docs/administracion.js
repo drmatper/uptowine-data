@@ -752,6 +752,33 @@ cuerpoHtml(personalizar(texto, contacto)) +
     });
     return r;
   }
+  // Copia nueva del stock (botón «Copiar stock de la planilla»): las filas que devuelve la planilla → filas de adm_stock.
+  // De la copia anterior se heredan, por vino y añada, el tipo, la viña, la ficha de la web y el costo anotado a mano.
+  // El costo de factura se vuelve a buscar (la última compra); el precio web se relee de la tienda (webs = {ficha: precio}).
+  function stockCopia(filasPlanilla, anterior, precios, webs, hoy) {
+    var num = function (v) { var t = String(v == null ? '' : v).replace(/[^0-9-]/g, ''); return t === '' || t === '-' ? null : Number(t); };
+    var llave = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function (w) {
+      return w.length > 1 && !/^\d+$/.test(w) && ['de', 'del', 'la', 'el', 'los', 'las', 'en', 'wines', 'vina', 'blend'].indexOf(w) < 0; }).sort().join(' '); };
+    var prev = {}, prevVino = {};
+    (anterior || []).forEach(function (f) { prev[f.vino + '|' + (f.anada || '')] = f; (prevVino[f.vino] = prevVino[f.vino] || []).push(f); });
+    var porWeb = {}; Object.keys(webs || {}).forEach(function (n) { var k = llave(n); if (!(k in porWeb)) porWeb[k] = n; });
+    var ultima = {};   // última compra de cada vino de la planilla
+    (precios || []).forEach(function (l) { if (l.vino && (!ultima[l.vino] || l.fecha > ultima[l.vino].fecha)) ultima[l.vino] = l; });
+    return (filasPlanilla || []).map(function (p) {
+      var n = num(p.existencia), nombre = String(p.nombre || '').trim(), anada = String(p.anada || '').trim() || null;
+      if (!nombre || !n) return null;
+      var a = prev[nombre + '|' + (anada || '')] || ((prevVino[nombre] || []).length === 1 ? prevVino[nombre][0] : null);
+      // ponytail: la planilla no dice cuál fila es accesorio; si el producto es nuevo se reconoce por el nombre. Si un día falla, que la planilla mande el tipo.
+      var tipo = a ? a.tipo : /descorchador|aireador|tap[oó]n|^copas?\b|cortagotas|dispensador|^cajas?\b|^bolsas?\b|separador/i.test(nombre) ? 'accesorio' : 'vino';
+      var web = a && a.web ? a.web : tipo === 'vino' ? porWeb[llave(nombre)] || null : null;
+      var f = ultima[nombre + ' (' + anada + ')'] || ultima[nombre], manual = a && a.costo_bruto != null && !/^Factura /.test(a.costo_fuente || '');
+      var costo = manual || (!f && a && a.costo_bruto != null) ? { neto: a.costo_neto, bruto: a.costo_bruto, fuente: a.costo_fuente }
+        : f ? { neto: Math.round(f.neto_u), bruto: Math.round(f.bruto_u), fuente: 'Factura ' + f.folio + ' del ' + fechaCorta(f.fecha) } : { neto: null, bruto: null, fuente: null };
+      return { fecha: hoy, fila: Number(p.fila) || null, tipo: tipo, vino: nombre, vina: a ? a.vina : tipo === 'accesorio' ? 'Accesorios' : null, anada: anada, existencia: n,
+        precio_planilla: num(p.precio) || null, precio_web: webs && web && webs[web] > 0 ? webs[web] : a ? a.precio_web : null, web: web,
+        costo_neto: costo.neto, costo_bruto: costo.bruto, costo_fuente: costo.fuente };
+    }).filter(Boolean);
+  }
   function cajasClub(planilla) {   // todos los de la lista del mes que reciben vinos (no de baja ni en pausa)
     var r = { planes: {}, socios: 0, botellas: 0, total: 0, sinPlan: [] };
     (planilla || []).forEach(function (p) {
@@ -966,7 +993,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // ==/ADM==
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, preciosPorVino: preciosPorVino, stockValorizado: stockValorizado, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, preciosPorVino: preciosPorVino, stockValorizado: stockValorizado, stockCopia: stockCopia, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -3196,7 +3223,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
 
   function admStock() {
     var s = stockValorizado(S.adm.stock || []), t = s.total;
-    if (!s.filas.length) return '<div class="card"><p class="dim">Todavía no hay una copia del stock.</p></div>';
+    if (!s.filas.length) return '<div class="card"><p class="dim">Todavía no hay una copia del stock.</p><button class="btn" id="utwi-stock-copiar"' + (S.ocupado ? ' disabled' : '') + '>Copiar stock de la planilla</button></div>';
     var fila = function (x) {
       var precio = x.precio == null ? '<span class="pill warn">sin precio</span>'
         : plata(x.precio) + (!x.enWeb ? '<div class="mini">de la planilla</div>' : x.precioPlanilla && x.precioPlanilla !== x.precio ? '<div class="mini">planilla ' + plata(x.precioPlanilla) + '</div>' : '');
@@ -3219,8 +3246,9 @@ cuerpoHtml(personalizar(texto, contacto)) +
     return '<div class="grid g4">' + kpi(s.vino.unidades, 'botellas de vino en stock' + (s.accesorio.unidades ? ' · ' + s.accesorio.unidades + ' accesorios' : '')) +
       kpi(plata(t.costo), 'costo del stock, con impuestos' + (t.sinCosto ? ' · faltan ' + t.sinCosto + ' productos' : '')) +
       kpi(plata(t.venta), 'venta potencial a precio de lista') + kpi(platas(t.margen), 'margen de lo que ya tiene costo') + '</div>' +
-      '<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">Copia de la Existencia de la planilla «Pedidos 2026» tomada el <b>' + fechaCorta(s.fecha) + '</b>. No se actualiza sola.</p>' +
-      '<input id="utwi-stock-busca" placeholder="Buscar vino o viña…" aria-label="Buscar vino o viña" style="max-width:420px"></div>' +
+      '<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">Copia de la Existencia de la planilla «Pedidos 2026» tomada el <b>' + fechaCorta(s.fecha) + '</b>. No se actualiza sola: el botón trae la existencia de este momento y conserva los costos que anotaste.</p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="utwi-stock-copiar"' + (S.ocupado ? ' disabled' : '') + '>Copiar stock de la planilla</button>' +
+      '<input id="utwi-stock-busca" placeholder="Buscar vino o viña…" aria-label="Buscar vino o viña" style="max-width:420px"></div></div>' +
       tabla('vino', 'Vinos', 'botellas') + tabla('accesorio', 'Accesorios', 'unidades') +
       '<div class="card" style="margin-top:12px"><p class="ayuda" style="margin:0"><b>Costo por unidad</b>: lo que costó la botella con impuestos (neto + ILA + IVA), tomado de la última factura de compra de ese vino; debajo va la factura y el neto. Si el vino no tiene factura, la casilla está vacía: escribe ahí lo que te cuesta la unidad y queda como «Anotado a mano». ' +
       '<b>Precio de venta</b>: el de la tienda web; si el producto no está en la web, el de la columna PRECIO de la planilla (cuando los dos existen y no coinciden, el de la planilla va debajo). <b>Venta potencial</b>: existencia × precio de venta, con IVA. ' +
@@ -3264,6 +3292,31 @@ cuerpoHtml(personalizar(texto, contacto)) +
     if ($('utwi-stock-busca')) $('utwi-stock-busca').oninput = function () {
       var q = this.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
       cada('[data-stock]', function (tr) { tr.style.display = !q || tr.getAttribute('data-stock').normalize('NFD').replace(/[̀-ͯ]/g, '').indexOf(q) >= 0 ? '' : 'none'; });
+    };
+    if ($('utwi-stock-copiar')) $('utwi-stock-copiar').onclick = function () {
+      var hoy = hoyLocal(), todo = a.stock || [], ult = todo.reduce(function (m, f) { return f.fecha > m ? f.fecha : m; }, '');
+      var anterior = todo.filter(function (f) { return f.fecha === ult; }), deHoy = todo.filter(function (f) { return f.fecha === hoy; });
+      S.ocupado = true; aviso('Leyendo la planilla «Pedidos 2026»…');
+      Promise.all([sb.functions.invoke('stock-planilla', { body: {} }),
+        fetch('https://raw.githubusercontent.com/drmatper/uptowine-data/main/wines.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (r) {
+        var d = r[0].data || {};
+        if (r[0].error || !d.ok) throw new Error(d.error || (r[0].error && r[0].error.message) || 'la planilla no respondió');
+        var webs = Array.isArray(r[1]) ? r[1].reduce(function (m, w) { m[w.name] = Number(w.price) || 0; return m; }, {}) : null;
+        var filas = stockCopia(d.filas, anterior, a.precios || [], webs, hoy);
+        if (!filas.length) throw new Error('la planilla no trae productos con existencia');
+        return sb.from('adm_stock').delete().eq('fecha', hoy).then(function (x) {
+          if (x.error) throw x.error;
+          return sb.from('adm_stock').insert(filas);
+        }).then(function (x) {
+          if (!x.error) return;
+          // no entró la copia nueva: se repone la de hoy que se acababa de borrar
+          var vuelve = deHoy.map(function (f) { var c = Object.assign({}, f); delete c.id; return c; });
+          return (vuelve.length ? sb.from('adm_stock').insert(vuelve) : Promise.resolve()).then(function () { throw x.error; });
+        }).then(function () { return cargarAdmin(); }).then(function () {
+          S.ocupado = false;
+          aviso('Stock copiado de la pestaña «' + d.hoja + '»: ' + filas.length + ' productos con existencia.' + (webs ? '' : ' No se pudo leer la tienda web: quedaron los precios de la copia anterior.'));
+        });
+      }).catch(function (e) { S.ocupado = false; aviso('No se pudo copiar el stock: ' + (e && e.message || e), 'err'); });
     };
     cada('[data-stock-costo]', function (el) {   // costo anotado a mano: es el costo final de la unidad (no se le suman impuestos)
       el.onchange = function () {
