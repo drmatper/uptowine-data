@@ -728,6 +728,30 @@ cuerpoHtml(personalizar(texto, contacto)) +
       return x;
     }).sort(function (a, b) { return a.enPlanilla !== b.enPlanilla ? (a.enPlanilla ? -1 : 1) : String(a.nombre).localeCompare(String(b.nombre), 'es'); });
   }
+  // Stock valorizado (13-12): la copia más nueva de la Existencia de la planilla «Pedidos 2026» (tabla adm_stock).
+  // Precio de venta = el de la web y, si el producto no está en la web, el PRECIO de la planilla. Costo = lo que
+  // cuesta la unidad con impuestos (última factura, o anotado a mano). Una existencia en negativo vale 0.
+  // El margen solo cuenta lo que tiene costo y precio: restarle a toda la venta un costo incompleto engaña.
+  function stockValorizado(filas) {
+    var fecha = (filas || []).reduce(function (m, f) { return f.fecha > m ? f.fecha : m; }, '');
+    var cero = function () { return { productos: 0, unidades: 0, costo: 0, venta: 0, margen: 0, sinCosto: 0, sinCostoU: 0, sinPrecio: 0, negativos: 0 }; };
+    var r = { fecha: fecha, total: cero(), vino: cero(), accesorio: cero() };
+    r.filas = (filas || []).filter(function (f) { return f.fecha === fecha && Number(f.existencia) !== 0; }).map(function (f) {
+      var n = Number(f.existencia), u = Math.max(n, 0), web = Number(f.precio_web) || null, pl = Number(f.precio_planilla) || null;
+      var x = { id: f.id, tipo: f.tipo === 'accesorio' ? 'accesorio' : 'vino', vino: f.vino, vina: f.vina, anada: f.anada, existencia: n, precio: web || pl, enWeb: !!web, precioPlanilla: pl,
+        costo: f.costo_bruto == null ? null : Number(f.costo_bruto), costoNeto: f.costo_neto == null ? null : Number(f.costo_neto), fuente: f.costo_fuente || '' };
+      x.costoTotal = x.costo == null ? null : u * x.costo; x.venta = x.precio == null ? null : u * x.precio;
+      x.margen = x.costoTotal == null || x.venta == null ? null : x.venta - x.costoTotal;
+      [r.total, r[x.tipo]].forEach(function (t) {
+        t.productos++; t.unidades += u; t.costo += x.costoTotal || 0; t.venta += x.venta || 0; t.margen += x.margen || 0;
+        if (n < 0) t.negativos++;
+        if (u > 0 && x.costo == null) { t.sinCosto++; t.sinCostoU += u; }
+        if (u > 0 && x.precio == null) t.sinPrecio++;
+      });
+      return x;
+    });
+    return r;
+  }
   function cajasClub(planilla) {   // todos los de la lista del mes que reciben vinos (no de baja ni en pausa)
     var r = { planes: {}, socios: 0, botellas: 0, total: 0, sinPlan: [] };
     (planilla || []).forEach(function (p) {
@@ -942,7 +966,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   // ==/ADM==
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, preciosPorVino: preciosPorVino, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, preciosPorVino: preciosPorVino, stockValorizado: stockValorizado, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -2641,8 +2665,10 @@ cuerpoHtml(personalizar(texto, contacto)) +
       // lo pagado con la tarjeta de Matías y sus devoluciones, de todos los años (el teléfono viene desde 2018)
       leerTodo(function () { return sb.from('adm_movimientos').select('id,tipo,categoria,medio,monto,fecha,pagado_en,detalle').or('medio.eq."' + MEDIO_DUENO + '",categoria.eq."' + CAT_DEVOLUCION + '"').order('id'); }).catch(function () { return []; }),
       leerTodo(function () { return sb.from('adm_precios_compra').select('*').order('id'); }).catch(function () { return []; }),
+      leerTodo(function () { return sb.from('adm_stock').select('*').order('id'); }).catch(function () { return []; }),
     ]).then(function (r) {
       S.adm.precios = r[9];
+      S.adm.stock = r[10];   // copia de la Existencia de la planilla «Pedidos 2026», con costo y precio
       S.adm.deuda = r[8];
       S.adm.vinos = r[7];   // los 6 vinos de cada mes (planilla «Club de Amigos», pestaña VIÑAS CLUB) con su costo
       S.adm.club = r[4];   // la planilla mensual de socios: todos los meses
@@ -2687,9 +2713,9 @@ cuerpoHtml(personalizar(texto, contacto)) +
         return '<button class="chip' + (gt === t[0] ? ' on' : '') + '" data-adm-gtab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div>' : '') +
       (!a.listo ? '<p class="dim">Cargando…</p>'
-        : a.tab === 'gastos' ? (gt === 'resumen' ? admGastosResumen() : admGastos(gt) + admCuentas(hoy, gt)) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : a.tab === 'precios' ? admPrecios() : admResumen(hoy) + admBalance(hoy) + admFlujo(hoy));
+        : a.tab === 'gastos' ? (gt === 'resumen' ? admGastosResumen() : admGastos(gt) + admCuentas(hoy, gt)) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : a.tab === 'precios' ? admPrecios() : a.tab === 'stock' ? admStock() : admResumen(hoy) + admBalance(hoy) + admFlujo(hoy));
   }
-  var ADM_MENU = [['resumen', 'Resumen'], ['gastos', 'Gastos mensuales'], ['club', 'Club de amigos'], ['emporio', 'Emporio'], ['precios', 'Precios de compra'], ['ventas', 'Ventas']];
+  var ADM_MENU = [['resumen', 'Resumen'], ['gastos', 'Gastos mensuales'], ['club', 'Club de amigos'], ['emporio', 'Emporio'], ['precios', 'Precios de compra'], ['stock', 'Stock valorizado'], ['ventas', 'Ventas']];
 
   function admResumen(hoy) {
     var a = S.adm, mes = hoy.slice(0, 7);
@@ -3168,6 +3194,39 @@ cuerpoHtml(personalizar(texto, contacto)) +
       'Primero van los vinos de la planilla «Pedidos 2026»; después lo que se compró y ya no está en la planilla, con el nombre como viene en la factura.</p></div>';
   }
 
+  function admStock() {
+    var s = stockValorizado(S.adm.stock || []), t = s.total;
+    if (!s.filas.length) return '<div class="card"><p class="dim">Todavía no hay una copia del stock.</p></div>';
+    var fila = function (x) {
+      var precio = x.precio == null ? '<span class="pill warn">sin precio</span>'
+        : plata(x.precio) + (!x.enWeb ? '<div class="mini">de la planilla</div>' : x.precioPlanilla && x.precioPlanilla !== x.precio ? '<div class="mini">planilla ' + plata(x.precioPlanilla) + '</div>' : '');
+      var nota = x.fuente ? '<div class="mini">' + esc(x.fuente) + (x.costoNeto != null && x.costoNeto !== x.costo ? ' · neto ' + plata(x.costoNeto) : '') + '</div>' : '';
+      var hay = x.existencia > 0;
+      return '<tr data-stock="' + esc((x.vino + ' ' + (x.vina || '')).toLowerCase()) + '"><td><b>' + esc(x.vino) + '</b> <span class="mini">' + esc([x.vina, x.anada].filter(Boolean).join(' · ')) + '</span></td>' +
+        '<td class="num">' + (hay ? x.existencia : '<span class="neg">' + x.existencia + '</span>') + '</td>' +
+        '<td class="num"><input class="nt-num" inputmode="numeric" style="width:96px;padding:6px 8px" data-stock-costo="' + x.id + '" id="utwi-stock-costo-' + x.id + '" aria-label="Costo por unidad de ' + esc(x.vino) + '" placeholder="sin costo" value="' + (x.costo == null ? '' : x.costo) + '">' + nota + '</td>' +
+        '<td class="num">' + (hay && x.costoTotal != null ? plata(x.costoTotal) : '—') + '</td><td class="num">' + precio + '</td>' +
+        '<td class="num">' + (hay && x.venta != null ? plata(x.venta) : '—') + '</td><td class="num">' + (hay && x.margen != null ? platas(x.margen) : '—') + '</td></tr>';
+    };
+    var tabla = function (tipo, titulo, unidad) {
+      var g = s[tipo], fs = s.filas.filter(function (x) { return x.tipo === tipo; });
+      if (!fs.length) return '';
+      return '<div class="card" style="margin-top:12px"><h3>' + titulo + '</h3><div class="scroll" style="max-height:none;margin-top:8px"><table class="tabla" style="min-width:880px"><thead><tr><th>' + (tipo === 'vino' ? 'Vino' : 'Producto') + '</th><th class="num">Existencia</th>' +
+        '<th class="num">Costo por unidad</th><th class="num">Costo total</th><th class="num">Precio de venta</th><th class="num">Venta potencial</th><th class="num">Margen</th></tr></thead><tbody>' + fs.map(fila).join('') +
+        '<tr style="font-weight:700"><td>Total ' + titulo.toLowerCase() + '</td><td class="num">' + g.unidades + ' ' + unidad + '</td><td class="num"></td><td class="num">' + plata(g.costo) + '</td><td class="num"></td><td class="num">' + plata(g.venta) + '</td><td class="num">' + platas(g.margen) + '</td></tr>' +
+        '</tbody></table></div>' + (g.sinCosto ? '<p class="ayuda"><span class="pill warn">Faltan costos</span> ' + g.sinCosto + ' producto' + (g.sinCosto > 1 ? 's' : '') + ' (' + g.sinCostoU + ' ' + unidad + ') no tienen costo: el costo total y el margen de arriba no los incluyen. Anótalo en su casilla y se guarda solo.</p>' : '') + '</div>';
+    };
+    return '<div class="grid g4">' + kpi(s.vino.unidades, 'botellas de vino en stock' + (s.accesorio.unidades ? ' · ' + s.accesorio.unidades + ' accesorios' : '')) +
+      kpi(plata(t.costo), 'costo del stock, con impuestos' + (t.sinCosto ? ' · faltan ' + t.sinCosto + ' productos' : '')) +
+      kpi(plata(t.venta), 'venta potencial a precio de lista') + kpi(platas(t.margen), 'margen de lo que ya tiene costo') + '</div>' +
+      '<div class="card" style="margin-top:12px"><p style="margin:0 0 10px">Copia de la Existencia de la planilla «Pedidos 2026» tomada el <b>' + fechaCorta(s.fecha) + '</b>. No se actualiza sola.</p>' +
+      '<input id="utwi-stock-busca" placeholder="Buscar vino o viña…" aria-label="Buscar vino o viña" style="max-width:420px"></div>' +
+      tabla('vino', 'Vinos', 'botellas') + tabla('accesorio', 'Accesorios', 'unidades') +
+      '<div class="card" style="margin-top:12px"><p class="ayuda" style="margin:0"><b>Costo por unidad</b>: lo que costó la botella con impuestos (neto + ILA + IVA), tomado de la última factura de compra de ese vino; debajo va la factura y el neto. Si el vino no tiene factura, la casilla está vacía: escribe ahí lo que te cuesta la unidad y queda como «Anotado a mano». ' +
+      '<b>Precio de venta</b>: el de la tienda web; si el producto no está en la web, el de la columna PRECIO de la planilla (cuando los dos existen y no coinciden, el de la planilla va debajo). <b>Venta potencial</b>: existencia × precio de venta, con IVA. ' +
+      '<b>Margen</b>: venta potencial menos costo, solo donde hay costo y precio. Las existencias en negativo (ventas anotadas sin stock) aparecen en rojo y no suman.</p></div>';
+  }
+
   function admInsertar(fila, despues) {
     if (!(fila.monto > 0)) return aviso('Falta el monto.', 'err');
     S.ocupado = true; pintar();
@@ -3200,6 +3259,21 @@ cuerpoHtml(personalizar(texto, contacto)) +
       b.onclick = function () {
         var h = document.querySelector('[data-precio-hist="' + b.getAttribute('data-precio-ver') + '"]');
         h.hidden = !h.hidden; b.setAttribute('aria-expanded', String(!h.hidden));
+      };
+    });
+    if ($('utwi-stock-busca')) $('utwi-stock-busca').oninput = function () {
+      var q = this.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+      cada('[data-stock]', function (tr) { tr.style.display = !q || tr.getAttribute('data-stock').normalize('NFD').replace(/[̀-ͯ]/g, '').indexOf(q) >= 0 ? '' : 'none'; });
+    };
+    cada('[data-stock-costo]', function (el) {   // costo anotado a mano: es el costo final de la unidad (no se le suman impuestos)
+      el.onchange = function () {
+        var f = (a.stock || []).filter(function (x) { return String(x.id) === el.getAttribute('data-stock-costo'); })[0];
+        if (!f) return;
+        var v = el.value.trim() === '' ? null : soloNumero(el.value), cambio = { costo_bruto: v, costo_neto: null, costo_fuente: v == null ? null : 'Anotado a mano' };
+        sb.from('adm_stock').update(cambio).eq('id', f.id).then(function (r) {
+          if (r.error) return aviso('No se pudo guardar: ' + r.error.message, 'err');
+          Object.assign(f, cambio); S.msj = ''; pintar();
+        });
       };
     });
     if ($('utwi-adm-recargar')) $('utwi-adm-recargar').onclick = function () { cargarAdmin().then(function () { aviso('Datos actualizados.'); }); };
