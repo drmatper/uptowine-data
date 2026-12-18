@@ -129,15 +129,6 @@
       "available": true
     },
     {
-      "name": "Tatita País",
-      "winery": "Tatita",
-      "image": "https://images.jumpseller.com/store/up-to-wine-chile/36920366/tatita_20pais.png?1788123015",
-      "url": "https://uptowine.cl/tatita-pais",
-      "price": 10990,
-      "compare_at": null,
-      "available": true
-    },
-    {
       "name": "Testaruda Laslarra Blend",
       "winery": "Testaruda",
       "image": "https://images.jumpseller.com/store/up-to-wine-chile/37203411/Laslarra.png?1789837332",
@@ -270,6 +261,15 @@
       "url": "https://uptowine.cl/muelle-oculto-centinela-copiar",
       "price": 6000,
       "compare_at": 11900,
+      "available": false
+    },
+    {
+      "name": "Tatita País",
+      "winery": "Tatita",
+      "image": "https://images.jumpseller.com/store/up-to-wine-chile/36920366/tatita_20pais.png?1788123015",
+      "url": "https://uptowine.cl/tatita-pais",
+      "price": 10990,
+      "compare_at": null,
       "available": false
     },
     {
