@@ -137,7 +137,7 @@ const datos = v => {
 };
 const ficha = v => {
   const pl = platos(v);
-  return `<header><a href="#" aria-label="Volver al inicio"><span class="club"></span></a><a class="ir" href="${wsp(v)}" target="_blank" rel="noopener">${ico('bolsa')}Pedir</a></header>
+  return `<header><a href="#" aria-label="Volver al inicio"><span class="club"></span></a><a class="ir" href="${v.web || wsp(v)}"${v.web ? '' : ' target="_blank" rel="noopener"'}>${ico('bolsa')}Pedir</a></header>
   <main style="${pal(v)}"><section class="hero"><span class="cat">${cata(v)}</span><a class="volver" href="#">${ico('vinos')}Todos los vinos</a><p class="vina">${v.bodega}</p>
     <h1>${v.nombre}${v.mezcla ? `<em>${v.cepa}</em>` : ''}</h1><p class="lug">${v.valle ? valle(v) + (anio(v) ? ', ' + anio(v) : '') : 'Ficha en preparación'}</p>
     <div class="pie"><img src="https://app.uptowine.cl/catalogo/2026-12/img/grande-${v.id}.webp" alt="Botella de ${v.nombre}"></div>
