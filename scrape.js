@@ -326,7 +326,7 @@ if (require.main !== module) return;
     if (!page || page.status !== 200) continue;
     for (const m of page.html.matchAll(/\{"y":\s*(\d{4}),\s*"m":\s*"([^"]+)",\s*"u":\s*"([^"]+)",\s*"s":\s*"([^"]+)"\}/g)) {
       const [, y, mes, u, s] = m;
-      if (!bySlug.has(s)) bySlug.set(s, { year: y, month: mes, slug: s, title: mes + ' ' + y, url: u, cover: 'https://online.fliphtml5.com/votjo/' + s + '/files/shot.jpg?v=2' });
+      if (!bySlug.has(s)) bySlug.set(s, { year: y, month: mes, slug: s, title: mes + ' ' + y, url: u, cover: /^20\d\d-\d\d$/.test(s) ? 'https://app.uptowine.cl/catalogo/' + s + '/tapa.jpg' : 'https://online.fliphtml5.com/votjo/' + s + '/files/shot.jpg?v=2' });
     }
   }
   const mags = [...bySlug.values()];
