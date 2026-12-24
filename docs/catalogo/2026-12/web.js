@@ -114,7 +114,7 @@ const PAL = {
 };
 
 const $ = s => document.querySelector(s), V = VINOS, app = $('#app'), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const anio = v => /^\d/.test(v.cosecha) ? v.cosecha : '', valle = v => v.valle && (v.valle === 'Choapa' ? 'Valle del ' : 'Valle de ') + v.valle;
+const anio = v => /^\d/.test(v.cosecha) ? v.cosecha : '', valle = v => v.valle && (/^(Choapa|Maipo|Cachapoal|Lontué|Maule|Itata|Malleco|Limarí|Elqui|Aconcagua|Biobío)$/.test(v.valle) ? 'Valle del ' : 'Valle de ') + v.valle;
 const cata = v => CATEGORIAS.find(c => c[0] === v.cat)[1], pal = v => Object.entries(PAL[v.id]).map(([k, x]) => `--${k}:${x}`).join(';') + `;--cc:${v.cat === 'premium' ? (v.id === 'yapai' ? '#e2c88f' : '#7d5b14') : 'inherit'};--wc:${v.vino[0]};--tx:url(https://app.uptowine.cl/catalogo/2026-12/tex/${v.id}.webp)${v.id === 'yapai' ? ';--mz:screen' : ''}`;
 const wsp = v => 'https://wa.me/56931737400?text=' + encodeURIComponent(`Hola, soy del Club de Amigos y quiero pedir más ${v.bodega} ${v.nombre}${v.mezcla ? ' ' + v.cepa : ''}${anio(v) ? ' ' + anio(v) : ''} del catálogo de ${MES.pedido}.`);
 const portada = () => {
