@@ -12085,6 +12085,30 @@
     "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/81402817"
   },
   {
+    "name": "Testaruda Mono Porfiado",
+    "winery": "Testaruda",
+    "image": "https://images.jumpseller.com/store/up-to-wine-chile/1236048709/TESTARUDA_20MONO_20PORFIADO.png?1798119114",
+    "url": "https://uptowine.cl/testaruda-mono-porfiado",
+    "price": 13990,
+    "compare_at": null,
+    "available": true,
+    "anadas": [
+      {
+        "anada": "2025",
+        "cepa": "60% Cabernet Sauvignon, 40% Merlot",
+        "valle": "Colchagua",
+        "grad": "13%",
+        "crianza": "9 meses en barrica",
+        "nota": "Rojo rubí, con ribete violáceo. En nariz, frutas negras como mora, arándano y guinda, con un toque especiado a romero y menta piperita. En boca es de cuerpo medio y voluptuoso, con taninos crocantes.",
+        "premios": "",
+        "revista": "https://uptowine.cl/revistas-2026?edicion=2026-12#mono"
+      }
+    ],
+    "opina": "Ensamblaje de Colchagua, cosecha 2025, con 60 % de Cabernet Sauvignon y 40 % de Merlot, de Testaruda. El Cabernet pone la estructura y el Merlot, la fruta; los 9 meses en barrica suavizan el conjunto. La nariz va por las frutas negras —mora, arándano y guinda— con un toque especiado a romero y menta piperita. De color rojo rubí con ribete violáceo, en boca es de cuerpo medio y voluptuoso, con taninos crocantes y 13 % de alcohol.",
+    "sugiere": "Empanadas de Pino, Lomo Vetado a la Parrilla, Pastel de Choclo, Tabla de Quesos y Embutidos, Costillar de Cerdo a la BBQ. Sus taninos se suavizan con la grasa de la carne y el queso, y su cuerpo medio no tapa los guisos chilenos. Servir a 16–18 °C. El catálogo lo propone con todo tipo de carnes, charcutería, quesos y comida típica chilena.",
+    "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/86635818"
+  },
+  {
     "name": "Testaruda Raro Premium Blend",
     "winery": "Testaruda",
     "image": "https://images.jumpseller.com/store/up-to-wine-chile/29455816/TESTARUDA_20RARO_20PREMIUM_20BLEND.png?1796947688",
@@ -12445,7 +12469,7 @@
     "url": "https://uptowine.cl/trabun-sessions-carmenere",
     "price": 11000,
     "compare_at": null,
-    "available": false,
+    "available": true,
     "anadas": [
       {
         "anada": "2023",
@@ -14081,10 +14105,20 @@
     "winery": "Vultur",
     "image": "https://images.jumpseller.com/store/up-to-wine-chile/1235631430/VULTUR_20CIRCUS_20MALBEC.png?1796951055",
     "url": "https://uptowine.cl/vultur-circus-malbec",
-    "price": 0,
+    "price": 15990,
     "compare_at": null,
-    "available": false,
+    "available": true,
     "anadas": [
+      {
+        "anada": "2022",
+        "cepa": "100% Malbec",
+        "valle": "Cachapoal",
+        "grad": "13%",
+        "crianza": "18 meses en barricas francesas de distintos usos. Maceración de 30 días con sus pieles. Sin filtrar ni clarificar",
+        "nota": "Rojo violáceo intenso. Nariz floral y compleja: jazmín, violetas y frutos negros, con notas especiadas. En boca es equilibrado y fresco, de buena acidez, con taninos maduros, dulces y suaves.",
+        "premios": "",
+        "revista": "https://uptowine.cl/revistas-2026?edicion=2026-12#circus"
+      },
       {
         "anada": "2016",
         "cepa": "100% Malbec",
@@ -14096,8 +14130,9 @@
         "revista": "https://online.fliphtml5.com/votjo/elmq/"
       }
     ],
-    "opina": "Malbec 100% de Rancagua, en el valle de Cachapoal, cosecha 2016, de un viñedo en cabeza sobre suelos arcillosos que no se riega. Vultur lo guarda 16 meses en barricas francesas de segundo uso, sin filtrar ni clarificar: la madera usada afina el tanino y deja adelante la nariz floral, de jazmines, violetas y frutos negros, con notas especiadas. En boca es equilibrado y fresco, de buena acidez y taninos maduros, dulces y suaves, con 13% de alcohol. James Suckling le dio 92 puntos.",
-    "sugiere": "Ragú de Cordero con Pappardelle, Lasaña Boloñesa, Estofado de Conejo a la Cacerola, Osobuco Braseado al Vino Tinto, Tabla de Quesos y Embutidos. Su acidez fresca y sus taninos suaves acompañan salsas y guisos de cocción larga sin secar la boca, y las notas especiadas hacen puente con la carne de caza. Servir a 15–17 °C. La revista lo propone con pastas con diferentes salsas, guisos, quesos maduros y carnes de caza."
+    "opina": "Malbec 100 % del valle de Cachapoal, embotellado sin filtrar ni clarificar. La cosecha 2022 macera 30 días con sus pieles y pasa 18 meses en barricas francesas de distintos usos, que afinan el tanino y dejan adelante una nariz floral de jazmín, violetas y frutos negros, con notas especiadas. En boca es equilibrado y fresco, con taninos maduros, dulces y suaves, y 13 % de alcohol. La 2016, con 16 meses de barrica, recibió 92 puntos de James Suckling.",
+    "sugiere": "Garrón de Cordero en su Salsa con Puré de Arvejas, Osobuco Braseado al Vino Tinto, Lomo Vetado a la Parrilla, Plateada al Horno con Puré de Zapallo, Ragú de Cordero con Pappardelle. Su acidez fresca y sus taninos suaves acompañan la carne de cocción larga sin secar la boca. Servir a 18 °C, con 30 minutos de decantación. El catálogo lo propone con asados a la leña y carnes de cocción larga.",
+    "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/85693955"
   },
   {
     "name": "Vultur Globo Carmenere",
@@ -14239,6 +14274,30 @@
     ],
     "opina": "Ensamblaje de 50 % Cabernet Sauvignon, 30 % Malbec y 20 % Syrah del valle del Rapel; la añada vigente es la 2021. Sus 12 meses en barrica redondean el tanino sin tapar la fruta: rubí intenso, frutos rojos y un suave caramelo, de estructura media y taninos amables, con 13 % de alcohol. La 2020, con uvas de Cachapoal y Colchagua y embotellada sin filtrar ni clarificar, es más oscura en fruta: arándanos maduros, ciruelas, moras y algo de grafito, con tanino sedoso, y se bebe fácil.",
     "sugiere": "Lasaña Boloñesa, Osobuco Braseado al Vino Tinto, Paella Valenciana, Risotto de Champiñones, Empanadas de Pino. Su estructura media y sus taninos amables van mejor con salsas de tomate y carnes de cocción lenta que con cortes muy grasos. Servir a 15–17 °C. La revista lo propone con bœuf bourguignon o cualquier preparación con salsa boloñesa, y con cocina mediterránea: paella, risotto o pastas con salsas rojas."
+  },
+  {
+    "name": "Vultur Globo Sauvignon Blanc",
+    "winery": "Vultur",
+    "image": "https://images.jumpseller.com/store/up-to-wine-chile/1236048708/VULTUR_20GLOBO_20SAUVIGNON_20BLANC.png?1798119110",
+    "url": "https://uptowine.cl/vultur-globo-sauvignon-blanc",
+    "price": 12500,
+    "compare_at": null,
+    "available": true,
+    "anadas": [
+      {
+        "anada": "2025",
+        "cepa": "100% Sauvignon Blanc",
+        "valle": "Casablanca",
+        "grad": "13%",
+        "crianza": "Fermentado y criado 12 meses en barricas francesas de segundo uso, sobre sus lías, que se remueven para darle textura (bâtonnage). Sin filtrar",
+        "nota": "Amarillo pálido, con destellos dorados. Nariz elegante y fina, con frutas blancas frescas y notas cítricas delicadas, como el pomelo. En boca es redondo, cremoso y jugoso, con buen volumen y una acidez natural vibrante.",
+        "premios": "",
+        "revista": "https://uptowine.cl/revistas-2026?edicion=2026-12#globo"
+      }
+    ],
+    "opina": "Sauvignon Blanc 100 % de Casablanca, cosecha 2025, de Vultur. Fermenta y pasa 12 meses en barricas francesas de segundo uso, sobre sus lías, que se remueven para dar textura: por eso es redondo y cremoso, con buen volumen, sin perder una acidez natural vibrante. La nariz es fina, de frutas blancas frescas y un cítrico delicado que recuerda al pomelo. Tiene 13 % de alcohol, se embotella sin filtrar y se puede guardar de 4 a 6 años.",
+    "sugiere": "Pollo Asado con Hierbas, Congrio a la Mantequilla, Machas a la Parmesana, Cuscús con Verduras Asadas, Espárragos a la Parrilla. Su textura cremosa acompaña la mantequilla y el queso, y su acidez limpia la boca entre bocados. Servir entre 8 y 10 °C. El catálogo lo propone con verduras asadas, carnes blancas y locos.",
+    "thumb": "https://cdnx.jumpseller.com/up-to-wine-chile/image/86635816"
   },
   {
     "name": "Vultur Gryphus",
