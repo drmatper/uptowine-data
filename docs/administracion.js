@@ -1037,7 +1037,8 @@ cuerpoHtml(personalizar(texto, contacto)) +
       var persona = { nombre: v.cliente, email: v.email, celular: v.celular, rut: v.rut }, suyos = pagos.filter(function (p) { return p.mes >= v.fecha.slice(0, 7) && mismaPersona(persona, p); });
       var porMes = {}; suyos.forEach(function (p) { if (p.confirmado && !porMes[p.mes]) porMes[p.mes] = p; });
       var ok = Object.keys(porMes).sort(); x.pagos = ok.length;
-      if (ok[0]) nuevos[ok[0]] = (nuevos[ok[0]] || 0) + 1;
+      var cumple = v.tipo === 'anual' ? ok[0] : ok[2];   // el bono cuenta al socio con su 3er pago (o con el año pagado)
+      if (cumple) (nuevos[ok[0]] = nuevos[ok[0]] || []).push(cumple);
       if (v.tipo === 'anual') {
         if (ok[0]) { x.ganado = total; sumar(ok[0], total, v.cliente + ' · ' + v.plan + ' anual'); }
       } else {
@@ -1049,7 +1050,11 @@ cuerpoHtml(personalizar(texto, contacto)) +
       x.estado = !suyos.length ? 'No está en la lista del Club' : !ok.length ? 'Pago por confirmar' : v.tipo === 'anual' ? 'Año pagado' : ok.length + (ok.length === 1 ? ' pago' : ' pagos');
       x.falta = !ok.length;
     });
-    Object.keys(nuevos).forEach(function (m) { sumar(m, bonoTramo((reglas || {}).bono_socios, nuevos[m]), 'Bono por ' + nuevos[m] + ' socios nuevos'); });
+    // Bono por los socios que entraron en un mismo mes: cada tramo se gana el mes en que se completa, y solo por la diferencia
+    Object.keys(nuevos).forEach(function (m) {
+      var b = (reglas || {}).bono_socios;
+      nuevos[m].sort().forEach(function (mes, i) { sumar(mes, bonoTramo(b, i + 1) - bonoTramo(b, i), 'Bono: ' + (i + 1) + ' socios de ' + m.slice(5) + '-' + m.slice(0, 4) + ' que siguen'); });
+    });
     Object.keys(vinos).forEach(function (m) { sumar(m, bonoTramo((reglas || {}).bono_vinos, vinos[m]), 'Bono por ' + plata(vinos[m]) + ' en vinos'); });
     (movs || []).forEach(function (m) { if (/^comision-/.test(m.id_externo || '') && sinTilde(m.contraparte) === sinTilde(vendedor)) r.pagado += Number(m.monto) || 0; });
     r.saldo = r.ganado - r.pagado;
@@ -3406,7 +3411,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
         '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button class="btn" data-vd-pagar="' + i + '"' + (S.ocupado || c.saldo <= 0 ? ' disabled' : '') + '>Registrar pago del saldo</button><button class="btn sec" data-vd-copiar="' + i + '">Copiar detalle para el vendedor</button></div>' +
         '<div class="scroll" style="max-height:none"><table class="tabla" style="min-width:640px"><thead><tr><th>Venta</th><th>Cliente</th><th>Pagos</th><th class="num">Comisión ganada</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div>' + (meses ? '<div style="margin-top:12px">' + meses + '</div>' : '') + '</div>';
     }).join('') || '<div class="card" style="margin-top:12px"><p class="dim">Todavía no hay ventas de vendedores.</p></div>') +
-      '<p class="ayuda">La comisión se gana cuando el pago del socio está confirmado: lo cobró Reveniu, Mercado Pago o Transdata ese mes, o lo marcaste «Al día» en Club de amigos (transferencias). Plan mensual: mitad con el primer pago y mitad con el tercero. «Registrar pago» anota el egreso en Comisiones; no transfiere dinero.</p>';
+      '<p class="ayuda">La comisión se gana cuando el pago del socio está confirmado: lo cobró Reveniu, Mercado Pago o Transdata ese mes, o lo marcaste «Al día» en Club de amigos (transferencias). Plan mensual: mitad con el primer pago y mitad con el tercero. El bono por socios se gana cuando los que entraron en un mismo mes hacen su tercer pago (los anuales cuentan al pagar el año). «Registrar pago» anota el egreso en Comisiones; no transfiere dinero.</p>';
   }
   function conectarVendedores() {
     var a = S.adm, d = a.vend, n = a.vd, hoy = hoyLocal();
