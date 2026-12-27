@@ -990,10 +990,101 @@ cuerpoHtml(personalizar(texto, contacto)) +
     return out;
   }
 
+  // --- Vendedores (27-12): cada venta queda a nombre de quien la trajo (adm_ventas_vendedor) y la comisión se gana
+  // solo con pagos confirmados. Las reglas (montos y tramos) vienen de la base: este archivo es público.
+  function sinTilde(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+  function comisionPlan(reglas, plan, tipo) {
+    var k = Object.keys((reglas || {}).planes || {}).filter(function (p) { return sinTilde(p) === sinTilde(plan); })[0];
+    return k ? reglas.planes[k][tipo === 'anual' ? 1 : 0] : null;
+  }
+  function comisionVino(reglas, monto, descuento) {   // sobre el neto: precio ÷ 1,395 (IVA + ILA)
+    var t = ((reglas || {}).vino || []).filter(function (x) { return descuento <= x[0]; })[0];
+    return t ? Math.round(monto / 1.395 * t[1]) : 0;
+  }
+  function bonoTramo(tramos, n) { return (tramos || []).reduce(function (b, t) { return n >= t[0] ? t[1] : b; }, 0); }
+  function mismaPersona(a, b) {   // por correo, celular o RUT; el nombre solo decide si a uno le faltan los tres
+    var A = clavesPersona(a), B = clavesPersona(b);
+    return A.some(function (k) { return B.indexOf(k) >= 0; }) || ((!A.length || !B.length) && mismoNombre(a.nombre, b.nombre));
+  }
+  // Los socios de cada mes con `confirmado`: la pasarela cobró ese mes (o hay un anual vigente), o alguien lo marcó «Al día».
+  // «Sin revisar» y «Nuevo» no bastan: la lista del mes nace como copia de la anterior.
+  function pagosDelClub(club, membresias, cobros, mesHoy, desde) {
+    var meses = {}, out = [];
+    (club || []).forEach(function (p) { if (p.mes >= desde && p.mes <= mesHoy) (meses[p.mes] = meses[p.mes] || []).push(p); });
+    Object.keys(meses).sort().forEach(function (mes) {
+      var val = mes < mesHoy ? validarMes(meses[mes], membresias, cobros, mes) : validarClub(meses[mes], membresias);
+      val.filas.forEach(function (p) {
+        var cobro = (p.v === 'ok' || p.v === 'monto') && (mes < mesHoy || String(p.ultimo_pago || '').slice(0, 7) === mes || p.monto_pasarela >= Number(p.importe) * 8);
+        out.push(Object.assign({}, p, { confirmado: pagaSocio(p) && (cobro || p.estado === 'al_dia') }));
+      });
+    });
+    return out;
+  }
+  // La cuenta de un vendedor: qué ganó con cada cliente y en qué mes, los bonos, lo pagado y el saldo.
+  // Mensual: mitad con el 1er pago del socio y mitad con el 3ro. Anual: todo con el pago. Vino: el día de la venta.
+  function cuentaVendedor(vendedor, ventas, pagos, reglas, movs) {
+    var r = { vendedor: vendedor, filas: [], meses: {}, ganado: 0, pagado: 0, saldo: 0 }, nuevos = {}, vinos = {};
+    var sumar = function (mes, monto, texto) { if (!monto) return; (r.meses[mes] = r.meses[mes] || { total: 0, lineas: [] }).total += monto; r.meses[mes].lineas.push({ texto: texto, monto: monto }); r.ganado += monto; };
+    (ventas || []).filter(function (v) { return sinTilde(v.vendedor) === sinTilde(vendedor); }).sort(function (a, b) { return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : a.id - b.id; }).forEach(function (v) {
+      var x = Object.assign({}, v, { pagos: 0, ganado: 0, estado: '' }), total = Number(v.comision) || 0;
+      r.filas.push(x);
+      if (v.anulada) { x.estado = 'Anulada'; return; }
+      if (v.tipo === 'vino') {
+        var mv = v.fecha.slice(0, 7);
+        vinos[mv] = (vinos[mv] || 0) + Number(v.monto); x.ganado = total; x.estado = 'Pagada por el cliente';
+        return sumar(mv, total, v.cliente + ' · vinos');
+      }
+      var persona = { nombre: v.cliente, email: v.email, celular: v.celular, rut: v.rut }, suyos = pagos.filter(function (p) { return p.mes >= v.fecha.slice(0, 7) && mismaPersona(persona, p); });
+      var porMes = {}; suyos.forEach(function (p) { if (p.confirmado && !porMes[p.mes]) porMes[p.mes] = p; });
+      var ok = Object.keys(porMes).sort(); x.pagos = ok.length;
+      if (ok[0]) nuevos[ok[0]] = (nuevos[ok[0]] || 0) + 1;
+      if (v.tipo === 'anual') {
+        if (ok[0]) { x.ganado = total; sumar(ok[0], total, v.cliente + ' · ' + v.plan + ' anual'); }
+      } else {
+        var c1 = Math.round(total / 2), c2 = total - c1, plan3 = ok[2] && porMes[ok[2]].plan;
+        if (plan3 && sinTilde(plan3) !== sinTilde(v.plan)) { var otro = comisionPlan(reglas, plan3, 'mensual'); if (otro != null) c2 = Math.round(otro / 2); }   // cambió de plan
+        if (ok[0]) { x.ganado += c1; sumar(ok[0], c1, v.cliente + ' · ' + v.plan + ', 1er pago'); }
+        if (ok[2]) { x.ganado += c2; sumar(ok[2], c2, v.cliente + ' · ' + (plan3 || v.plan) + ', 3er pago'); }
+      }
+      x.estado = !suyos.length ? 'No está en la lista del Club' : !ok.length ? 'Pago por confirmar' : v.tipo === 'anual' ? 'Año pagado' : ok.length + (ok.length === 1 ? ' pago' : ' pagos');
+      x.falta = !ok.length;
+    });
+    Object.keys(nuevos).forEach(function (m) { sumar(m, bonoTramo((reglas || {}).bono_socios, nuevos[m]), 'Bono por ' + nuevos[m] + ' socios nuevos'); });
+    Object.keys(vinos).forEach(function (m) { sumar(m, bonoTramo((reglas || {}).bono_vinos, vinos[m]), 'Bono por ' + plata(vinos[m]) + ' en vinos'); });
+    (movs || []).forEach(function (m) { if (/^comision-/.test(m.id_externo || '') && sinTilde(m.contraparte) === sinTilde(vendedor)) r.pagado += Number(m.monto) || 0; });
+    r.saldo = r.ganado - r.pagado;
+    return r;
+  }
+  // Una inscripción que llegó con código, como venta por anotar. detalle: «Plan Duo mensual · $25.990/mes · Ñuñoa»
+  function ventaDeReferido(x, vendedores, planes) {
+    var quien = (vendedores || []).filter(function (y) { return y.codigo === x.codigo; })[0];
+    if (x.pedido) return { vendedor: quien ? quien.nombre : x.codigo, tipo: 'vino', cliente: x.nombre, email: x.email, celular: x.celular, rut: x.rut, monto: Number(x.monto), descuento: Number(x.descuento) || 0,
+      detalle: 'Pedido web ' + x.pedido, fecha: new Date(x.creado).toLocaleDateString('en-CA', { timeZone: 'America/Santiago' }) };
+    var m = /^Plan (.+?)( ANUAL| mensual)? · /.exec(x.detalle || '');
+    return { vendedor: quien ? quien.nombre : x.codigo, tipo: m && m[2] === ' ANUAL' ? 'anual' : 'mensual', cliente: x.nombre, email: x.email, celular: x.celular, rut: x.rut,
+      plan: (m && planes.filter(function (p) { return sinTilde(p) === sinTilde(m[1]); })[0]) || '',
+      fecha: new Date(x.creado).toLocaleDateString('en-CA', { timeZone: 'America/Santiago' }) };
+  }
+  function referidosPendientes(referidos, ventas) {
+    return (referidos || []).filter(function (x) { return !(ventas || []).some(function (v) { return x.pedido ? v.detalle === 'Pedido web ' + x.pedido : !v.anulada && v.tipo !== 'vino' && mismaPersona(x, { nombre: v.cliente, email: v.email, celular: v.celular, rut: v.rut }); }); });
+  }
+  // Por qué una suscripción no se puede anotar (o null): ya tiene vendedor, o estuvo en el Club en los 6 meses anteriores
+  function reparoVenta(v, ventas, club) {
+    if (v.tipo === 'vino') {
+      var rep = /^Pedido web \d+$/.test(v.detalle || '') && (ventas || []).filter(function (x) { return !x.anulada && x.detalle === v.detalle; })[0];
+      return rep ? 'El ' + v.detalle.toLowerCase() + ' ya está anotado a nombre de ' + rep.vendedor + '.' : null;
+    }
+    var persona = { nombre: v.cliente, email: v.email, celular: v.celular, rut: v.rut }, mes = v.fecha.slice(0, 7), desde = mesesHasta(mes, 7)[0];
+    var ya = (ventas || []).filter(function (x) { return !x.anulada && x.tipo !== 'vino' && mismaPersona(persona, { nombre: x.cliente, email: x.email, celular: x.celular, rut: x.rut }); })[0];
+    if (ya) return 'Ese cliente ya está anotado a nombre de ' + ya.vendedor + ' (' + fechaCorta(ya.fecha) + ').';
+    var antes = (club || []).filter(function (p) { return p.mes >= desde && p.mes < mes && pagaSocio(p) && mismaPersona(persona, p); }).map(function (p) { return p.mes; }).sort().pop();
+    return antes ? 'No es socio nuevo: estuvo en el Club en ' + antes.slice(5) + '-' + antes.slice(0, 4) + '.' : null;
+  }
+
   // ==/ADM==
   if (typeof module !== 'undefined' && module.exports) {   // solo para los tests
     module.exports = { fonoWhatsApp: fonoWhatsApp, esc: esc, personalizar: personalizar,
-      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, preciosPorVino: preciosPorVino, stockValorizado: stockValorizado, stockCopia: stockCopia, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
+      mesesHasta: mesesHasta, resultadoSocios: resultadoSocios, cuentaVendedor: cuentaVendedor, pagosDelClub: pagosDelClub, comisionVino: comisionVino, comisionPlan: comisionPlan, reparoVenta: reparoVenta, ventaDeReferido: ventaDeReferido, referidosPendientes: referidosPendientes, preciosPorVino: preciosPorVino, stockValorizado: stockValorizado, stockCopia: stockCopia, balanceMensual: balanceMensual, grupoGasto: grupoGasto, deudaDueno: deudaDueno, flujoCajaTest: flujoCaja, flujoCaja: flujoCaja, gastosPorMes: gastosPorMes, costoVino: costoVino, cajasClub: cajasClub, planesDelMes: planesDelMes, despachosClub: despachosClub, ventasPorMes: ventasPorMes, emporioMovs: emporioMovs, sociosDePlanilla: sociosDePlanilla, validarClub: validarClub, pagaSocio: pagaSocio, siguienteMes: siguienteMes, validarMes: validarMes, ajustesDelMes: ajustesDelMes, mismoNombre: mismoNombre, esCobroClub: esCobroClub, clubMovs: clubMovs, copiaMes: copiaMes, pendientesAdm: pendientesAdm, resumenClub: resumenClub,
       plata: plata, cuerpoHtml: cuerpoHtml, correoHtml: correoHtml, correoTexto: correoTexto, correoDe: correoDe, evaluarCampana: evaluarCampana, cotizacionTexto: cotizacionTexto, mezclarChat: mezclarChat, fonoBonito: fonoBonito, ofertaTexto: ofertaTexto, netoUnitario: netoUnitario, totalesNetos: totalesNetos, fusionarPrecios: fusionarPrecios, lineasDeCotizacion: lineasDeCotizacion,
       enlaceSeguro: enlaceSeguro, csvLeer: csvLeer, csvMapear: csvMapear, csvSalida: csvSalida,
       diasDesde: diasDesde, estadoPorFecha: estadoPorFecha, rutNormalizar: rutNormalizar,
@@ -2693,7 +2784,13 @@ cuerpoHtml(personalizar(texto, contacto)) +
       leerTodo(function () { return sb.from('adm_movimientos').select('id,tipo,categoria,medio,monto,fecha,pagado_en,detalle').or('medio.eq."' + MEDIO_DUENO + '",categoria.eq."' + CAT_DEVOLUCION + '"').order('id'); }).catch(function () { return []; }),
       leerTodo(function () { return sb.from('adm_precios_compra').select('*').order('id'); }).catch(function () { return []; }),
       leerTodo(function () { return sb.from('adm_stock').select('*').order('id'); }).catch(function () { return []; }),
+      // vendedores: si algo de esto no se lee, la pestaña lo dice y no calcula (un saldo a medias haría pagar de más)
+      Promise.all([leerTodo(function () { return sb.from('adm_ventas_vendedor').select('*').order('id'); }), sb.from('adm_comision_reglas').select('reglas').maybeSingle(),
+        leerTodo(function () { return sb.from('adm_movimientos').select('id,contraparte,monto,fecha,id_externo').like('id_externo', 'comision-%').order('id'); }),
+        leerTodo(function () { return sb.from('adm_vendedores').select('*').order('codigo'); }), leerTodo(function () { return sb.from('adm_referidos').select('*').eq('descartado', false).order('id'); })]).catch(function (e) { return e; }),
     ]).then(function (r) {
+      var vd = r[11];
+      S.adm.vend = Array.isArray(vd) && vd[1].data ? { ventas: vd[0], reglas: vd[1].data.reglas, pagos: vd[2], vendedores: vd[3], referidos: vd[4] } : { error: (vd && vd.message) || (vd[1].error || {}).message || 'faltan las reglas de comisión' };
       S.adm.precios = r[9];
       S.adm.stock = r[10];   // copia de la Existencia de la planilla «Pedidos 2026», con costo y precio
       S.adm.deuda = r[8];
@@ -2740,9 +2837,9 @@ cuerpoHtml(personalizar(texto, contacto)) +
         return '<button class="chip' + (gt === t[0] ? ' on' : '') + '" data-adm-gtab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div>' : '') +
       (!a.listo ? '<p class="dim">Cargando…</p>'
-        : a.tab === 'gastos' ? (gt === 'resumen' ? admGastosResumen() : admGastos(gt) + admCuentas(hoy, gt)) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : a.tab === 'precios' ? admPrecios() : a.tab === 'stock' ? admStock() : admResumen(hoy) + admBalance(hoy) + admFlujo(hoy));
+        : a.tab === 'gastos' ? (gt === 'resumen' ? admGastosResumen() : admGastos(gt) + admCuentas(hoy, gt)) : a.tab === 'club' ? admClub(hoy) : a.tab === 'ventas' ? admVentas(hoy) : a.tab === 'emporio' ? admEmporio(hoy) : a.tab === 'precios' ? admPrecios() : a.tab === 'stock' ? admStock() : a.tab === 'vendedores' ? admVendedores(hoy) : admResumen(hoy) + admBalance(hoy) + admFlujo(hoy));
   }
-  var ADM_MENU = [['resumen', 'Resumen'], ['gastos', 'Gastos mensuales'], ['club', 'Club de amigos'], ['emporio', 'Emporio'], ['precios', 'Precios de compra'], ['stock', 'Stock valorizado'], ['ventas', 'Ventas']];
+  var ADM_MENU = [['resumen', 'Resumen'], ['gastos', 'Gastos mensuales'], ['club', 'Club de amigos'], ['emporio', 'Emporio'], ['precios', 'Precios de compra'], ['stock', 'Stock valorizado'], ['ventas', 'Ventas'], ['vendedores', 'Vendedores']];
 
   function admResumen(hoy) {
     var a = S.adm, mes = hoy.slice(0, 7);
@@ -3255,6 +3352,139 @@ cuerpoHtml(personalizar(texto, contacto)) +
       '<b>Margen</b>: venta potencial menos costo, solo donde hay costo y precio. Las existencias en negativo (ventas anotadas sin stock) aparecen en rojo y no suman.</p></div>';
   }
 
+  // Vendedores: anotar cada venta a su nombre, ver qué pagó cada cliente y pagar el saldo
+  function admCuentasVend(hoy) {
+    var d = S.adm.vend, nombres = {}, desde = d.ventas.reduce(function (m, v) { return v.fecha.slice(0, 7) < m ? v.fecha.slice(0, 7) : m; }, hoy.slice(0, 7));
+    d.ventas.concat(d.pagos.map(function (m) { return { vendedor: m.contraparte }; })).forEach(function (v) { var k = sinTilde(v.vendedor); if (k && !nombres[k]) nombres[k] = v.vendedor; });
+    var pagos = pagosDelClub(S.adm.club, S.adm.membresias, S.adm.cobros, hoy.slice(0, 7), desde);
+    return Object.keys(nombres).sort().map(function (k) { return cuentaVendedor(nombres[k], d.ventas, pagos, d.reglas, d.pagos); });
+  }
+  function textoVendedor(c, hoy) {   // el detalle que se le manda al vendedor
+    var l = ['*Comisiones de ' + c.vendedor + '* al ' + fechaCorta(hoy)];
+    Object.keys(c.meses).sort().slice(-3).forEach(function (m) {
+      l.push('', '*' + mesLargo(m) + ': ' + plata(c.meses[m].total) + '*');
+      c.meses[m].lineas.forEach(function (x) { l.push('• ' + x.texto + ': ' + plata(x.monto)); });
+    });
+    var falta = c.filas.filter(function (x) { return x.falta; });
+    if (falta.length) l.push('', '*Por confirmar*', falta.map(function (x) { return '• ' + x.cliente + ' (' + x.plan + ')'; }).join('\n'));
+    l.push('', 'Ganado en total: ' + plata(c.ganado), 'Ya pagado: ' + plata(c.pagado), '*Saldo: ' + (c.saldo < 0 ? '−' : '') + plata(Math.abs(c.saldo)) + '*');
+    return l.join('\n');
+  }
+  function admVendedores(hoy) {
+    var a = S.adm, d = a.vend, n = a.vd = a.vd || { tipo: 'mensual' };
+    if (!d || d.error) return '<div class="card"><p>No se pudieron leer las comisiones' + (d ? ': ' + esc(d.error) : '') + '. Toca «Actualizar» para probar de nuevo.</p></div>';
+    var vino = n.tipo === 'vino', com = vino ? comisionVino(d.reglas, soloNumero(n.monto), soloNumero(n.descuento)) : n.plan ? comisionPlan(d.reglas, n.plan, n.tipo) : 0;
+    var cuentas = admCuentasVend(hoy);
+    var form = '<div class="card"><h3>Anotar una venta</h3><div class="grid g4" style="margin-top:10px">' +
+      admCampo('Vendedor', admInput('vd', 'vendedor', n.vendedor, 'list="utwi-vd-nombres" autocomplete="off"')) + '<datalist id="utwi-vd-nombres">' + cuentas.map(function (c) { return c.vendedor; }).concat((d.vendedores || []).map(function (v) { return v.nombre; })).filter(function (x, i, l) { return l.indexOf(x) === i; }).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' +
+      admCampo('Qué vendió', admSelect('vd', 'tipo', n.tipo, [['mensual', 'Club, plan mensual'], ['anual', 'Club, plan anual'], ['vino', 'Vinos']])) +
+      admCampo('Fecha', admInput('vd', 'fecha', n.fecha || hoy, 'type="date"')) + admCampo('Cliente', admInput('vd', 'cliente', n.cliente, 'placeholder="Nombre y apellido"')) +
+      '</div><div class="grid g4" style="margin-top:10px">' +
+      admCampo('RUT', admInput('vd', 'rut', n.rut)) + admCampo('Celular', admInput('vd', 'celular', n.celular, 'inputmode="tel"')) + admCampo('Correo', admInput('vd', 'email', n.email, 'type="email"')) +
+      (vino ? admCampo('Pagó por los vinos ($, sin despacho)', admInput('vd', 'monto', n.monto, 'inputmode="numeric"')) + admCampo('Descuento que le dio (%)', admInput('vd', 'descuento', n.descuento, 'inputmode="numeric" placeholder="0"')) + admCampo('Detalle', admInput('vd', 'detalle', n.detalle, 'placeholder="N° de pedido o vinos"'))
+        : admCampo('Plan', admSelect('vd', 'plan', n.plan || '', [['', 'Elige el plan']].concat(Object.keys(d.reglas.planes))))) +
+      '</div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px"><span>Comisión: <b>' + plata(com || 0) + '</b></span>' +
+      '<button class="btn" id="utwi-vd-anotar" style="margin-left:auto"' + (S.ocupado ? ' disabled' : '') + '>Anotar venta</button></div>' +
+      '<p class="ayuda">' + (vino ? 'Anota los vinos cuando el cliente ya pagó. Si es una caja o pack en oferta, cuenta también la rebaja que ya trae. Sobre ' + d.reglas.vino_acuerdo + '% de descuento, tiene que estar conversado antes.' : 'El RUT, el celular o el correo tienen que ser los mismos de la lista del Club: con ellos se siguen sus pagos.') + '</p></div>';
+    var pend = referidosPendientes(d.referidos, d.ventas);
+    if (pend.length) form = '<div class="card" style="margin-bottom:12px"><h3>Llegaron con código (' + pend.length + ')</h3><p class="ayuda"><b>Vinos:</b> pedidos ya pagados en la tienda. <b>Club:</b> llenaron el formulario de Mercado Pago; todavía no significa que hayan pagado.</p>' + pend.map(function (x) {
+      var v = ventaDeReferido(x, d.vendedores, Object.keys(d.reglas.planes));
+      return '<div class="grupo"><div><b>' + esc(x.nombre) + '</b><div class="n">' + esc(fechaCorta(v.fecha) + ' · ' + v.vendedor + ' · ' + (x.pedido ? 'Vinos ' + plata(v.monto) + (v.descuento ? ' · ' + v.descuento + '% dcto.' + (v.descuento > d.reglas.vino_acuerdo ? ' (requiere acuerdo previo)' : '') : '') + ' · pedido ' + x.pedido + ' · comisión ' + plata(comisionVino(d.reglas, v.monto, v.descuento)) + ' · ' : '') + (x.detalle || '')) + '</div></div><button class="btn mini" data-vd-usar="' + x.id + '">Pasar al formulario</button><button class="btn sec mini" data-vd-descartar="' + x.id + '">Descartar</button></div>';
+    }).join('') + '</div>' + form;
+    return form + (cuentas.map(function (c, i) {
+      var filas = c.filas.slice().reverse().map(function (x) {
+        return '<tr><td style="white-space:nowrap">' + fechaCorta(x.fecha) + '</td><td><b>' + esc(x.cliente) + '</b><div class="mini">' + esc(x.tipo === 'vino' ? 'Vinos ' + plata(x.monto) + (Number(x.descuento) ? ' · ' + Number(x.descuento) + '% dcto.' : '') + (x.detalle ? ' · ' + x.detalle : '') : x.plan + ' ' + x.tipo) + '</div></td>' +
+          '<td><span class="pill ' + (x.anulada ? 'gris' : x.falta ? 'warn' : 'ok') + '">' + esc(x.estado) + '</span>' + (x.anulada ? '<div class="mini">' + esc(x.motivo || '') + '</div>' : '') + '</td>' +
+          '<td class="num"><b>' + plata(x.ganado) + '</b><div class="mini">de ' + plata(Number(x.comision)) + '</div></td>' +
+          '<td style="text-align:right">' + (x.anulada ? '' : '<button class="btn sec mini" data-vd-anular="' + x.id + '">Anular</button>') + '</td></tr>';
+      }).join('');
+      var meses = Object.keys(c.meses).sort().reverse().map(function (m) {
+        return '<details><summary><b>' + mesLargo(m) + '</b>: ' + plata(c.meses[m].total) + '</summary>' + c.meses[m].lineas.map(function (l) { return '<div class="dato"><span>' + esc(l.texto) + '</span><b>' + plata(l.monto) + '</b></div>'; }).join('') + '</details>';
+      }).join('');
+      return '<div class="card" style="margin-top:12px"><h3>' + esc(c.vendedor) + '</h3><div class="grid g4" style="margin-top:10px">' + kpi(platas(c.saldo), 'saldo por pagar') + kpi(plata(c.ganado), 'ganado en total') + kpi(plata(c.pagado), 'ya pagado') +
+        kpi(c.filas.filter(function (x) { return x.tipo !== 'vino' && x.pagos; }).length, 'socios nuevos con pago confirmado') + '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button class="btn" data-vd-pagar="' + i + '"' + (S.ocupado || c.saldo <= 0 ? ' disabled' : '') + '>Registrar pago del saldo</button><button class="btn sec" data-vd-copiar="' + i + '">Copiar detalle para el vendedor</button></div>' +
+        '<div class="scroll" style="max-height:none"><table class="tabla" style="min-width:640px"><thead><tr><th>Venta</th><th>Cliente</th><th>Pagos</th><th class="num">Comisión ganada</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div>' + (meses ? '<div style="margin-top:12px">' + meses + '</div>' : '') + '</div>';
+    }).join('') || '<div class="card" style="margin-top:12px"><p class="dim">Todavía no hay ventas de vendedores.</p></div>') +
+      '<p class="ayuda">La comisión se gana cuando el pago del socio está confirmado: lo cobró Reveniu, Mercado Pago o Transdata ese mes, o lo marcaste «Al día» en Club de amigos (transferencias). Plan mensual: mitad con el primer pago y mitad con el tercero. «Registrar pago» anota el egreso en Comisiones; no transfiere dinero.</p>';
+  }
+  function conectarVendedores() {
+    var a = S.adm, d = a.vend, n = a.vd, hoy = hoyLocal();
+    if (a.tab !== 'vendedores' || !d || d.error || !n) return;
+    if (!a.refTraidos) {   // al abrir la pestaña: los pedidos de la tienda que llegaron con código
+      a.refTraidos = true;
+      sb.functions.invoke('referidos', { body: {} }).then(function (r) {
+        var x = r.data || {};
+        if (r.error || !x.ok) return aviso('No se pudieron traer los pedidos con código: ' + (x.error || (r.error && r.error.message) || 'sin respuesta'), 'err');
+        if (x.nuevos) cargarAdmin();
+      });
+    }
+    cada('[data-adm-vd]', function (i) {
+      var k = i.getAttribute('data-adm-vd'), rehace = i.tagName === 'SELECT' || k === 'monto' || k === 'descuento';
+      i.oninput = function () { n[k] = i.value; };
+      i.onchange = function () { n[k] = i.value; if (rehace) pintar(); };
+    });
+    $('utwi-vd-anotar').onclick = function () {
+      var t = function (k) { return String(n[k] || '').trim() || null; }, vino = n.tipo === 'vino', dcto = soloNumero(n.descuento);
+      var v = { vendedor: t('vendedor'), tipo: n.tipo, fecha: t('fecha') || hoy, cliente: t('cliente'), rut: t('rut'), celular: t('celular'), email: t('email'),
+        plan: vino ? null : t('plan'), monto: vino ? soloNumero(n.monto) : null, descuento: vino ? dcto : 0, detalle: vino ? t('detalle') : null };
+      if (!v.vendedor || !v.cliente) return aviso('Falta el vendedor o el cliente.', 'err');
+      if (v.fecha > hoy) return aviso('La fecha de la venta no puede ser futura.', 'err');
+      if (vino ? !(v.monto > 0) : !v.plan) return aviso(vino ? 'Falta lo que pagó el cliente.' : 'Falta el plan.', 'err');
+      if (dcto > 100) return aviso('El descuento va de 0 a 100.', 'err');
+      if (vino && !comisionVino(d.reglas, v.monto, dcto)) return aviso('No hay comisión definida para un ' + dcto + '% de descuento.', 'err');
+      if (vino && dcto > d.reglas.vino_acuerdo && !window.confirm('Un descuento de ' + dcto + '% pasa de ' + d.reglas.vino_acuerdo + '%. ¿Lo conversaron y aprobaron antes de la venta?')) return;
+      if (!vino && !clavesPersona({ email: v.email, celular: v.celular, rut: v.rut }).length) return aviso('Falta el RUT, el celular o el correo del cliente: sin uno de ellos no se pueden seguir sus pagos.', 'err');
+      var reparo = reparoVenta(v, d.ventas, a.club);
+      if (reparo) return aviso(reparo, 'err');
+      v.comision = vino ? comisionVino(d.reglas, v.monto, dcto) : comisionPlan(d.reglas, v.plan, v.tipo);
+      S.ocupado = true; pintar();
+      sb.from('adm_ventas_vendedor').insert(v).then(function (r) {
+        S.ocupado = false;
+        if (r.error) return aviso('No se pudo anotar: ' + r.error.message, 'err');
+        a.vd = { tipo: v.tipo, vendedor: v.vendedor }; aviso('Venta anotada a nombre de ' + v.vendedor + '.'); cargarAdmin();
+      });
+    };
+    cada('[data-vd-usar]', function (b) {
+      b.onclick = function () {
+        var x = d.referidos.filter(function (y) { return String(y.id) === b.getAttribute('data-vd-usar'); })[0];
+        a.vd = ventaDeReferido(x, d.vendedores, Object.keys(d.reglas.planes)); aviso('Revisa los datos y toca «Anotar venta».');
+      };
+    });
+    cada('[data-vd-descartar]', function (b) {
+      b.onclick = function () {
+        sb.from('adm_referidos').update({ descartado: true }).eq('id', b.getAttribute('data-vd-descartar')).then(function (r) {
+          if (r.error) return aviso('No se pudo descartar: ' + r.error.message, 'err');
+          aviso('Descartado.'); cargarAdmin();
+        });
+      };
+    });
+    cada('[data-vd-anular]', function (b) {
+      b.onclick = function () {
+        var motivo = window.prompt('¿Por qué se anula esta venta? Su comisión se descuenta del saldo.');
+        if (!motivo || !motivo.trim()) return;
+        sb.from('adm_ventas_vendedor').update({ anulada: hoy, motivo: motivo.trim() }).eq('id', b.getAttribute('data-vd-anular')).then(function (r) {
+          if (r.error) return aviso('No se pudo anular: ' + r.error.message, 'err');
+          aviso('Venta anulada.'); cargarAdmin();
+        });
+      };
+    });
+    cada('[data-vd-copiar]', function (b) {
+      b.onclick = function () {
+        navigator.clipboard.writeText(textoVendedor(admCuentasVend(hoy)[b.getAttribute('data-vd-copiar')], hoy)).then(function () { aviso('Detalle copiado: pégalo en WhatsApp.'); }, function () { aviso('El navegador no dejó copiar.', 'err'); });
+      };
+    });
+    cada('[data-vd-pagar]', function (b) {
+      b.onclick = function () {
+        var c = admCuentasVend(hoy)[b.getAttribute('data-vd-pagar')];
+        if (!(c.saldo > 0) || !window.confirm('¿Ya le pagaste ' + plata(c.saldo) + ' a ' + c.vendedor + '? Queda anotado hoy como egreso en Comisiones.')) return;
+        // un pago por vendedor y día: el id_externo es único y frena el doble registro
+        admInsertar({ tipo: 'egreso', categoria: 'Comisiones', contraparte: c.vendedor, detalle: 'Comisiones de vendedor al ' + fechaCorta(hoy), monto: c.saldo, fecha: hoy, pagado_en: hoy,
+          medio: 'Transferencia', id_externo: 'comision-' + sinTilde(c.vendedor).replace(/[^a-z0-9]+/g, '-') + '-' + hoy }, function () {});
+      };
+    });
+  }
+
   function admInsertar(fila, despues) {
     if (!(fila.monto > 0)) return aviso('Falta el monto.', 'err');
     S.ocupado = true; pintar();
@@ -3272,7 +3502,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
   }
   function conectarAdmin() {
     if (S.vista !== 'admin') return;
-    conectarClub();
+    conectarClub(); conectarVendedores();
     var a = S.adm, hoy = hoyLocal();
     var mov = function (id) { return a.movs.filter(function (m) { return String(m.id) === String(id); })[0]; };
     cada('[data-adm-tab]', function (b) { b.onclick = function () { a.tab = b.getAttribute('data-adm-tab'); S.msj = ''; pintar(); }; });
@@ -3329,7 +3559,7 @@ cuerpoHtml(personalizar(texto, contacto)) +
         });
       };
     });
-    if ($('utwi-adm-recargar')) $('utwi-adm-recargar').onclick = function () { cargarAdmin().then(function () { aviso('Datos actualizados.'); }); };
+    if ($('utwi-adm-recargar')) $('utwi-adm-recargar').onclick = function () { S.adm.refTraidos = false; cargarAdmin().then(function () { aviso('Datos actualizados.'); }); };
     // los campos escriben directo en el estado; solo repinta lo que cambia el formulario (tipo, casillas)
     ['f', 'v', 'dv'].forEach(function (g) {
       a[g] = a[g] || {};
