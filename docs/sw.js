@@ -7,7 +7,7 @@
 // - Imágenes jumpseller: cache-first con tope de ~100 entradas (se borra la más antigua).
 // - Navegación offline: cualquier ruta desconocida sirve el index.html cacheado
 //   (mismo rol que cumple 404.html online).
-const SHELL = 'utw-shell-v4'; // v3: rediseño Crimson (Archivo/Jost)
+const SHELL = 'utw-shell-v5'; // v5: rediseño dic-2026 (Newsreader/Jost)
 const DATA = 'utw-data-v1';
 const IMGS = 'utw-imgs-v1';
 const OCR = 'utw-ocr-v1';
@@ -15,7 +15,7 @@ const BASE = '/';
 const INDEX = BASE + 'index.html';
 
 // El deploy reemplaza PRECACHE con la lista real: index, bundle JS, fuentes usadas y logo.
-const PRECACHE = ["/","/index.html","/_expo/static/js/web/entry-75a9368dc18614b67d39d7306b1192b1.js","/assets/assets/brand/logo-horizontal.09c7986ffa88b208c4ebd411d9537892.png","/assets/node_modules/@expo-google-fonts/archivo/700Bold/Archivo_700Bold.05670a2716518402b517d63a9e8d3413.ttf","/assets/node_modules/@expo-google-fonts/archivo/800ExtraBold/Archivo_800ExtraBold.2a3f365320f15aeaa2b006ad720e5a40.ttf","/assets/node_modules/@expo-google-fonts/instrument-serif/400Regular_Italic/InstrumentSerif_400Regular_Italic.4036d1c3db2f215c15e9c022fb4644c8.ttf","/assets/node_modules/@expo-google-fonts/jost/400Regular/Jost_400Regular.3ccf189874e82464a4233d9dccd41c97.ttf","/assets/node_modules/@expo-google-fonts/jost/500Medium/Jost_500Medium.090175d88161f36142c3b541783ca73b.ttf","/assets/node_modules/@expo-google-fonts/jost/600SemiBold/Jost_600SemiBold.50dcc642bc107b54d474ab83800ac187.ttf"];
+const PRECACHE = ["/","/index.html","/_expo/static/js/web/entry-3a5650f5f15537c0b978b3a11448f73d.js","/assets/node_modules/@expo-google-fonts/instrument-serif/400Regular_Italic/InstrumentSerif_400Regular_Italic.4036d1c3db2f215c15e9c022fb4644c8.ttf","/assets/node_modules/@expo-google-fonts/jost/400Regular/Jost_400Regular.3ccf189874e82464a4233d9dccd41c97.ttf","/assets/node_modules/@expo-google-fonts/jost/500Medium/Jost_500Medium.090175d88161f36142c3b541783ca73b.ttf","/assets/node_modules/@expo-google-fonts/jost/600SemiBold/Jost_600SemiBold.50dcc642bc107b54d474ab83800ac187.ttf","/assets/node_modules/@expo-google-fonts/newsreader/400Regular/Newsreader_400Regular.b1d919187d5645f84124ef065868ba9e.ttf","/assets/node_modules/@expo-google-fonts/newsreader/400Regular_Italic/Newsreader_400Regular_Italic.f7b81d92eb42d85de96b6dc1c72d2c36.ttf","/assets/node_modules/@expo-google-fonts/newsreader/500Medium/Newsreader_500Medium.df89e83cfd4e37176dda53076a01b3b7.ttf"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
