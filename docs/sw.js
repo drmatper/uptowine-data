@@ -7,7 +7,7 @@
 // - Imágenes jumpseller: cache-first con tope de ~100 entradas (se borra la más antigua).
 // - Navegación offline: cualquier ruta desconocida sirve el index.html cacheado
 //   (mismo rol que cumple 404.html online).
-const SHELL = 'utw-shell-v5'; // v5: rediseño dic-2026 (Newsreader/Jost)
+const SHELL = 'utw-shell-v6'; // v6: estética collage (Nunito Sans, papel)
 const DATA = 'utw-data-v1';
 const IMGS = 'utw-imgs-v1';
 const OCR = 'utw-ocr-v1';
@@ -15,7 +15,7 @@ const BASE = '/';
 const INDEX = BASE + 'index.html';
 
 // El deploy reemplaza PRECACHE con la lista real: index, bundle JS, fuentes usadas y logo.
-const PRECACHE = ["/","/index.html","/_expo/static/js/web/entry-890f524f734b12b1e926f5ebbbac84fe.js","/assets/node_modules/@expo-google-fonts/instrument-serif/400Regular_Italic/InstrumentSerif_400Regular_Italic.4036d1c3db2f215c15e9c022fb4644c8.ttf","/assets/node_modules/@expo-google-fonts/jost/400Regular/Jost_400Regular.3ccf189874e82464a4233d9dccd41c97.ttf","/assets/node_modules/@expo-google-fonts/jost/500Medium/Jost_500Medium.090175d88161f36142c3b541783ca73b.ttf","/assets/node_modules/@expo-google-fonts/jost/600SemiBold/Jost_600SemiBold.50dcc642bc107b54d474ab83800ac187.ttf","/assets/node_modules/@expo-google-fonts/newsreader/400Regular/Newsreader_400Regular.b1d919187d5645f84124ef065868ba9e.ttf","/assets/node_modules/@expo-google-fonts/newsreader/400Regular_Italic/Newsreader_400Regular_Italic.f7b81d92eb42d85de96b6dc1c72d2c36.ttf","/assets/node_modules/@expo-google-fonts/newsreader/500Medium/Newsreader_500Medium.df89e83cfd4e37176dda53076a01b3b7.ttf"];
+const PRECACHE = ["/","/index.html","/_expo/static/js/web/entry-3d688ca8209bb455b3005692278a6fa6.js","/assets/assets/fonts/NunitoSansCondensed_1000Black.5d4d2e8d6054a6da897f8060e8c124f8.ttf","/assets/assets/fonts/NunitoSansCondensed_800ExtraBold.55b3648de31967bf9ebc7ce8e713f8cd.ttf","/assets/assets/fonts/NunitoSans_400Regular.72546f133f119ac4a28fd3ded1d7d35d.ttf","/assets/assets/fonts/NunitoSans_600SemiBold.28ae694783776d4cac70b4e77761effd.ttf","/assets/assets/fonts/NunitoSans_700Bold.f435e2f74aa4341eb999192ca42180f9.ttf"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
