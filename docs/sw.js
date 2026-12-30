@@ -15,7 +15,7 @@ const BASE = '/';
 const INDEX = BASE + 'index.html';
 
 // El deploy reemplaza PRECACHE con la lista real: index, bundle JS, fuentes usadas y logo.
-const PRECACHE = ["/","/index.html","/_expo/static/js/web/entry-d886d5b2fb9e7ef1200b0acb3ef0fb54.js","/assets/assets/brand/collage-caja.40519d38dcde84f92afb59208728eaac.webp","/assets/assets/brand/logotipo-blanco.56357c4e06085b47f853df279c0e24b8.png","/assets/assets/fonts/NunitoSansCondensed_1000Black.5d4d2e8d6054a6da897f8060e8c124f8.ttf","/assets/assets/fonts/NunitoSansCondensed_800ExtraBold.55b3648de31967bf9ebc7ce8e713f8cd.ttf","/assets/assets/fonts/NunitoSans_400Regular.72546f133f119ac4a28fd3ded1d7d35d.ttf","/assets/assets/fonts/NunitoSans_600SemiBold.28ae694783776d4cac70b4e77761effd.ttf","/assets/assets/fonts/NunitoSans_700Bold.f435e2f74aa4341eb999192ca42180f9.ttf"];
+const PRECACHE = ["/","/index.html","/_expo/static/js/web/entry-9f0cb22c7b3b54562e08b1c93588b356.js","/assets/assets/brand/collage-caja.40519d38dcde84f92afb59208728eaac.webp","/assets/assets/brand/logotipo-blanco.56357c4e06085b47f853df279c0e24b8.png","/assets/assets/fonts/NunitoSansCondensed_1000Black.5d4d2e8d6054a6da897f8060e8c124f8.ttf","/assets/assets/fonts/NunitoSansCondensed_800ExtraBold.55b3648de31967bf9ebc7ce8e713f8cd.ttf","/assets/assets/fonts/NunitoSans_400Regular.72546f133f119ac4a28fd3ded1d7d35d.ttf","/assets/assets/fonts/NunitoSans_600SemiBold.28ae694783776d4cac70b4e77761effd.ttf","/assets/assets/fonts/NunitoSans_700Bold.f435e2f74aa4341eb999192ca42180f9.ttf"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
