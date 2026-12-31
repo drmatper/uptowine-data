@@ -2268,7 +2268,7 @@
     "url": "https://uptowine.cl/casa-romero-yapai-signature-chardonnay-extra-brut",
     "price": 15990,
     "compare_at": null,
-    "available": false,
+    "available": true,
     "anadas": [
       {
         "anada": "2023",
@@ -2843,7 +2843,7 @@
     "url": "https://uptowine.cl/choapa-aquelarre-brut",
     "price": 11990,
     "compare_at": null,
-    "available": false,
+    "available": true,
     "anadas": [
       {
         "anada": "",
